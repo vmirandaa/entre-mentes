@@ -124,6 +124,7 @@
   --ancho: 72rem;
   --medida: 64ch;
   --radio: 2px;
+  --radio-pildora: 999px;
   --salida: cubic-bezier(0.16, 1, 0.3, 1);
 }
 
@@ -354,7 +355,7 @@ svg {
   min-height: 48px;
   padding: var(--paso-3) var(--paso-5);
   border: 1px solid transparent;
-  border-radius: var(--radio);
+  border-radius: var(--radio-pildora);
   font: 700 1rem / 1.2 var(--sans);
   text-decoration: none;
   cursor: pointer;
@@ -902,7 +903,7 @@ svg {
   justify-self: start;
   padding: 0.1em 0.5em;
   border: 1px solid var(--hilo);
-  border-radius: var(--radio);
+  border-radius: var(--radio-pildora);
   color: var(--texto-suave);
   font-size: 0.8125rem;
 }

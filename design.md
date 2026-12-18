@@ -8,7 +8,7 @@ El centro como flora nativa chilena dibujada al estilo de las láminas coloreada
 
 ## Sistema
 
-- **Paleta de la marca**, sacada de las imágenes de su Instagram (@entrementesrancagua): crema `--crema` (fondo), petróleo `--petroleo` (títulos, texto y secciones oscuras; la barra y el pie en `--petroleo-hondo`), verde azulado `--verde-azulado` (botones), menta `--menta` (portada y «Cómo empezar»; los medallones de la portada van en crema para destacar sobre ella), verdes salvia en hojas y tallos, y coral `--coral` como acento escaso (borde del aviso de crisis).
+- **Paleta de la marca**, sacada de las imágenes de su Instagram (@entrementesrancagua): crema `--crema` (fondo), petróleo `--petroleo` (títulos, texto y secciones oscuras; la barra y el pie en `--petroleo-hondo`), verde azulado `--verde-azulado` (botones, en forma de píldora con `--radio-pildora`, como en el Instagram), menta `--menta` (portada y «Cómo empezar»; los medallones de la portada van en crema para destacar sobre ella), verdes salvia en hojas y tallos, y coral `--coral` como acento escaso (borde del aviso de crisis).
 - **Regiones:** la página es crema; `.menta` y `.oscuro` cambian el fondo de una sección entera. Los componentes usan solo `--fondo`, `--texto`, `--texto-suave`, `--hilo`, `--foco` y `--accion`, que cada región redefine: así un mismo componente sirve en crema y en petróleo.
 - **Una planta y un pigmento por tipo de atención**, con el mismo significado en toda la página:
   - Adultos: amancay (*Alstroemeria aurea*), amarillo `--amancay`.
