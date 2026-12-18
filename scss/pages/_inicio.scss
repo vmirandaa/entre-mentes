@@ -1,0 +1,445 @@
+// Portada: atlas (primera vista), equipo, cómo atendemos, cómo empezar, preguntas y contacto.
+
+.seccion {
+  position: relative;
+  padding-block: var(--paso-9) var(--paso-8);
+}
+
+@media (max-width: 40rem) {
+  .seccion {
+    padding-block: var(--paso-8) var(--paso-7);
+  }
+}
+
+
+.seccion-cabeza {
+  display: grid;
+  gap: var(--paso-4);
+  max-width: var(--medida);
+  margin-bottom: var(--paso-7);
+
+  p {
+    color: var(--texto-suave);
+    font-size: 1.125rem;
+  }
+
+}
+
+// Primera vista
+.atlas {
+  padding-block: var(--paso-6) var(--paso-8);
+
+  h1 {
+    font-size: clamp(2.5rem, 1.5rem + 4.2vw, 5rem);
+    max-width: 14ch;
+  }
+}
+
+.atlas-intro {
+  display: grid;
+  grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr);
+  align-items: end;
+  gap: var(--paso-5) var(--paso-7);
+  margin-bottom: var(--paso-6);
+
+  p {
+    max-width: 46ch;
+    color: var(--texto-suave);
+    font-size: 1.1875rem;
+  }
+
+  strong {
+    color: var(--texto);
+    font-weight: 700;
+  }
+}
+
+.enredadera {
+  padding: 0;
+  list-style: none;
+}
+
+// El tallo termina en el botón y sigue hacia la sección siguiente.
+.atlas {
+  position: relative;
+}
+
+.atlas-accion {
+  position: relative;
+  display: grid;
+  justify-items: center;
+  gap: var(--paso-4);
+  padding-top: var(--paso-6);
+  text-align: center;
+
+
+}
+
+// El tallo llega al botón y sale por debajo con una curva suave, hasta el brote de la sección siguiente.
+// Las dos uniones quedan escondidas detrás del botón.
+.entrada,
+.cierre {
+  position: absolute;
+  left: 50%;
+  width: 4rem;
+  transform: translateX(-50%);
+  pointer-events: none;
+}
+
+.entrada {
+  top: 0;
+  height: calc(var(--paso-6) + 24px);
+}
+
+.cierre {
+  top: calc(var(--paso-6) + 24px);
+  bottom: calc(-1 * var(--paso-8));
+}
+
+.atlas-accion .boton {
+  position: relative;
+}
+
+@media (max-width: 52rem) {
+  .atlas-intro {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 40rem) {
+  .atlas {
+    padding-block: var(--paso-6) var(--paso-7);
+  }
+
+  .atlas-intro {
+    margin-bottom: var(--paso-5);
+
+    p {
+      font-size: 1.0625rem;
+    }
+  }
+
+  .atlas-accion {
+    justify-items: stretch;
+    text-align: left;
+
+  }
+
+  // En celular el tallo baja por la izquierda, alineado con el resto de la enredadera.
+  .entrada,
+  .cierre {
+    left: 3.5rem;
+
+    .tallo {
+      width: 100%;
+    }
+  }
+
+  .cierre {
+    bottom: calc(-1 * var(--paso-7));
+  }
+}
+
+// Equipo
+.equipo-estado {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--paso-2) var(--paso-4);
+  padding-block: var(--paso-4);
+  border-block: 1px solid var(--hilo);
+  margin-bottom: var(--paso-6);
+  font-weight: 700;
+
+  button {
+    min-height: 44px;
+    padding: 0;
+    border: 0;
+    background: none;
+    color: var(--texto);
+    font: inherit;
+    font-weight: 400;
+    text-decoration: underline;
+    text-underline-offset: 0.2em;
+    cursor: pointer;
+  }
+}
+
+.personas {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 20rem), 1fr));
+  gap: var(--paso-7) var(--paso-6);
+  padding: 0;
+  list-style: none;
+}
+
+.persona {
+  display: grid;
+  align-content: start;
+  gap: var(--paso-3);
+
+  h3 {
+    font-size: 1.75rem;
+  }
+
+  .boton {
+    justify-self: start;
+    margin-top: var(--paso-2);
+  }
+
+  @media (prefers-reduced-motion: no-preference) {
+    animation: aparecer 0.5s var(--salida) both;
+  }
+}
+
+@keyframes aparecer {
+  from {
+    opacity: 0;
+  }
+}
+
+.persona-rol {
+  font-family: var(--serif);
+  font-style: italic;
+  font-size: 1.0625rem;
+  color: var(--texto-suave);
+}
+
+.persona-temas {
+  max-width: 40ch;
+}
+
+.persona-datos {
+  display: grid;
+  gap: var(--paso-1);
+  color: var(--texto-suave);
+  font-size: 0.9375rem;
+}
+
+.ejemplo {
+  justify-self: start;
+  padding: 0.1em 0.5em;
+  border: 1px solid var(--hilo);
+  border-radius: var(--radio);
+  color: var(--texto-suave);
+  font-size: 0.8125rem;
+}
+
+// Qué atiende cada persona: una marca del pigmento de la lámina y su nombre en palabras.
+.atiende {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--paso-2) var(--paso-4);
+  padding: 0;
+  list-style: none;
+  font-size: 0.9375rem;
+
+  li {
+    display: inline-flex;
+    align-items: center;
+    gap: var(--paso-2);
+
+    &::before {
+      content: "";
+      width: 0.75rem;
+      height: 0.75rem;
+      border-radius: 50%;
+      background: var(--pigmento);
+    }
+  }
+}
+
+// Cómo atendemos
+.modalidades {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--paso-6);
+  margin-bottom: var(--paso-7);
+
+  article {
+    display: grid;
+    align-content: start;
+    gap: var(--paso-3);
+    padding-top: var(--paso-4);
+    border-top: 1px solid var(--hilo);
+  }
+
+  p {
+    color: var(--texto-suave);
+    max-width: 42ch;
+  }
+}
+
+.condiciones {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 12rem), 1fr));
+  gap: 0 var(--paso-6);
+
+  div {
+    display: grid;
+    gap: var(--paso-1);
+    padding-block: var(--paso-4);
+    border-top: 1px solid var(--hilo);
+  }
+
+  dt {
+    color: var(--texto-suave);
+    font-size: 0.9375rem;
+  }
+
+  dd {
+    font-size: 1.125rem;
+  }
+}
+
+@media (max-width: 40rem) {
+  .modalidades {
+    grid-template-columns: 1fr;
+  }
+}
+
+// Cómo empezar: el orden importa, por eso va numerado.
+.pasos {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: var(--paso-6);
+  padding: 0;
+  list-style: none;
+  counter-reset: paso;
+
+  li {
+    display: grid;
+    align-content: start;
+    gap: var(--paso-3);
+    counter-increment: paso;
+
+    &::before {
+      content: counter(paso);
+      font-family: var(--serif);
+      font-size: 3.5rem;
+      line-height: 1;
+      color: var(--verde-azulado);
+    }
+  }
+
+  p {
+    color: var(--texto-suave);
+  }
+}
+
+@media (max-width: 52rem) {
+  .pasos {
+    grid-template-columns: 1fr;
+  }
+}
+
+// Preguntas frecuentes
+.preguntas {
+  max-width: 52rem;
+  border-top: 1px solid var(--hilo);
+
+  details {
+    border-bottom: 1px solid var(--hilo);
+  }
+
+  summary {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: var(--paso-4);
+    min-height: 44px;
+    padding-block: var(--paso-4);
+    font-family: var(--serif);
+    font-size: 1.3125rem;
+    cursor: pointer;
+    list-style: none;
+
+    &::-webkit-details-marker {
+      display: none;
+    }
+
+    &::after {
+      content: "";
+      flex: none;
+      width: 0.6rem;
+      height: 0.6rem;
+      border-right: 1.5px solid currentColor;
+      border-bottom: 1.5px solid currentColor;
+      transform: rotate(45deg) translateY(-25%);
+      transition: transform 0.3s var(--salida);
+    }
+  }
+
+  details[open] summary::after {
+    transform: rotate(225deg) translateY(-25%);
+  }
+
+  details > div {
+    display: grid;
+    gap: var(--paso-3);
+    max-width: var(--medida);
+    padding-bottom: var(--paso-5);
+    color: var(--texto-suave);
+  }
+}
+
+.urgencia {
+  display: grid;
+  gap: var(--paso-2);
+  max-width: 52rem;
+  margin-top: var(--paso-7);
+  padding: var(--paso-5);
+  border: 2px solid var(--coral);
+  border-radius: var(--radio);
+
+  strong {
+    font-family: var(--serif);
+    font-size: 1.375rem;
+    font-weight: 500;
+  }
+}
+
+// Contacto: el cierre de la página
+.contacto {
+  .envoltura {
+    display: grid;
+    grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr);
+    gap: var(--paso-7);
+    align-items: start;
+  }
+
+  h2 {
+    font-size: clamp(2.5rem, 1.5rem + 4vw, 4.5rem);
+  }
+
+  .seccion-cabeza {
+    margin-bottom: var(--paso-6);
+  }
+}
+
+.contacto-datos {
+  display: grid;
+
+  div {
+    display: grid;
+    gap: var(--paso-1);
+    padding-block: var(--paso-4);
+    border-top: 1px solid var(--hilo);
+  }
+
+  dt {
+    color: var(--texto-suave);
+    font-size: 0.9375rem;
+  }
+
+  dd {
+    font-size: 1.125rem;
+  }
+}
+
+@media (max-width: 52rem) {
+  .contacto .envoltura {
+    grid-template-columns: 1fr;
+    gap: var(--paso-5);
+  }
+}

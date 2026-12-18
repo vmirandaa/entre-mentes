@@ -1,0 +1,35 @@
+{
+  "detector": {
+    "ignoreRules": [],
+    "ignoreFiles": [],
+    "ignoreValues": [
+      {
+        "rule": "cramped-padding",
+        "value": "*",
+        "files": [
+          "index.html"
+        ],
+        "createdAt": "2026-12-18T02:09:30.464Z",
+        "reason": "Medido en el navegador: secciones con 112px arriba y 24px de margen lateral; filas con hilo superior tienen 16px bajo el hilo y no son cajas (sin borde lateral)."
+      },
+      {
+        "rule": "cream-palette",
+        "value": "*",
+        "files": [
+          "index.html"
+        ],
+        "createdAt": "2026-12-18T18:15:10.818Z",
+        "reason": "Crema de la marca del centro, medida en sus imagenes de Instagram; el usuario pidio copiar esa paleta."
+      },
+      {
+        "rule": "cream-palette",
+        "value": "*",
+        "files": [
+          "privacidad.html"
+        ],
+        "createdAt": "2026-12-18T18:15:10.907Z",
+        "reason": "Crema de la marca del centro, medida en sus imagenes de Instagram; el usuario pidio copiar esa paleta."
+      }
+    ]
+  }
+}

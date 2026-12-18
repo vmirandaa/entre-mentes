@@ -1,0 +1,8 @@
+// Une los estilos. Se compila con `npm run build:css` a css/main.css (no editar ese archivo a mano).
+
+@use "fonts";
+@use "tokens";
+@use "base";
+@use "components";
+@use "pages/inicio";
+@use "pages/privacidad";

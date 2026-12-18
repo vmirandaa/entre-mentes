@@ -1,0 +1,41 @@
+# Pendientes
+
+Ideas y pedidos para retomar más adelante. No están hechos.
+
+## Dónde quedamos (17-12-2026)
+
+La página informativa (Etapa 1) está armada con datos de ejemplo: portada con la enredadera de dos opciones que filtran el equipo («Para nosotros» sacada el 18-12-2026), equipo, cómo atendemos, cómo empezar, preguntas frecuentes, aviso de crisis, contacto y privacidad. Falta todo lo que debe dar el centro.
+
+## Visto en el Instagram del centro (18-12-2026), por confirmar antes de pasarlo al sitio
+
+Publicación https://www.instagram.com/p/DhGQaAjGvG0 de @entrementesrancagua. De ahí salió la paleta (ya aplicada). Datos que aparecen y el sitio todavía no usa:
+
+- Están en el centro de Rancagua (ya puesto en la portada).
+- Precio diferencial para pacientes FONASA.
+- Atienden a niños, adolescentes y adultos. **No mencionan parejas ni familias**: la opción «Para nosotros» ya se sacó de la portada (queda comentada en `index.html`). Si las atienden, se vuelve a mostrar; si no, sacar también las menciones en los perfiles de ejemplo.
+- Áreas: ansiedad y estrés; duelo y adaptación a los cambios; regulación emocional y autoestima; trastornos de la personalidad; consumo problemático y adicciones. Acompañan a personas neurodivergentes.
+- Infantil: miedos y ansiedad de separación, manejo de emociones y frustración, cambios de ánimo y conducta, adaptación escolar y vínculos con pares, autoestima y autonomía; apoyo a niños y niñas neurodivergentes.
+- Ya tienen logo (una cabeza de perfil con un árbol por dentro) y un letrero «Entre Mentes · Salud y Bienestar». Pedir el logo en buena calidad (SVG o PNG grande) para reemplazar la ramita temporal.
+- El contacto hoy es por mensaje directo de Instagram: confirmar si el sitio usa WhatsApp, Instagram o ambos.
+
+## Del centro, para publicar
+
+- Comuna y dirección de la consulta, horario de atención.
+- Número de WhatsApp y correo (hoy `56900000000`, `+56 9 0000 0000` y `hola@ejemplo.cl`). Todos los datos de ejemplo están marcados con `class="dato-ejemplo"` en el HTML.
+- Equipo real: nombre, título, enfoque, a quién atiende, temas, modalidad y número de registro en la Superintendencia de Salud. ¿Con o sin foto?
+- Duración y valor de la sesión, boleta y reembolso (Isapre, Fonasa, seguros), política de cancelación, edad mínima de los niños.
+- Logo (hoy una ramita temporal en `favicon.svg` y en la barra).
+- Razón social, RUT y dirección para `privacidad.html`; que un abogado revise ese texto.
+- Verificar antes de publicar el dato de la línea `*4141` (prevención del suicidio, MINSAL) que sale en el aviso de crisis.
+
+## Antes de publicar
+
+- Dominio y hosting (sirve uno estático: GitHub Pages, Netlify o Cloudflare Pages).
+- Imagen para compartir (Open Graph), `robots.txt` y `sitemap.xml`.
+- Revisar en un iPhone real.
+
+## Etapa 2: agenda de citas (por planear)
+
+- Paso intermedio posible sin programar: el botón «Agendar» lleva a Cal.com o a la agenda de citas de Google Calendar.
+- Sistema propio: horas libres por profesional, reserva, pago (Flow, como en amiguito3d), confirmación y recordatorios por correo, cancelar o cambiar hora, panel del centro para la disponibilidad.
+- Datos de salud = datos sensibles (Ley 21.719): guardar lo mínimo (nombre, contacto, hora), sin notas clínicas.

@@ -1,0 +1,84 @@
+// Paleta y medidas. Ningún color se escribe fuera de este archivo: el resto usa estas variables.
+
+:root {
+  // Paleta de la marca, sacada de la publicación de Instagram del centro (18-12-2026).
+  --crema: #fff2df;
+  --menta: #eaf7e9;
+  --petroleo: #153736;
+  --petroleo-hondo: #0d2726;
+  --verde-azulado: #09645d;
+  --verde-azulado-hondo: #074b46;
+  --coral: #e8785a;
+  --coral-claro: #f7c9b8;
+
+  // Colores de región: la página es crema; .menta y .oscuro (petróleo) los cambian por sección.
+  --fondo: var(--crema);
+  --texto: var(--petroleo);
+  --texto-suave: #3d5f5b;
+  --hilo: rgb(21 55 54 / 0.2);
+  --foco: var(--verde-azulado);
+
+  // Acción principal (escribir al centro): verde azulado sobre claro, crema sobre petróleo.
+  --accion: var(--verde-azulado);
+  --accion-hondo: var(--verde-azulado-hondo);
+  --accion-texto: var(--menta);
+
+  // Un pigmento por tipo de atención; significa lo mismo en toda la página.
+  --amancay: #dc9b2f;
+  --amancay-claro: #f2c260;
+  --amancay-hondo: #6a2f1c;
+  --azulillo: #4a5fb0;
+  --azulillo-claro: #8396dc;
+  --azulillo-hondo: #2c3a78;
+  --chilco: #a8336f;
+  --chilco-claro: #d36a9e;
+  --chilco-hondo: #4f2462;
+
+  // Planta: hojas y tallos en los verdes salvia de la marca.
+  --hoja: #5b9483;
+  --hoja-clara: #78a795;
+  --tallo: #4b8776;
+  --madera: #5b3a2a;
+  --polen: #e9c34a;
+
+  --serif: "Alegreya", Georgia, serif;
+  --sans: "Alegreya Sans", system-ui, sans-serif;
+
+  --paso-1: 0.25rem;
+  --paso-2: 0.5rem;
+  --paso-3: 0.75rem;
+  --paso-4: 1rem;
+  --paso-5: 1.5rem;
+  --paso-6: 2rem;
+  --paso-7: 3rem;
+  --paso-8: 4.5rem;
+  --paso-9: 7rem;
+
+  --ancho: 72rem;
+  --medida: 64ch;
+  --radio: 2px;
+  --salida: cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.menta {
+  --fondo: var(--menta);
+}
+
+.oscuro,
+.barra,
+.pie {
+  --fondo: var(--petroleo);
+  --texto: var(--crema);
+  --texto-suave: #bcd5cd;
+  --hilo: rgb(255 242 223 / 0.2);
+  --foco: var(--crema);
+  --accion: var(--crema);
+  --accion-hondo: var(--menta);
+  --accion-texto: var(--petroleo);
+}
+
+.menta,
+.oscuro {
+  background: var(--fondo);
+  color: var(--texto);
+}
