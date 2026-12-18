@@ -12,6 +12,12 @@ ENTRE MENTES: sitio de un centro de salud mental con varios psicólogos (adultos
 - `npm run build:css` / `npm run watch:css`: compila `scss/main.scss` → `css/main.css`. `css/main.css` es generado: nunca se edita a mano, pero se guarda en git para publicar sin compilar.
 - Ver el sitio: `python -m http.server 4180 --bind 127.0.0.1` en esta carpeta y abrir http://127.0.0.1:4180. Con doble clic el filtro de la enredadera no corre en el navegador integrado.
 
+## Publicación
+
+- Repo: https://github.com/vmirandaa/entre-mentes (público). GitHub Pages publica la rama `main` tal cual, sin compilar: https://vmirandaa.github.io/entre-mentes/
+- Para publicar un cambio: `npm run build:css`, commit (incluido `css/main.css`) y `git push`. Pages tarda cerca de un minuto.
+- El sitio vive bajo `/entre-mentes/`: las rutas de archivos deben ser relativas (`css/main.css`), nunca con `/` inicial.
+
 ## Estructura
 
 - `index.html` (portada) y `privacidad.html`. Los nombres en español son las URLs públicas. La barra (con su botón «Escríbenos») y el pie se repiten en ambas: si cambias uno, cambia el otro.
