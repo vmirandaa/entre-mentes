@@ -41,6 +41,8 @@
 
     <main>
       <section class="atlas menta" aria-labelledby="titulo">
+        <!-- La enredadera la dibuja js/main.js aquí dentro. -->
+        <svg class="vid" aria-hidden="true"></svg>
         <div class="envoltura">
           <div class="atlas-intro">
             <h1 id="titulo">¿Para quién buscas ayuda?</h1>
@@ -51,27 +53,10 @@
             </p>
           </div>
 
-          <div class="enredadera-raiz">
-            <svg class="brote brote-inicio" viewBox="0 0 80 96" aria-hidden="true">
-              <path class="p-t" d="M40 0C40 26 32 38 38 56C42 70 30 76 26 68C23 62 30 59 32 64" />
-              <path class="p-h" d="M38 30C28 28 20 22 18 12C28 14 35 20 38 30Z" />
-              <path class="p-hc" d="M39 44C48 40 56 40 62 44C55 50 46 50 39 44Z" />
-            </svg>
-          </div>
           <ul class="enredadera" aria-label="Elige para quién es la atención">
             <li>
               <a class="rama adultos" href="#equipo" data-filtro="adultos">
-                <svg class="tallo" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true">
-                  <path class="tallo-ancho" d="M50 0C50 25 30 25 30 50S50 75 50 100" />
-                  <path class="tallo-angosto" d="M50 0C26 22 26 34 50 50S74 80 50 100" />
-                </svg>
                 <span class="medallon">
-                  <svg class="hojas" viewBox="0 0 100 100" aria-hidden="true">
-                      <path class="p-h" d="M22 18C12 16 6 8 6 0C14 4 20 10 22 18Z" />
-                      <path class="p-hc" d="M24 16C30 8 38 6 44 8C38 14 31 17 24 16Z" />
-                      <path class="p-hc" d="M78 84C88 86 94 94 94 100C86 97 80 92 78 84Z" />
-                      <path class="p-zarcillo" d="M80 80C88 74 96 78 92 84C89 88 84 84 87 82" />
-                    </svg>
                   <svg class="planta" viewBox="0 0 120 160" aria-hidden="true">
                   <defs>
                     <path id="am-p" d="M0 0C-5.5-5-6-15 0-19C6-15 5.5-5 0 0Z" />
@@ -123,17 +108,7 @@
             </li>
             <li>
               <a class="rama ninos" href="#equipo" data-filtro="ninos">
-                <svg class="tallo" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true">
-                  <path class="tallo-ancho" d="M50 0C50 25 70 25 70 50S50 75 50 100" />
-                  <path class="tallo-angosto" d="M50 0C26 22 26 34 50 50S74 80 50 100" />
-                </svg>
                 <span class="medallon">
-                  <svg class="hojas" viewBox="0 0 100 100" aria-hidden="true">
-                      <path class="p-h" d="M22 18C12 16 6 8 6 0C14 4 20 10 22 18Z" />
-                      <path class="p-hc" d="M24 16C30 8 38 6 44 8C38 14 31 17 24 16Z" />
-                      <path class="p-hc" d="M78 84C88 86 94 94 94 100C86 97 80 92 78 84Z" />
-                      <path class="p-zarcillo" d="M80 80C88 74 96 78 92 84C89 88 84 84 87 82" />
-                    </svg>
                   <svg class="planta" viewBox="0 0 120 160" aria-hidden="true">
                   <defs>
                     <path id="az-p" d="M0 0C-2.8-2.8-3-7.5 0-10C3-7.5 2.8-2.8 0 0Z" />
@@ -191,17 +166,7 @@
             <!-- Opción «Para nosotros» (parejas y familias) sacada por ahora (18-12-2026): falta confirmar si el centro las atiende. Para volver a mostrarla, quitar este comentario.
             <li>
               <a class="rama parejas" href="#equipo" data-filtro="parejas">
-                <svg class="tallo" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true">
-                  <path class="tallo-ancho" d="M50 0C50 25 30 25 30 50S50 75 50 100" />
-                  <path class="tallo-angosto" d="M50 0C26 22 26 34 50 50S74 80 50 100" />
-                </svg>
                 <span class="medallon">
-                  <svg class="hojas" viewBox="0 0 100 100" aria-hidden="true">
-                      <path class="p-h" d="M22 18C12 16 6 8 6 0C14 4 20 10 22 18Z" />
-                      <path class="p-hc" d="M24 16C30 8 38 6 44 8C38 14 31 17 24 16Z" />
-                      <path class="p-hc" d="M78 84C88 86 94 94 94 100C86 97 80 92 78 84Z" />
-                      <path class="p-zarcillo" d="M80 80C88 74 96 78 92 84C89 88 84 84 87 82" />
-                    </svg>
                   <svg class="planta" viewBox="0 0 120 160" aria-hidden="true">
                   <defs>
                     <path id="ch-h" d="M0 0C-4-3-5-9 0-14C5-9 4-3 0 0Z" />
@@ -260,16 +225,6 @@
           </ul>
 
           <div class="atlas-accion">
-            <span class="entrada" aria-hidden="true">
-              <svg class="tallo" viewBox="0 0 100 100" preserveAspectRatio="none">
-                <path d="M50 0C50 45 45 70 47 100" />
-              </svg>
-            </span>
-            <span class="cierre" aria-hidden="true">
-              <svg class="tallo" viewBox="0 0 100 100" preserveAspectRatio="none">
-                <path d="M50 0C26 35 52 60 50 100" />
-              </svg>
-            </span>
             <a
               class="boton boton-principal"
               id="escribir"
@@ -280,12 +235,7 @@
         </div>
       </section>
 
-      <section class="seccion" id="equipo" aria-labelledby="titulo-equipo">
-        <svg class="brote" viewBox="0 0 80 96" aria-hidden="true">
-          <path class="p-t" d="M40 0C40 26 32 38 38 56C42 70 30 76 26 68C23 62 30 59 32 64" />
-          <path class="p-h" d="M38 30C28 28 20 22 18 12C28 14 35 20 38 30Z" />
-          <path class="p-hc" d="M39 44C48 40 56 40 62 44C55 50 46 50 39 44Z" />
-        </svg>
+      <section class="seccion follaje-d follaje-izq" id="equipo" aria-labelledby="titulo-equipo">
         <div class="envoltura">
           <div class="seccion-cabeza">
             <h2 id="titulo-equipo">Nuestro equipo</h2>
@@ -392,12 +342,7 @@
         </div>
       </section>
 
-      <section class="seccion oscuro" id="atencion" aria-labelledby="titulo-atencion">
-        <svg class="brote" viewBox="0 0 80 96" aria-hidden="true">
-          <path class="p-t" d="M40 0C40 26 32 38 38 56C42 70 30 76 26 68C23 62 30 59 32 64" />
-          <path class="p-h" d="M38 30C28 28 20 22 18 12C28 14 35 20 38 30Z" />
-          <path class="p-hc" d="M39 44C48 40 56 40 62 44C55 50 46 50 39 44Z" />
-        </svg>
+      <section class="seccion oscuro follaje-c" id="atencion" aria-labelledby="titulo-atencion">
         <div class="envoltura">
           <div class="seccion-cabeza">
             <h2 id="titulo-atencion">Cómo atendemos</h2>
@@ -439,12 +384,7 @@
         </div>
       </section>
 
-      <section class="seccion menta" aria-labelledby="titulo-empezar">
-        <svg class="brote" viewBox="0 0 80 96" aria-hidden="true">
-          <path class="p-t" d="M40 0C40 26 32 38 38 56C42 70 30 76 26 68C23 62 30 59 32 64" />
-          <path class="p-h" d="M38 30C28 28 20 22 18 12C28 14 35 20 38 30Z" />
-          <path class="p-hc" d="M39 44C48 40 56 40 62 44C55 50 46 50 39 44Z" />
-        </svg>
+      <section class="seccion menta follaje-b follaje-izq" aria-labelledby="titulo-empezar">
         <div class="envoltura">
           <div class="seccion-cabeza">
             <h2 id="titulo-empezar">Cómo empezar</h2>
@@ -467,7 +407,7 @@
         </div>
       </section>
 
-      <section class="seccion" id="preguntas" aria-labelledby="titulo-preguntas">
+      <section class="seccion follaje-e" id="preguntas" aria-labelledby="titulo-preguntas">
         <div class="envoltura">
           <div class="seccion-cabeza">
             <h2 id="titulo-preguntas">Preguntas frecuentes</h2>
@@ -530,12 +470,7 @@
         </div>
       </section>
 
-      <section class="seccion contacto oscuro" id="contacto" aria-labelledby="titulo-contacto">
-        <svg class="brote" viewBox="0 0 80 96" aria-hidden="true">
-          <path class="p-t" d="M40 0C40 26 32 38 38 56C42 70 30 76 26 68C23 62 30 59 32 64" />
-          <path class="p-h" d="M38 30C28 28 20 22 18 12C28 14 35 20 38 30Z" />
-          <path class="p-hc" d="M39 44C48 40 56 40 62 44C55 50 46 50 39 44Z" />
-        </svg>
+      <section class="seccion contacto oscuro follaje-f follaje-izq" id="contacto" aria-labelledby="titulo-contacto">
         <div class="envoltura">
           <div>
             <div class="seccion-cabeza">

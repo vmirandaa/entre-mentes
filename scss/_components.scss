@@ -171,7 +171,7 @@
   --pigmento-hondo: var(--chilco-hondo);
 }
 
-// La enredadera: un tallo que serpentea y en cada curva un medallón con su planta (la opción es todo el enlace).
+// Las opciones de la portada: en cada una, un medallón con su planta. La enredadera que las une va en .vid.
 .rama {
   position: relative;
   display: grid;
@@ -188,7 +188,7 @@
   }
 }
 
-// Solo el círculo (sin las hojas de alrededor) y el título reciben el puntero.
+// Solo el círculo y el título reciben el puntero.
 .medallon,
 .rama-texto strong {
   pointer-events: auto;
@@ -198,36 +198,10 @@
   border-radius: 50%;
 }
 
-.hojas {
-  pointer-events: none;
-}
-
 // Con teclado, el foco se marca en el texto en vez de en toda la fila.
 .rama:focus-visible strong {
   outline: 3px solid var(--foco);
   outline-offset: 4px;
-}
-
-// El tramo de tallo de cada rama se estira con ella; el trazo mantiene su grosor.
-.tallo {
-  position: absolute;
-  inset: 0;
-  width: 100%;
-  height: 100%;
-  overflow: visible;
-  pointer-events: none;
-
-  path {
-    fill: none;
-    stroke: var(--hoja);
-    stroke-width: 4;
-    stroke-linecap: round;
-    vector-effect: non-scaling-stroke;
-  }
-}
-
-.tallo-angosto {
-  display: none;
 }
 
 .medallon {
@@ -270,16 +244,6 @@
   }
 }
 
-// Hojas y zarcillo que asoman por detrás del círculo, donde entra y sale el tallo.
-.hojas {
-  position: absolute;
-  inset: -22%;
-  z-index: 0;
-  width: 144%;
-  height: 144%;
-  overflow: visible;
-}
-
 .rama-texto {
   display: grid;
   gap: var(--paso-1);
@@ -310,10 +274,6 @@
     grid-row: 1;
   }
 
-  .hojas {
-    transform: scaleX(-1);
-  }
-
   .rama-texto {
     grid-column: 1 / 6;
     grid-row: 1;
@@ -339,24 +299,12 @@
   text-underline-offset: 0.18em;
 }
 
-// En celular el tallo baja por la izquierda y el texto queda a su lado.
+// En celular las flores van a la izquierda y el texto queda a su lado.
 @media (max-width: 40rem) {
   .rama,
   .enredadera li:nth-child(even) .rama {
     grid-template-columns: 7rem minmax(0, 1fr);
     min-height: 9.5rem;
-  }
-
-  .tallo {
-    width: 7rem;
-  }
-
-  .tallo-ancho {
-    display: none;
-  }
-
-  .tallo-angosto {
-    display: inline;
   }
 
   .medallon,
@@ -376,43 +324,51 @@
   }
 }
 
-// Brote: el tallo que continúa al comienzo de cada sección.
-.brote {
+// La enredadera: un solo dibujo que js/main.js traza por detrás de las flores y del botón.
+.vid {
   position: absolute;
-  top: 0;
-  left: 50%;
-  width: 5rem;
-  height: 6rem;
-  transform: translateX(-50%);
+  inset: 0;
+  z-index: -1;
+  width: 100%;
+  height: 100%;
   overflow: visible;
+  pointer-events: none;
 
-  .p-t {
-    stroke: var(--hoja);
-    stroke-width: 4;
+  path {
+    fill: none;
+    stroke-linecap: round;
+  }
+
+  .vid-hoja {
+    fill: var(--hoja);
+
+    &.clara {
+      fill: var(--hoja-clara);
+    }
   }
 }
 
-// Donde nace la enredadera: un brote dado vuelta, con el zarcillo hacia arriba.
-.enredadera-raiz {
-  position: relative;
-  height: 4rem;
-
-  .brote-inicio {
-    top: auto;
-    bottom: 0;
-    transform: translateX(-50%) scaleY(-1);
-  }
+.vid-tallo {
+  stroke: var(--tallo);
+  stroke-width: 4;
 }
 
-@media (max-width: 40rem) {
-  .brote {
-    left: calc(var(--paso-5) + 3.5rem);
-    height: 4.5rem;
-  }
+// La hebra fina que se enrosca alrededor del tallo, los zarcillos y las ramitas.
+.vid-hebra,
+.vid-zarcillo {
+  stroke: var(--hoja-clara);
+  stroke-width: 2;
+}
 
-  .enredadera-raiz .brote-inicio {
-    left: 3.5rem;
-  }
+.vid-ramita {
+  stroke: var(--tallo);
+  stroke-width: 2;
+}
+
+.vid-nervio {
+  stroke: var(--menta);
+  stroke-width: 1;
+  opacity: 0.7;
 }
 
 // Clases de las plantas dibujadas (capas de color plano, sin sombras). Van sin ancestro en el selector

@@ -16,6 +16,7 @@
   --texto: var(--petroleo);
   --texto-suave: #3d5f5b;
   --hilo: rgb(21 55 54 / 0.2);
+  --follaje: rgb(91 148 131 / 0.2); // hojas de los costados: salvia muy diluida
   --foco: var(--verde-azulado);
 
   // Acción principal (escribir al centro): verde azulado sobre claro, crema sobre petróleo.
@@ -72,6 +73,7 @@
   --texto: var(--crema);
   --texto-suave: #bcd5cd;
   --hilo: rgb(255 242 223 / 0.2);
+  --follaje: rgb(120 167 149 / 0.16);
   --foco: var(--crema);
   --accion: var(--crema);
   --accion-hondo: var(--menta);

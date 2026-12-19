@@ -55,11 +55,11 @@
 }
 
 .enredadera {
-  padding: 0;
+  padding: var(--paso-6) 0 0; // lugar para el rulo con que nace la enredadera
   list-style: none;
 }
 
-// El tallo termina en el botón y sigue hacia la sección siguiente.
+// La enredadera (.vid) se ubica respecto de la portada.
 .atlas {
   position: relative;
 }
@@ -73,27 +73,6 @@
   text-align: center;
 
 
-}
-
-// El tallo llega al botón y sale por debajo con una curva suave, hasta el brote de la sección siguiente.
-// Las dos uniones quedan escondidas detrás del botón.
-.entrada,
-.cierre {
-  position: absolute;
-  left: 50%;
-  width: 4rem;
-  transform: translateX(-50%);
-  pointer-events: none;
-}
-
-.entrada {
-  top: 0;
-  height: calc(var(--paso-6) + 24px);
-}
-
-.cierre {
-  top: calc(var(--paso-6) + 24px);
-  bottom: calc(-1 * var(--paso-8));
 }
 
 .atlas-accion .boton {
@@ -125,19 +104,6 @@
 
   }
 
-  // En celular el tallo baja por la izquierda, alineado con el resto de la enredadera.
-  .entrada,
-  .cierre {
-    left: 3.5rem;
-
-    .tallo {
-      width: 100%;
-    }
-  }
-
-  .cierre {
-    bottom: calc(-1 * var(--paso-7));
-  }
 }
 
 // Equipo
@@ -441,5 +407,93 @@
   .contacto .envoltura {
     grid-template-columns: 1fr;
     gap: var(--paso-5);
+  }
+}
+
+// Follaje de los costados: siete ramas distintas, ninguna repetida (assets/follaje-a…g.svg, generadas con tools/follaje.py)
+// usadas como máscara y pintadas con --follaje. Van detrás del contenido y no reciben clics.
+// Una sola por sección y alternando lados; la portada es la única con dos (derecha arriba, izquierda abajo).
+.atlas,
+.seccion {
+  isolation: isolate;
+}
+
+.atlas::before,
+.atlas::after,
+.seccion::after {
+  content: "";
+  position: absolute;
+  z-index: -1;
+  top: var(--paso-7);
+  right: 0;
+  width: var(--follaje-ancho, clamp(6rem, 17vw, 15rem));
+  aspect-ratio: var(--follaje-forma, 2 / 5);
+  background: var(--follaje);
+  -webkit-mask: var(--follaje-rama, url("../assets/follaje-a.svg")) no-repeat top right / contain;
+  mask: var(--follaje-rama, url("../assets/follaje-a.svg")) no-repeat top right / contain;
+  pointer-events: none;
+}
+
+.atlas::before {
+  top: 13rem;
+}
+
+// La segunda rama de la portada: con bayas, colgando a la izquierda junto a la segunda flor.
+.atlas::after {
+  --follaje-rama: url("../assets/follaje-g.svg");
+  --follaje-forma: 1 / 2;
+  --follaje-ancho: clamp(6rem, 16vw, 14rem);
+
+  top: auto;
+  right: auto;
+  bottom: var(--paso-6);
+  left: 0;
+  transform: scaleX(-1);
+}
+
+.follaje-b {
+  --follaje-rama: url("../assets/follaje-b.svg");
+  --follaje-forma: 4 / 5;
+  --follaje-ancho: clamp(7rem, 18vw, 15rem);
+}
+
+.follaje-c {
+  --follaje-rama: url("../assets/follaje-c.svg");
+  --follaje-forma: 2 / 7;
+  --follaje-ancho: clamp(4.5rem, 12vw, 10rem);
+}
+
+.follaje-d {
+  --follaje-rama: url("../assets/follaje-d.svg");
+  --follaje-forma: 16 / 17;
+  --follaje-ancho: clamp(8rem, 22vw, 19rem);
+}
+
+.follaje-e {
+  --follaje-rama: url("../assets/follaje-e.svg");
+  --follaje-forma: 11 / 21;
+  --follaje-ancho: clamp(6.5rem, 17vw, 14rem);
+}
+
+.follaje-f {
+  --follaje-rama: url("../assets/follaje-f.svg");
+  --follaje-forma: 9 / 23;
+  --follaje-ancho: clamp(5rem, 14vw, 12rem);
+}
+
+// A la izquierda la rama sube desde la esquina de abajo.
+.seccion.follaje-izq::after {
+  top: auto;
+  right: auto;
+  bottom: var(--paso-5);
+  left: 0;
+  transform: scale(-1);
+}
+
+// En celular solo quedan las ramas de la derecha, para no cruzar el texto.
+@media (max-width: 40rem) {
+  .atlas::after,
+  .seccion.follaje-izq::after {
+    content: none;
   }
 }

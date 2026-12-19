@@ -21,8 +21,8 @@ ENTRE MENTES: sitio de un centro de salud mental con varios psicólogos (adultos
 ## Estructura
 
 - `index.html` (portada) y `privacidad.html`. Los nombres en español son las URLs públicas. La barra (con su botón «Escríbenos») y el pie se repiten en ambas: si cambias uno, cambia el otro.
-- `js/main.js`: script clásico (no módulo). Las opciones de la enredadera (hoy dos: «Para mí» y «Para mi hijo o hija»; «Para nosotros» está comentada en `index.html` hasta confirmar si atienden parejas y familias) filtran el equipo por `data-filtro` / `data-atiende`, dicen el resultado en palabras, cambian el mensaje del botón de WhatsApp y muestran cuántos profesionales atienden cada caso (`data-cuenta`). Sin JavaScript todo se ve igual y las opciones solo bajan al equipo.
-- `scss/`: `_tokens.scss` (paleta y medidas: el único lugar con colores), `_fonts.scss`, `_base.scss`, `_components.scss` (barra, botones, enredadera, plantas, brotes, pie) y una parte por página en `scss/pages/`.
+- `js/main.js`: script clásico (no módulo). Las opciones de la enredadera (hoy dos: «Para mí» y «Para mi hijo o hija»; «Para nosotros» está comentada en `index.html` hasta confirmar si atienden parejas y familias) filtran el equipo por `data-filtro` / `data-atiende`, dicen el resultado en palabras, cambian el mensaje del botón de WhatsApp y muestran cuántos profesionales atienden cada caso (`data-cuenta`). Sin JavaScript todo se ve igual y las opciones solo bajan al equipo. El mismo script dibuja la enredadera de la portada dentro de `svg.vid` (`dibujarVid`), a partir de la posición de las flores; sin JavaScript no hay enredadera.
+- `scss/`: `_tokens.scss` (paleta y medidas: el único lugar con colores), `_fonts.scss`, `_base.scss`, `_components.scss` (barra, botones, opciones y enredadera de la portada, plantas, pie) y una parte por página en `scss/pages/`.
 - Las plantas son SVG dentro del HTML, dibujadas en capas de color plano. Sus clases empiezan con `p-` y van sin ancestro en el selector, porque las flores se repiten con `<use>` y el selector no cruza al interior de cada copia.
 - `assets/fonts/`: Alegreya (títulos) y Alegreya Sans (texto), guardadas en el proyecto.
 
