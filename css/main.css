@@ -424,7 +424,7 @@ svg {
   font: italic 400 2rem / 1 var(--serif);
 }
 .lista-numerada h3 {
-  font-size: 1.375rem;
+  font-size: 1.5rem;
 }
 .lista-numerada p {
   max-width: var(--medida);
@@ -678,7 +678,7 @@ h2 {
   background: var(--tarjeta);
 }
 .persona h3 {
-  font-size: 1.375rem;
+  font-size: 1.5rem;
 }
 .persona .boton {
   justify-self: start;
@@ -834,7 +834,7 @@ h2 {
   background: var(--tarjeta);
 }
 .precio h3 {
-  font-size: 1.375rem;
+  font-size: 1.5rem;
 }
 .precio ul {
   display: grid;
