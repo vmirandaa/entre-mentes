@@ -92,7 +92,7 @@ svg {
 }
 
 .envoltura {
-  width: min(100% - 2 * var(--paso-5), var(--ancho));
+  width: min(100% - 2 * clamp(var(--paso-4), 3vw, var(--paso-7)), var(--ancho));
   margin-inline: auto;
 }
 

@@ -28,5 +28,5 @@ ENTRE MENTES: sitio de un centro de salud mental con varios psicólogos (adultos
 
 ## Datos por confirmar
 
-- Todo lo envuelto en `<span class="dato-ejemplo">` es un dato inventado de ejemplo (dirección, precios, horario, contacto, registros, respuestas de preguntas, datos de privacidad) que el centro debe reemplazar; no tiene estilo propio, la clase sirve para encontrarlos. Los seis perfiles del equipo también son de ejemplo, y el pie lo avisa.
+- Todo lo envuelto en `<span class="dato-ejemplo">` es un dato inventado de ejemplo (dirección, precios, horario, contacto, registros, respuestas de preguntas, datos de privacidad) que el centro debe reemplazar; no tiene estilo propio, la clase sirve para encontrarlos. Los cuatro perfiles del equipo también son de ejemplo, y el pie lo avisa.
 - El número de WhatsApp de prueba es `56900000000`: para cambiarlo, reemplázalo en todo `index.html` y `privacidad.html`.

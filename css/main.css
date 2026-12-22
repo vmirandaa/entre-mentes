@@ -113,7 +113,7 @@
   --paso-7: 3rem;
   --paso-8: 4.5rem;
   --paso-9: 7rem;
-  --ancho: 72rem;
+  --ancho: 108rem;
   --medida: 64ch;
   --radio: 1.75rem;
   --radio-chico: 1rem;
@@ -240,7 +240,7 @@ svg {
 }
 
 .envoltura {
-  width: min(100% - 2 * var(--paso-5), var(--ancho));
+  width: min(100% - 2 * clamp(var(--paso-4), 3vw, var(--paso-7)), var(--ancho));
   margin-inline: auto;
 }
 
@@ -565,7 +565,7 @@ h2 {
   grid-template-columns: repeat(2, minmax(0, 1fr));
   gap: var(--paso-4);
   width: 100%;
-  max-width: 58rem;
+  max-width: 80rem;
   padding: 0;
   list-style: none;
   text-align: left;
@@ -650,7 +650,19 @@ h2 {
 
 .personas {
   display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(min(100%, 20rem), 1fr));
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+@media (min-width: 80rem) {
+  .personas {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+}
+@media (max-width: 40rem) {
+  .personas {
+    grid-template-columns: 1fr;
+  }
+}
+.personas {
   gap: var(--paso-4);
   padding: 0;
   list-style: none;

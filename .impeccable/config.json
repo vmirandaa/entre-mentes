@@ -29,6 +29,15 @@
         ],
         "createdAt": "2026-12-18T18:15:10.907Z",
         "reason": "Crema de la marca del centro, medida en sus imagenes de Instagram; el usuario pidio copiar esa paleta."
+      },
+      {
+        "rule": "italic-serif-display",
+        "value": "*",
+        "files": [
+          "index.html"
+        ],
+        "createdAt": "2026-12-22T16:17:15.848Z",
+        "reason": "Palabras en serif cursiva dentro de titulos sans: tomado a proposito de la referencia The Practice que envio el cliente"
       }
     ]
   }
