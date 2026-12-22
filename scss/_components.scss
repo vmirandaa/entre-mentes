@@ -14,7 +14,7 @@
     padding: var(--paso-2) var(--paso-2) var(--paso-2) var(--paso-5);
     border: 1px solid var(--hilo);
     border-radius: var(--radio-pildora);
-    background: rgb(251 248 243 / 0.88);
+    background: color-mix(in srgb, var(--papel) 88%, transparent);
     backdrop-filter: blur(12px);
   }
 
@@ -128,12 +128,12 @@
 .boton-chico {
   min-height: 44px;
   padding: var(--paso-2) var(--paso-5);
-  font-size: 0.9375rem;
+  font-size: 1rem;
 }
 
 // Panel: bloque grande de esquinas redondeadas con su propio color.
 .panel {
-  padding: clamp(var(--paso-5), 5vw, var(--paso-8));
+  padding: clamp(var(--paso-5), 5vw, 6rem) clamp(var(--paso-5), 5vw, var(--paso-8));
   border-radius: var(--radio);
 }
 
@@ -191,10 +191,11 @@
   gap: var(--paso-2) var(--paso-6);
   padding-top: var(--paso-5);
   border-top: 1px solid var(--hilo);
-  font-size: 0.9375rem;
+  font-size: 1rem;
 
   a {
     display: inline;
+    padding-block: 0.5rem; // zona táctil de 44 px
     text-decoration: underline;
   }
 }

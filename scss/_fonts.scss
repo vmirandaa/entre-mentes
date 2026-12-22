@@ -21,7 +21,7 @@
   }
 }
 
-// Alegreya (títulos) es variable: un archivo sirve todos los pesos. Alegreya Sans (texto) trae un archivo por peso.
+// Alegreya (palabras en cursiva) es variable: un archivo sirve todos los pesos. Alegreya Sans (títulos y texto) trae un archivo por peso.
 @include face("Alegreya", "alegreya");
 @include face("Alegreya", "alegreya-italic", italic);
 @include face("Alegreya Sans", "alegreya-sans-400", normal, 400);

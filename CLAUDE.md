@@ -1,6 +1,6 @@
 # CLAUDE.md
 
-ENTRE MENTES: sitio de un centro de salud mental con varios psicólogos (adultos, niños y adolescentes, parejas y familias; presencial y online). Todo el texto visible, los comentarios y la documentación van en español. `PRODUCT.md` tiene la verdad del producto, `design.md` el sistema de diseño (leerlo antes de tocar estilos) y `PENDIENTES.md` lo que falta confirmar o hacer.
+ENTRE MENTES: sitio de un centro de salud mental con varios psicólogos (adultos, niños y adolescentes; parejas y familias por confirmar; en la consulta y online). Todo el texto visible, los comentarios y la documentación van en español. `PRODUCT.md` tiene la verdad del producto, `design.md` el sistema de diseño (leerlo antes de tocar estilos) y `PENDIENTES.md` lo que falta confirmar o hacer.
 
 ## Etapas
 
@@ -22,9 +22,9 @@ ENTRE MENTES: sitio de un centro de salud mental con varios psicólogos (adultos
 ## Estructura
 
 - `index.html` (portada) y `privacidad.html`. Los nombres en español son las URLs públicas. La barra (con su botón «Pedir hora») y el pie se repiten en ambas: si cambias uno, cambia el otro.
-- `js/main.js`: script clásico (no módulo). Las opciones del selector de la portada y los filtros del riel del equipo (hoy dos: «Para mí» y «Para mi hijo o hija»; falta confirmar si atienden parejas y familias) filtran el equipo por `data-filtro` / `data-atiende`, dicen el resultado en palabras, cambian el mensaje del botón de WhatsApp y muestran cuántos profesionales atienden cada caso (`data-cuenta`). Sin JavaScript todo se ve igual y las opciones solo bajan al equipo.
+- `js/main.js`: script clásico (no módulo). Las dos tarjetas de la portada y los filtros junto al título del equipo (hoy dos: «Para mí» y «Para mi hijo o hija»; falta confirmar si atienden parejas y familias) filtran el equipo por `data-filtro` / `data-atiende`, dicen el resultado en palabras, cambian el mensaje del botón de WhatsApp y muestran cuántos profesionales atienden cada caso (`data-cuenta`). Sin JavaScript todo se ve igual y las opciones solo bajan al equipo.
 - `scss/`: `_tokens.scss` (paleta y medidas: el único lugar con colores), `_fonts.scss`, `_base.scss`, `_components.scss` (barra, marca, botones, panel, pie) y una parte por página en `scss/pages/`.
-- `assets/fonts/`: Alegreya (títulos) y Alegreya Sans (texto), guardadas en el proyecto.
+- `assets/fonts/`: Alegreya Sans (títulos y texto) y Alegreya (palabras en cursiva), guardadas en el proyecto.
 
 ## Datos por confirmar
 

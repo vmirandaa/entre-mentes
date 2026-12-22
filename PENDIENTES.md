@@ -2,9 +2,9 @@
 
 Ideas y pedidos para retomar más adelante. No están hechos.
 
-## Dónde quedamos (17-12-2026)
+## Dónde quedamos (22-12-2026)
 
-La página informativa (Etapa 1) está armada con datos de ejemplo: portada con la enredadera de dos opciones que filtran el equipo («Para nosotros» sacada el 18-12-2026), equipo, cómo atendemos, cómo empezar, preguntas frecuentes, aviso de crisis, contacto y privacidad. Falta todo lo que debe dar el centro.
+La página informativa (Etapa 1) está armada con datos de ejemplo: portada con dos tarjetas que filtran el equipo, equipo, valores, preguntas frecuentes, cierre con los pasos para empezar y el contacto, aviso de crisis y privacidad. Es el rediseño de la rama `rediseno`; lo publicado (`main`) todavía es la versión floral. Falta todo lo que debe dar el centro.
 
 ## Visto en el Instagram del centro (18-12-2026), por confirmar antes de pasarlo al sitio
 
@@ -12,10 +12,10 @@ Publicación https://www.instagram.com/p/DhGQaAjGvG0 de @entrementesrancagua. De
 
 - Están en el centro de Rancagua (ya puesto en la portada).
 - Precio diferencial para pacientes FONASA.
-- Atienden a niños, adolescentes y adultos. **No mencionan parejas ni familias**: la opción «Para nosotros» ya se sacó de la portada (queda comentada en `index.html`). Si las atienden, se vuelve a mostrar; si no, sacar también las menciones en los perfiles de ejemplo.
+- Atienden a niños, adolescentes y adultos. **No mencionan parejas ni familias**: la portada no tiene opción «Para nosotros». Si las atienden, se agrega una tercera tarjeta.
 - Áreas: ansiedad y estrés; duelo y adaptación a los cambios; regulación emocional y autoestima; trastornos de la personalidad; consumo problemático y adicciones. Acompañan a personas neurodivergentes.
 - Infantil: miedos y ansiedad de separación, manejo de emociones y frustración, cambios de ánimo y conducta, adaptación escolar y vínculos con pares, autoestima y autonomía; apoyo a niños y niñas neurodivergentes.
-- Ya tienen logo (una cabeza de perfil con un árbol por dentro) y un letrero «Entre Mentes · Salud y Bienestar». Pedir el logo en buena calidad (SVG o PNG grande) para reemplazar la ramita temporal.
+- Ya tienen logo (una cabeza de perfil con un árbol por dentro) y un letrero «Entre Mentes · Salud y Bienestar». Pedir el logo en buena calidad (SVG o PNG grande) para reemplazar la marca provisional de dos círculos.
 - El contacto hoy es por mensaje directo de Instagram: confirmar si el sitio usa WhatsApp, Instagram o ambos.
 
 ## Del centro, para publicar
@@ -24,7 +24,7 @@ Publicación https://www.instagram.com/p/DhGQaAjGvG0 de @entrementesrancagua. De
 - Número de WhatsApp y correo (hoy `56900000000`, `+56 9 0000 0000` y `hola@ejemplo.cl`). Todos los datos de ejemplo están marcados con `class="dato-ejemplo"` en el HTML.
 - Equipo real: nombre, título, enfoque, a quién atiende, temas, modalidad y número de registro en la Superintendencia de Salud. ¿Con o sin foto?
 - Duración y valor de la sesión, boleta y reembolso (Isapre, Fonasa, seguros), política de cancelación, edad mínima de los niños.
-- Logo (hoy una ramita temporal en `favicon.svg` y en la barra).
+- Logo (hoy una marca provisional de dos círculos en `favicon.svg`, la barra y el pie).
 - Razón social, RUT y dirección para `privacidad.html`; que un abogado revise ese texto.
 - Verificar antes de publicar el dato de la línea `*4141` (prevención del suicidio, MINSAL) que sale en el aviso de crisis.
 
@@ -42,9 +42,9 @@ Publicación https://www.instagram.com/p/DhGQaAjGvG0 de @entrementesrancagua. De
 
 ## Rediseño del 22-12-2026 (rama `rediseno`)
 
-- **Fotos:** las referencias del centro se apoyan en fotografías. Faltan fotos del equipo (hoy retratos con iniciales) y del lugar.
+- **Fotos:** las referencias del centro se apoyan en fotografías. Faltan fotos del equipo (hoy las tarjetas van sin foto) y del lugar.
 - **Logo:** la marca de dos círculos es provisional; el centro tiene logo propio (cabeza con árbol).
-- **Precios, formas de pago y las tres ventajas** son de ejemplo: confirmar con el centro.
+- **Precios, formas de pago y los tres pasos para empezar** son de ejemplo: confirmar con el centro.
 - **Tercera tarjeta «Para nosotros»** (parejas y familias): no está; agregarla si el centro confirma que atiende esos casos.
 - **Botón «Pedir hora»:** lleva a WhatsApp hasta que exista la agenda.
 - Decidir con el cliente si el rediseño reemplaza a `main`.

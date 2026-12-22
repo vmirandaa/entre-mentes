@@ -41,7 +41,11 @@ for (const opcion of opciones) {
   // El enlace sigue bajando al equipo; aquí solo se filtra.
   opcion.addEventListener("click", () => filtrar(opcion.dataset.filtro));
 }
-verTodo.addEventListener("click", () => filtrar(null));
+verTodo.addEventListener("click", () => {
+  filtrar(null);
+  // El botón se oculta al pulsarlo: el foco pasa al primer filtro para no quedar en el vacío.
+  document.querySelector(".filtro")?.focus();
+});
 
 // Cuántas personas atienden cada caso, al lado de cada opción.
 for (const cuenta of document.querySelectorAll("[data-cuenta]")) {

@@ -1,15 +1,16 @@
-// Portada del sitio, de arriba hacia abajo. Cada sección tiene su propia composición:
-// ninguna repite la de la anterior. Cortes: desde 80rem (grande), 56–80rem (medio), bajo 40rem (celular).
+// Portada del sitio, de arriba hacia abajo. Estructura intermedia (22-12-2026): una pregunta por sección,
+// pocos bloques grandes, máximo dos columnas de lectura y el detalle plegado con <details>.
+// Cortes: desde 80rem (grande), 56–80rem (medio), bajo 40rem (celular). Letra mínima: 1rem.
 
 .seccion {
-  padding-top: clamp(var(--paso-7), 9vw, var(--paso-9));
+  padding-top: clamp(var(--paso-8), 8vw, 9.5rem);
 }
 
 h2 {
   font-size: clamp(2rem, 1.3rem + 2.8vw, 3.5rem);
 }
 
-// Punto de color por público: significa lo mismo en el selector, el equipo y las preguntas.
+// Punto de color por público: significa lo mismo en la portada, el equipo y las preguntas.
 .adultos {
   --punto: var(--adultos);
 }
@@ -18,51 +19,170 @@ h2 {
   --punto: var(--ninos);
 }
 
-.parejas {
-  --punto: var(--parejas);
+@mixin punto($tamano: 0.6em) {
+  content: "";
+  flex: none;
+  width: $tamano;
+  height: $tamano;
+  border-radius: 50%;
+  background: var(--punto);
 }
 
-// ——— 1. Portada: titular a la izquierda, selector a la derecha y un índice de datos abajo.
+// Desplegable propio (registros, condiciones de pago): una línea con flecha, sin caja.
+.plegado {
+  summary {
+    display: inline-flex;
+    align-items: center;
+    gap: var(--paso-3);
+    min-height: 44px;
+    font-weight: 500;
+    cursor: pointer;
+    list-style: none;
+    text-decoration: underline;
+    text-decoration-thickness: 1px;
+    text-underline-offset: 0.25em;
+
+    &::-webkit-details-marker {
+      display: none;
+    }
+
+    &::before {
+      content: "";
+      flex: none;
+      width: 0.5em;
+      height: 0.5em;
+      border-right: 2px solid currentColor;
+      border-bottom: 2px solid currentColor;
+      transform: translateY(-0.15em) rotate(45deg);
+      transition: transform 0.2s var(--salida);
+    }
+  }
+
+  &[open] summary::before {
+    transform: translateY(0.1em) rotate(-135deg);
+  }
+}
+
+// ——— 1. Portada: el titular al centro y dos mitades de color para elegir. Una sola idea.
 .portada {
-  padding-top: clamp(var(--paso-6), 6vw, var(--paso-8));
+  padding-top: clamp(var(--paso-6), 5vw, var(--paso-8));
 
   .envoltura {
     display: grid;
-    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
-    gap: var(--paso-6);
-    align-items: center;
+    justify-items: center;
+    gap: var(--paso-5);
+    text-align: center;
   }
 
   h1 {
-    max-width: 17ch;
-    font-size: clamp(2.75rem, 1.2rem + 4.4vw, 5.5rem);
-    line-height: 1;
-  }
-}
+    max-width: 22ch;
+    font-size: clamp(2.5rem, 1.2rem + 4.6vw, 5.5rem);
+    line-height: 1.02;
 
-.portada-texto {
-  display: grid;
-  gap: var(--paso-5);
+    em {
+      display: block;
+    }
+  }
 }
 
 .portada-lugar {
   color: var(--texto-suave);
-  font-size: 1rem;
   font-weight: 500;
 }
 
-.portada-bajada {
-  max-width: 46ch;
-  color: var(--texto-suave);
-  font-size: clamp(1.125rem, 1rem + 0.5vw, 1.375rem);
+.opciones {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--paso-4);
+  width: 100%;
+  margin-top: var(--paso-5);
+  padding: 0;
+  list-style: none;
+  text-align: left;
 }
 
-// Aviso de crisis: una línea con filete coral, sin caja.
+.opcion {
+  display: grid;
+  grid-template-rows: auto 1fr auto auto;
+  gap: var(--paso-3);
+  height: 100%;
+  min-height: clamp(17rem, 38vh, 26rem);
+  padding: clamp(var(--paso-5), 3vw, var(--paso-7));
+  border: 2px solid transparent;
+  border-radius: var(--radio);
+  color: var(--texto);
+  text-decoration: none;
+  transition:
+    transform 0.3s var(--salida),
+    border-color 0.3s var(--salida);
+
+  &.adultos {
+    background: var(--durazno);
+  }
+
+  &.ninos {
+    background: var(--salvia);
+  }
+
+  strong {
+    align-self: end;
+    font-size: clamp(2.25rem, 1.4rem + 2.6vw, 4rem);
+    font-weight: 500;
+    letter-spacing: -0.02em;
+    line-height: 1;
+  }
+
+  &:hover {
+    transform: translateY(-4px);
+  }
+
+  // La opción elegida queda marcada con borde.
+  &[aria-current="true"] {
+    border-color: var(--petroleo);
+  }
+}
+
+.opcion-publico {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--paso-2);
+  font-weight: 700;
+
+  &::before {
+    @include punto(0.7em);
+  }
+}
+
+.opcion-temas {
+  max-width: 40ch;
+  color: var(--texto-suave);
+  font-size: 1.1875rem;
+}
+
+.opcion-pie {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--paso-4);
+  margin-top: var(--paso-3);
+  padding-top: var(--paso-4);
+  border-top: 1px solid var(--hilo);
+  font-weight: 700;
+}
+
+.opcion-flecha {
+  font-size: 1.5rem;
+  line-height: 1;
+}
+
+// Aviso de crisis: una franja con filete coral. En el HTML va antes de las tarjetas (para lectores de
+// pantalla y para que en celular quede en la primera pantalla); en pantallas anchas se muestra debajo.
 .urgencia {
-  max-width: 56ch;
+  width: 100%;
+  max-width: 60ch;
   padding: var(--paso-1) 0 var(--paso-1) var(--paso-4);
   border-left: 3px solid var(--coral);
-  font-size: 1rem;
+  text-align: left;
 
   strong,
   a {
@@ -71,176 +191,62 @@ h2 {
   }
 }
 
-.selector {
-  padding: var(--paso-5);
-  border: 1px solid var(--hilo);
-  border-radius: var(--radio);
-  background: var(--papel);
+// 40.0625rem y no 40rem: a 640 px exactos no debe coincidir con el corte de celular.
+@media (min-width: 40.0625rem) {
+  .urgencia {
+    order: 1;
+    max-width: none;
+    margin-top: var(--paso-3);
+  }
 }
 
-.portada-pregunta {
-  margin: 0 0 var(--paso-3);
-  padding-inline: var(--paso-4);
-  font-size: 1.5rem;
-  letter-spacing: -0.01em;
+@media (max-width: 40rem) {
+  .portada .envoltura {
+    justify-items: start;
+    text-align: left;
+  }
+
+  .opciones {
+    grid-template-columns: 1fr;
+    margin-top: 0;
+  }
+
+  .opcion {
+    min-height: 13rem;
+  }
 }
 
-.opciones {
+@media (prefers-reduced-motion: reduce) {
+  .opcion:hover {
+    transform: none;
+  }
+
+  .plegado summary::before,
+  .preguntas-grupo summary::before {
+    transition: none;
+  }
+}
+
+// Zona táctil de 44 px para los enlaces dentro de una frase, sin cambiar el alto de línea.
+.urgencia a,
+.cierre-llamado p a {
+  padding-block: 0.5rem;
+}
+
+// ——— 2. Equipo: título y filtros en una fila; cuatro tarjetas grandes en 2 × 2.
+.equipo-cabeza {
   display: grid;
-  padding: 0;
-  list-style: none;
-
-  li + li {
-    border-top: 1px solid var(--hilo);
-  }
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: end;
+  gap: var(--paso-4) var(--paso-7);
+  margin-bottom: var(--paso-6);
 }
 
-.opcion {
-  display: grid;
-  grid-template-columns: auto minmax(0, 1fr) auto;
-  align-items: center;
-  gap: var(--paso-4);
-  padding: var(--paso-5) var(--paso-4);
-  border-radius: var(--radio-chico);
-  color: var(--texto);
-  text-decoration: none;
-  transition: background-color 0.2s var(--salida);
-
-  &:hover {
-    background: var(--arena-honda);
-  }
-
-  // La opción elegida queda marcada.
-  &[aria-current="true"] {
-    background: var(--arena-honda);
-    box-shadow: inset 0 0 0 2px var(--petroleo);
-  }
-}
-
-.opcion-punto {
-  width: 0.75rem;
-  height: 0.75rem;
-  border-radius: 50%;
-  background: var(--punto);
-}
-
-.opcion-texto {
+.equipo-control {
   display: grid;
   gap: var(--paso-1);
-
-  strong {
-    font-size: clamp(1.5rem, 1.2rem + 1vw, 2rem);
-    font-weight: 500;
-    letter-spacing: -0.02em;
-    line-height: 1.1;
-  }
-
-  > span {
-    color: var(--texto-suave);
-  }
-
-  .opcion-cuenta {
-    color: var(--texto);
-    font-size: 0.9375rem;
-    font-weight: 700;
-  }
-}
-
-.opcion-flecha {
-  font-size: 1.5rem;
-}
-
-// Índice de tres datos que llevan a su sección.
-.sumario {
-  grid-column: 1 / -1;
-  display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
-  border-top: 1px solid var(--hilo);
-
-  div {
-    padding: var(--paso-4) var(--paso-5);
-
-    &:first-child {
-      padding-left: 0;
-    }
-
-    & + div {
-      border-left: 1px solid var(--hilo);
-    }
-  }
-
-  dt {
-    color: var(--texto-suave);
-    font-size: 0.875rem;
-  }
-
-  dd {
-    font-size: 1.5rem;
-    font-weight: 500;
-  }
-
-  // En bloque y no en flex: el flex se come el espacio entre el dato y el texto que lo sigue.
-  a {
-    display: inline-block;
-    padding-block: 0.4rem;
-    text-decoration: none;
-
-    &:hover {
-      text-decoration: underline;
-    }
-  }
-}
-
-@media (min-width: 80rem) {
-  .portada .envoltura {
-    grid-template-columns: minmax(0, 7fr) minmax(0, 5fr);
-    gap: var(--paso-7) var(--paso-8);
-  }
-}
-
-@media (max-width: 56rem) {
-  .portada .envoltura {
-    grid-template-columns: 1fr;
-  }
-
-  .sumario {
-    grid-template-columns: 1fr;
-
-    div,
-    div:first-child {
-      display: grid;
-      grid-template-columns: 5rem minmax(0, 1fr);
-      align-items: center;
-      padding: var(--paso-2) 0;
-    }
-
-    div + div {
-      border-top: 1px solid var(--hilo);
-      border-left: 0;
-    }
-
-    dd {
-      font-size: 1.125rem;
-    }
-  }
-}
-
-// ——— 2. Equipo: un riel con título y filtros, y al lado un directorio en filas.
-.con-riel {
-  display: grid;
-  gap: var(--paso-6);
-  align-items: start;
-}
-
-.riel {
-  display: grid;
-  gap: var(--paso-4);
-  align-content: start;
-
-  > p {
-    max-width: 44ch;
-    color: var(--texto-suave);
-  }
+  justify-items: end;
+  text-align: right;
 }
 
 .equipo-filtros {
@@ -258,11 +264,7 @@ h2 {
   text-decoration-thickness: 1px;
 
   &::before {
-    content: "";
-    width: 0.6em;
-    height: 0.6em;
-    border-radius: 50%;
-    background: var(--punto);
+    @include punto;
   }
 
   &[aria-current="true"] {
@@ -272,170 +274,131 @@ h2 {
 }
 
 .equipo-estado {
-  display: grid;
-  gap: var(--paso-3);
-  justify-items: start;
-  font-weight: 700;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: flex-end;
+  gap: var(--paso-2) var(--paso-4);
+  min-height: 44px;
+  color: var(--texto-suave);
 }
 
 .personas {
   display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--paso-5);
   padding: 0;
   list-style: none;
 }
 
 .persona {
   display: grid;
-  grid-template-columns: minmax(0, 1fr) minmax(0, 1.4fr);
-  grid-template-areas:
-    "quien que"
-    "boton datos";
-  gap: var(--paso-4) var(--paso-6);
-  align-items: center;
-  padding: var(--paso-5) 0;
-  border-top: 1px solid var(--hilo);
+  align-content: start;
+  gap: var(--paso-5);
+  padding: clamp(var(--paso-5), 2.6vw, 2.5rem);
+  border: 1px solid var(--hilo);
+  border-radius: var(--radio);
+  background: var(--tarjeta);
 
   h3 {
-    font-size: 1.5rem;
+    font-size: clamp(1.5rem, 1.2rem + 0.9vw, 2rem);
   }
 
   .boton {
-    grid-area: boton;
     justify-self: start;
   }
-}
-
-.persona-quien {
-  grid-area: quien;
-}
-
-.persona-que {
-  grid-area: que;
-}
-
-.persona-datos {
-  grid-area: datos;
 }
 
 .persona-quien,
 .persona-que {
   display: grid;
+  align-content: start;
   gap: var(--paso-2);
 }
 
-.ejemplo {
+.persona-rol,
+.persona-modo {
   color: var(--texto-suave);
-  font-size: 0.8125rem;
+  font-size: 1rem;
 }
 
-.persona-rol {
-  color: var(--texto-suave);
-}
-
-.atiende {
+.persona-publico {
   display: flex;
-  flex-wrap: wrap;
-  gap: var(--paso-1) var(--paso-4);
-  padding: 0;
-  list-style: none;
-  font-size: 0.9375rem;
+  align-items: center;
+  gap: var(--paso-2);
   font-weight: 700;
 
-  li {
-    display: inline-flex;
-    align-items: center;
-    gap: var(--paso-2);
-
-    &::before {
-      content: "";
-      width: 0.6em;
-      height: 0.6em;
-      border-radius: 50%;
-      background: var(--punto);
-    }
+  &::before {
+    @include punto;
   }
 }
 
-.persona-datos {
-  display: grid;
-  gap: var(--paso-1);
-  color: var(--texto-suave);
-  font-size: 0.9375rem;
-}
-
-// Última fila, fija: para quien no sabe a quién elegir.
+// Fila para quien no sabe a quién elegir. No lleva data-atiende: el filtro no la oculta.
 .persona-ayuda {
   display: grid;
   grid-template-columns: minmax(0, 1fr) auto;
   align-items: center;
   gap: var(--paso-5);
   margin-top: var(--paso-5);
-  padding: var(--paso-5);
+  padding: var(--paso-5) clamp(var(--paso-5), 2.6vw, 2.5rem);
   border: 1px solid var(--hilo);
-  border-radius: var(--radio-chico);
-  background: var(--papel);
+  border-radius: var(--radio);
 
   h3 {
     font-size: 1.5rem;
   }
 
   p {
-    max-width: 60ch;
+    max-width: 62ch;
     margin-top: var(--paso-1);
     color: var(--texto-suave);
   }
 }
 
-@media (min-width: 56rem) and (max-width: 80rem) {
-  .riel {
-    grid-template-columns: 1fr 1fr;
-    column-gap: var(--paso-6);
+.registros {
+  margin-top: var(--paso-4);
+  color: var(--texto-suave);
+  font-size: 1rem;
 
-    h2,
-    > p {
-      grid-column: 1;
-    }
-
-    .equipo-filtros {
-      grid-column: 2;
-      grid-row: 1;
-      align-self: end;
-    }
-
-    .equipo-estado {
-      grid-column: 2;
-      grid-row: 2;
-    }
+  ul {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(16rem, 1fr));
+    gap: var(--paso-2) var(--paso-5);
+    margin-block: var(--paso-3);
+    padding: 0;
+    list-style: none;
   }
 }
 
 @media (min-width: 80rem) {
-  .con-riel {
-    grid-template-columns: minmax(0, 3fr) minmax(0, 9fr);
-    gap: var(--paso-8);
-  }
-
+  // Dentro de cada tarjeta: quién a la izquierda, en qué trabaja a la derecha.
   .persona {
-    grid-template-columns: minmax(0, 3fr) minmax(0, 4fr) minmax(0, 2.5fr) auto;
-    grid-template-areas: "quien que datos boton";
-    gap: var(--paso-6);
+    grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
+    column-gap: var(--paso-6);
 
-    h3 {
-      font-size: 1.75rem;
+    .boton {
+      grid-column: 1 / -1;
     }
   }
 }
 
-@media (max-width: 40rem) {
-  .persona {
+@media (max-width: 56rem) {
+  .equipo-cabeza {
     grid-template-columns: 1fr;
-    grid-template-areas:
-      "quien"
-      "que"
-      "datos"
-      "boton";
   }
 
+  .equipo-control {
+    justify-items: start;
+    text-align: left;
+  }
+
+  .equipo-estado {
+    justify-content: flex-start;
+  }
+}
+
+@media (max-width: 40rem) {
+  .personas,
   .persona-ayuda {
     grid-template-columns: 1fr;
   }
@@ -446,28 +409,31 @@ h2 {
   }
 }
 
-// ——— 3. Valores: el único panel durazno. Una tarifa con línea de puntos y, al lado, cómo se paga.
+// ——— 3. Valores: el panel durazno. Dos cifras grandes con línea de puntos; el resto, plegado.
 .valores {
   display: grid;
-  grid-template-columns: minmax(0, 7fr) minmax(0, 5fr);
-  gap: var(--paso-6) var(--paso-7);
+  grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
+  gap: var(--paso-6) var(--paso-8);
   align-items: start;
 }
 
-.valores-cabeza {
-  grid-column: 1 / -1;
+.valores-cabeza p {
+  max-width: 32ch;
+  margin-top: var(--paso-4);
+  color: var(--texto-suave);
+  font-size: 1.1875rem;
+}
 
-  p {
-    margin-top: var(--paso-3);
-    color: var(--texto-suave);
-  }
+.valores-cuerpo {
+  display: grid;
+  gap: var(--paso-4);
 }
 
 .tarifa div {
   display: flex;
   align-items: baseline;
   gap: var(--paso-3);
-  padding-block: var(--paso-4);
+  padding-block: var(--paso-5);
 
   & + div {
     border-top: 1px solid var(--hilo);
@@ -477,13 +443,6 @@ h2 {
 .tarifa dt {
   font-size: 1.5rem;
   font-weight: 500;
-
-  small {
-    display: block;
-    color: var(--texto-suave);
-    font-size: 1rem;
-    font-weight: 400;
-  }
 }
 
 // La línea de puntos une el nombre con su valor, como en una carta.
@@ -502,7 +461,7 @@ h2 {
 }
 
 .precio-valor {
-  font-size: clamp(2.5rem, 2rem + 2vw, 3.5rem);
+  font-size: clamp(2.5rem, 2rem + 2.4vw, 4rem);
   font-weight: 500;
   letter-spacing: -0.03em;
   line-height: 1;
@@ -510,45 +469,31 @@ h2 {
 }
 
 .pago {
-  padding-left: var(--paso-6);
-  border-left: 1px solid var(--hilo);
-
-  h3 {
-    margin-bottom: var(--paso-3);
-    font-size: 1.25rem;
-  }
-
-  dl div {
-    padding-block: var(--paso-3);
-    border-top: 1px solid var(--hilo);
-  }
-
-  dt {
-    color: var(--texto-suave);
-    font-size: 0.875rem;
-  }
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: var(--paso-3) var(--paso-5);
+  margin-top: var(--paso-3);
+  padding: 0;
+  list-style: none;
+  color: var(--texto-suave);
 }
 
 @media (min-width: 80rem) {
   .valores {
-    grid-template-columns: minmax(0, 3fr) minmax(0, 5fr) minmax(0, 4fr);
-    gap: var(--paso-7);
+    grid-template-columns: minmax(0, 4fr) minmax(0, 8fr);
   }
+}
 
-  .valores-cabeza {
-    grid-column: auto;
+// Hasta 80rem la columna es angosta: las tres frases van una bajo otra.
+@media (max-width: 80rem) {
+  .pago {
+    grid-template-columns: 1fr;
   }
 }
 
 @media (max-width: 56rem) {
   .valores {
     grid-template-columns: 1fr;
-  }
-
-  .pago {
-    padding: var(--paso-5) 0 0;
-    border-top: 1px solid var(--hilo);
-    border-left: 0;
   }
 }
 
@@ -562,24 +507,111 @@ h2 {
   }
 }
 
-// ——— 4. Cómo empezar: una línea de tiempo sobre arena, sin panel ni números.
-.pasos-fila {
-  display: grid;
-  gap: var(--paso-6);
-  align-items: start;
+// ——— 4. Preguntas: dos grupos lado a lado; solo la primera de cada uno viene abierta.
+#preguntas h2 {
+  margin-bottom: var(--paso-6);
+}
 
-  h2 {
-    max-width: 24ch;
+.preguntas {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--paso-7) clamp(var(--paso-6), 5vw, var(--paso-8));
+  align-items: start;
+}
+
+.preguntas-grupo {
+  border-bottom: 1px solid var(--hilo);
+
+  h3 {
+    display: flex;
+    align-items: center;
+    gap: var(--paso-2);
+    margin-bottom: var(--paso-4);
+    font-size: 1.25rem;
+
+    &::before {
+      @include punto;
+    }
+  }
+
+  details {
+    border-top: 1px solid var(--hilo);
+  }
+
+  // Fila sin caja: flecha a la izquierda y la pregunta en cursiva.
+  summary {
+    display: grid;
+    grid-template-columns: 1.5rem minmax(0, 1fr);
+    align-items: center;
+    min-height: 4.25rem;
+    padding-block: var(--paso-3);
+    font: italic 400 1.5rem/1.2 var(--serif);
+    cursor: pointer;
+    list-style: none;
+
+    &::-webkit-details-marker {
+      display: none;
+    }
+
+    &::before {
+      content: "";
+      width: 0.45em;
+      height: 0.45em;
+      border-right: 2px solid var(--texto-suave);
+      border-bottom: 2px solid var(--texto-suave);
+      transform: rotate(-45deg);
+      transition: transform 0.2s var(--salida);
+    }
+  }
+
+  details[open] summary::before {
+    transform: translateY(-0.1em) rotate(45deg);
+  }
+
+  details p {
+    max-width: 60ch;
+    padding: 0 0 var(--paso-5) 1.5rem;
+    color: var(--texto-suave);
+  }
+}
+
+@media (max-width: 56rem) {
+  .preguntas {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 40rem) {
+  .preguntas-grupo summary {
+    min-height: 3.5rem;
+    font-size: 1.3125rem;
+  }
+}
+
+// ——— 5. Cierre: el panel salvia. Llamado a escribir, los tres pasos en una frase y dónde encontrarnos.
+.cierre {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  gap: var(--paso-7) var(--paso-7);
+  align-items: start;
+}
+
+.cierre-llamado {
+  display: grid;
+  gap: var(--paso-5);
+  justify-items: start;
+
+  p {
+    color: var(--texto-suave);
+    font-size: 1rem;
   }
 }
 
 .pasos {
-  position: relative;
   display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: var(--paso-5);
-  padding: var(--paso-5) 0 0;
-  border-top: 1px solid var(--hilo);
+  gap: var(--paso-6);
+  padding: 0 0 0 var(--paso-5);
+  border-left: 1px solid var(--hilo);
   list-style: none;
 
   li {
@@ -589,8 +621,8 @@ h2 {
     &::before {
       content: "";
       position: absolute;
-      top: calc(-1 * var(--paso-5) - 0.375rem);
-      left: 0;
+      top: 0.7rem;
+      left: calc(-1 * var(--paso-5) - 0.375rem);
       width: 0.75rem;
       height: 0.75rem;
       border-radius: 50%;
@@ -599,201 +631,32 @@ h2 {
   }
 
   h3 {
-    color: var(--verde);
-    font-size: clamp(1.75rem, 1.4rem + 1.2vw, 2.5rem);
+    font-size: clamp(1.625rem, 1.3rem + 0.8vw, 2.125rem);
   }
 
   p {
-    max-width: 40ch;
-    margin-top: var(--paso-2);
+    max-width: 34ch;
+    margin-top: var(--paso-1);
     color: var(--texto-suave);
   }
 }
 
-@media (min-width: 80rem) {
-  .pasos-fila {
-    grid-template-columns: minmax(0, 3fr) minmax(0, 9fr);
-    gap: var(--paso-8);
-  }
-
-  .pasos {
-    gap: var(--paso-6);
-  }
-}
-
-@media (max-width: 56rem) {
-  .pasos {
-    grid-template-columns: 1fr;
-    gap: var(--paso-6);
-    padding: 0 0 0 var(--paso-5);
-    border-top: 0;
-    border-left: 1px solid var(--hilo);
-
-    li::before {
-      top: 0.6rem;
-      left: calc(-1 * var(--paso-5) - 0.375rem);
-    }
-  }
-}
-
-// ——— 5. Preguntas: abiertas, en dos grupos según para quién es la hora. Sin acordeón ni cajas.
-#preguntas h2 {
-  margin-bottom: var(--paso-6);
-}
-
-.preguntas {
+.lugar {
+  grid-column: 1 / -1;
   display: grid;
-  grid-template-columns: 1fr 1fr;
-}
-
-.preguntas-grupo + .preguntas-grupo {
-  padding-left: var(--paso-6);
-  border-left: 1px solid var(--hilo);
-}
-
-.preguntas-grupo:first-child {
-  padding-right: var(--paso-6);
-}
-
-.preguntas-grupo h3 {
-  display: flex;
-  align-items: center;
-  gap: var(--paso-2);
-  margin-bottom: var(--paso-3);
-  font-size: 1.25rem;
-
-  &::before {
-    content: "";
-    width: 0.6em;
-    height: 0.6em;
-    border-radius: 50%;
-    background: var(--punto);
-  }
-}
-
-.preguntas-lista {
-  display: grid;
-  gap: 0 var(--paso-6);
-}
-
-.pregunta {
-  padding-block: var(--paso-5);
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--paso-4) var(--paso-7);
+  padding-top: var(--paso-5);
   border-top: 1px solid var(--hilo);
-
-  h4 {
-    margin: 0 0 var(--paso-2);
-    font: italic 400 1.5rem/1.2 var(--serif);
-    text-wrap: balance;
-  }
-
-  p {
-    color: var(--texto-suave);
-  }
-}
-
-@media (min-width: 80rem) {
-  .preguntas-grupo + .preguntas-grupo {
-    padding-left: var(--paso-8);
-  }
-
-  .preguntas-grupo:first-child {
-    padding-right: var(--paso-8);
-  }
-
-  .preguntas-lista {
-    grid-template-columns: 1fr 1fr;
-  }
-}
-
-@media (max-width: 56rem) {
-  .preguntas {
-    grid-template-columns: 1fr;
-  }
-
-  .preguntas-grupo:first-child {
-    padding-right: 0;
-  }
-
-  .preguntas-grupo + .preguntas-grupo {
-    margin-top: var(--paso-7);
-    padding-left: 0;
-    border-left: 0;
-  }
-}
-
-@media (min-width: 40rem) and (max-width: 56rem) {
-  .preguntas-lista {
-    grid-template-columns: 1fr 1fr;
-  }
-}
-
-// ——— 6. Contacto: el único panel salvia. Llamado a escribir y una ficha de cuatro datos en cruz.
-.cierre {
-  display: grid;
-  grid-template-columns: 1fr 1fr;
-  gap: var(--paso-6);
-  align-items: center;
-}
-
-.cierre-llamado {
-  display: grid;
-  gap: var(--paso-4);
-  justify-items: start;
-
-  p {
-    max-width: 44ch;
-    color: var(--texto-suave);
-    font-size: 1.1875rem;
-  }
-}
-
-.canales {
-  display: grid;
-
-  div {
-    padding: var(--paso-4) 0;
-
-    & + div {
-      border-top: 1px solid var(--hilo);
-    }
-  }
 
   dt {
     color: var(--texto-suave);
-    font-size: 0.875rem;
+    font-size: 1rem;
   }
 
   dd {
     font-size: 1.5rem;
     font-weight: 500;
-    overflow-wrap: anywhere;
-  }
-
-  a {
-    text-decoration-thickness: 1px;
-  }
-}
-
-// En dos columnas los hilos forman una cruz.
-@mixin canales-en-cruz {
-  .canales {
-    grid-template-columns: 1fr 1fr;
-
-    div {
-      padding: var(--paso-5);
-
-      & + div {
-        border-top: 0;
-      }
-
-      &:nth-child(even) {
-        border-left: 1px solid var(--hilo);
-      }
-
-      &:nth-child(n + 3) {
-        border-top: 1px solid var(--hilo);
-      }
-    }
   }
 }
 
@@ -803,17 +666,26 @@ h2 {
     gap: var(--paso-8);
   }
 
-  @include canales-en-cruz;
-}
+  // En pantallas grandes los pasos van en horizontal, sobre un hilo.
+  .pasos {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: var(--paso-7);
+    padding: 2.5rem 0 0;
+    border-top: 1px solid var(--hilo);
+    border-left: 0;
 
-@media (max-width: 56rem) {
-  .cierre {
-    grid-template-columns: 1fr;
+    li::before {
+      top: calc(-2.5rem - 0.375rem);
+      left: 0;
+    }
   }
 }
 
-@media (min-width: 40rem) and (max-width: 56rem) {
-  @include canales-en-cruz;
+@media (max-width: 56rem) {
+  .cierre,
+  .lugar {
+    grid-template-columns: 1fr;
+  }
 }
 
 @media (max-width: 40rem) {

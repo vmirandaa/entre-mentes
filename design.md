@@ -24,31 +24,34 @@ Nada floral: sin plantas, hojas ni enredadera.
 - Dentro de un título, las palabras destacadas van en `<em>`: Alegreya cursiva. Una o dos palabras por título, no más.
 - Texto base de 18 px.
 
-## Composición (revisada el 22-12-2026 tras una auditoría de originalidad, espacio y contenido)
+## Composición: estructura intermedia (22-12-2026)
 
-El primer armado se leía como copia de las referencias y dejaba media pantalla vacía. Reglas desde entonces:
+Hubo dos intentos antes. El primero era aireado pero se leía como copia de las referencias y dejaba media pantalla vacía. El segundo era propio y usaba todo el ancho, pero saturaba: las mismas palabras en un 31 % menos de alto y sin nada plegado. Esta es la versión intermedia que aprobó el usuario. Reglas:
 
-- **Cada sección tiene su propia composición;** ninguna repite la de la anterior ni la de una referencia. No se usan: fila de píldoras de pago, lista 01/02/03, acordeón con «+», fila de tarjetas de precio, etiquetas en píldora sobre los títulos.
-- **Un dato, un lugar.** Valores y pago solo en `#precios`; dirección y horario completos solo en `#contacto`; «te ayudamos a elegir» solo en la última fila del equipo. El índice de la portada enlaza a esas secciones.
-- **Color con significado, no por posición.** Un solo panel durazno (valores), un solo panel salvia (contacto) y petróleo solo en el pie. Los puntos `--adultos` y `--ninos` marcan el público en el selector, el equipo y las preguntas.
-- **Todo el ancho.** A 1920 px cada sección ocupa de lado a lado con columnas; los párrafos limitan su propia línea.
-- **Cursiva Alegreya** solo en: el titular, los verbos de los pasos, las preguntas y «un mensaje» del cierre.
+- **Una pregunta por sección** (¿para quién?, ¿quién atiende?, ¿cuánto cuesta?, ¿y si tengo dudas?, ¿cómo empiezo?) y no más de dos temas a la vista en una pantalla.
+- **Pocos bloques grandes, no muchas columnas chicas:** máximo dos columnas de lectura por sección (tres solo en los pasos, que son frases cortas).
+- **Tres niveles:** a la vista lo necesario para decidir; plegado con `<details>` lo que se consulta (respuestas, condiciones de pago, registros); fuera lo que repite.
+- **Un dato, un lugar.** Valores solo en `#precios`; dirección y horario solo en el cierre. La única repetición es el *4141 (portada y pie).
+- **Letra mínima de 16 px:** texto de lectura a 18 px; datos secundarios, notas y pie a 16 px.
+- **Color con significado:** durazno = adultos, salvia = niños y adolescentes (tarjetas de la portada y puntos). Solo dos paneles de color (valores durazno, cierre salvia) y petróleo solo en el pie.
+- **No vuelven:** fila de píldoras de pago, lista 01/02/03, tres tarjetas de precio, etiquetas en píldora sobre los títulos, retratos de iniciales, índice de datos en la portada, tabla del equipo en cuatro columnas.
+- **Cursiva Alegreya** solo en: la marca, la pregunta del titular, las preguntas frecuentes, los verbos de los pasos y «un mensaje» del cierre.
 
 ## Secciones
 
-1. **Portada (`.portada`):** titular a la izquierda con el aviso de crisis (línea con filete coral), selector a la derecha (`.selector`, dos filas `.opcion` que filtran el equipo) y abajo un índice de tres datos (`.sumario`).
-2. **Equipo (`#equipo`):** riel con título, filtros (`.filtro`) y estado; al lado, directorio en filas (`.persona`) sin tarjetas ni retratos, y una fila fija `.persona-ayuda`.
-3. **Valores (`#precios`):** panel durazno con tarifa de línea de puntos (`.tarifa`) y «Cómo se paga» (`.pago`).
-4. **Cómo empezar (`#empezar`):** línea de tiempo de tres pasos (`.pasos`) sobre arena, con el verbo en cursiva verde.
-5. **Preguntas (`#preguntas`):** abiertas, en dos grupos según para quién es la hora (`.preguntas-grupo`), separadas por un hilo.
-6. **Contacto (`#contacto`):** panel salvia con el llamado y una ficha de cuatro datos en cruz (`.canales`).
-7. **Pie:** marca a un lado y enlaces al otro, sobre petróleo.
+1. **Portada (`.portada`):** línea de lugar, titular centrado («Estamos para acompañarte. *¿Por dónde empezamos?*») y dos tarjetas grandes de color (`.opcion`) que filtran el equipo. El aviso de crisis (`.urgencia`) va en el HTML antes de las tarjetas y desde 40rem se muestra debajo de ellas.
+2. **Equipo (`#equipo`):** título y filtros (`.filtro`) en una fila; cuatro tarjetas `.persona` en 2 × 2 con nombre, público, temas, modalidad y botón; fila `.persona-ayuda`; y los registros en un desplegable común (`.plegado.registros`).
+3. **Valores (`#precios`):** panel durazno con dos cifras grandes unidas por línea de puntos (`.tarifa`) y las condiciones de pago plegadas.
+4. **Preguntas (`#preguntas`):** dos grupos lado a lado; cada pregunta es un `<details>` en fila con hilo, sin caja, y solo la primera de cada grupo viene abierta.
+5. **Cierre (`#contacto`):** panel salvia con el llamado y el botón de WhatsApp, los tres pasos en una frase cada uno (`.pasos`, `id="empezar"`) y dirección y horario (`.lugar`).
+6. **Pie:** marca a un lado y enlaces al otro, sobre petróleo.
 
 ## Piezas comunes
 
 - **Barra (`.barra`):** flotante, en píldora, queda pegada arriba al bajar. Bajo 64rem deja solo la marca y «Pedir hora».
 - **Marca (`.marca`):** dos círculos que se encuentran y «entre *mentes*». Provisional hasta tener el logo del centro.
 - **Panel (`.panel`):** bloque grande redondeado (`--radio`) con color propio.
+- **Desplegable (`.plegado`):** una línea subrayada con flecha, sin caja.
 - **Botones:** píldora. Uno principal por pantalla; el resto de contorno.
 
 ## Reglas que se mantienen

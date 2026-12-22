@@ -30,7 +30,6 @@
           <ul>
             <li><a href="#equipo">Equipo</a></li>
             <li><a href="#precios">Valores</a></li>
-            <li><a href="#empezar">Cómo empezar</a></li>
             <li><a href="#preguntas">Preguntas</a></li>
             <li><a href="#contacto">Contacto</a></li>
           </ul>
@@ -42,160 +41,128 @@
     <main>
       <section class="portada" aria-labelledby="titulo">
         <div class="envoltura">
-          <div class="portada-texto">
-            <p class="portada-lugar">Centro de salud mental · <span class="dato-ejemplo">Rancagua</span></p>
-            <h1 id="titulo">Psicólogos en <span class="dato-ejemplo">Rancagua</span>, para ti o para <em>tu hijo o hija.</em></h1>
-            <p class="portada-bajada">
-              Atendemos a adultos, niños y adolescentes. Dinos para quién es la hora y te mostramos quién atiende.
-            </p>
-            <p class="urgencia" role="note">
-              <strong>Si estás en crisis, no esperes a tener hora.</strong> Llama al <a href="tel:*4141">*4141</a>, la
-              línea de prevención del suicidio (gratuita, a toda hora), o anda a la urgencia más cercana.
-            </p>
-          </div>
-
-          <div class="selector">
-            <h2 class="portada-pregunta">¿Para quién es la hora?</h2>
-            <ul class="opciones" aria-label="Elige para quién es la atención">
-              <li>
-                <a class="opcion adultos" href="#equipo" data-filtro="adultos">
-                  <span class="opcion-punto" aria-hidden="true"></span>
-                  <span class="opcion-texto">
-                    <strong>Para mí</strong>
-                    <span>Ansiedad, ánimo, duelo, estrés y cambios importantes en la vida.</span>
-                    <span class="opcion-cuenta" data-cuenta="adultos"></span>
-                    <span class="solo-lector">Ver psicólogos de adultos</span>
-                  </span>
+          <p class="portada-lugar">Centro de salud mental · <span class="dato-ejemplo">Rancagua</span> · en la consulta y online</p>
+          <h1 id="titulo">Estamos para acompañarte. <em>¿Por dónde empezamos?</em></h1>
+          <p class="urgencia" role="note">
+            <strong>Si estás en crisis, no esperes a tener hora.</strong> Llama al <a href="tel:*4141">*4141</a>, la línea
+            de prevención del suicidio (gratuita, a toda hora), o anda a la urgencia más cercana.
+          </p>
+          <ul class="opciones" aria-label="Elige para quién es la atención">
+            <li>
+              <a class="opcion adultos" href="#equipo" data-filtro="adultos">
+                <span class="opcion-publico">Adultos</span>
+                <strong>Para mí</strong>
+                <span class="opcion-temas">Ansiedad, ánimo, duelo, estrés y cambios importantes en la vida.</span>
+                <span class="opcion-pie">
+                  <span data-cuenta="adultos"></span>
+                  <span class="solo-lector">Ver psicólogos de adultos</span>
                   <span class="opcion-flecha" aria-hidden="true">→</span>
-                </a>
-              </li>
-              <li>
-                <a class="opcion ninos" href="#equipo" data-filtro="ninos">
-                  <span class="opcion-punto" aria-hidden="true"></span>
-                  <span class="opcion-texto">
-                    <strong>Para mi hijo o hija</strong>
-                    <span>Conducta, ánimo, adaptación escolar y orientación a madres y padres.</span>
-                    <span class="opcion-cuenta" data-cuenta="ninos"></span>
-                    <span class="solo-lector">Ver psicólogos de niños y adolescentes</span>
-                  </span>
+                </span>
+              </a>
+            </li>
+            <li>
+              <a class="opcion ninos" href="#equipo" data-filtro="ninos">
+                <span class="opcion-publico">Niños y adolescentes</span>
+                <strong>Para mi hijo o hija</strong>
+                <span class="opcion-temas">Conducta, ánimo, adaptación escolar y orientación a madres y padres.</span>
+                <span class="opcion-pie">
+                  <span data-cuenta="ninos"></span>
+                  <span class="solo-lector">Ver psicólogos de niños y adolescentes</span>
                   <span class="opcion-flecha" aria-hidden="true">→</span>
-                </a>
-              </li>
-            </ul>
-          </div>
-
-          <dl class="sumario">
-            <div>
-              <dt>Dónde</dt>
-              <dd><a href="#contacto"><span class="dato-ejemplo">Centro de Rancagua</span> y por videollamada</a></dd>
-            </div>
-            <div>
-              <dt>Cuándo</dt>
-              <dd><a href="#contacto"><span class="dato-ejemplo">Lunes a sábado</span></a></dd>
-            </div>
-            <div>
-              <dt>Valor</dt>
-              <dd><a href="#precios"><span class="dato-ejemplo">$30.000 la sesión · $25.000 con FONASA</span></a></dd>
-            </div>
-          </dl>
+                </span>
+              </a>
+            </li>
+          </ul>
         </div>
       </section>
 
       <section class="seccion" id="equipo" aria-labelledby="titulo-equipo">
-        <div class="envoltura con-riel">
-          <div class="riel">
+        <div class="envoltura">
+          <div class="equipo-cabeza">
             <h2 id="titulo-equipo">El equipo</h2>
-            <p>
-              Puedes pedir hora directo con la persona que elijas. En cada fila dice a quién atiende, en qué temas
-              trabaja y si atiende en la consulta, online o de las dos formas.
-            </p>
-            <div class="equipo-filtros">
-              <a class="filtro adultos" href="#equipo" data-filtro="adultos">Adultos</a>
-              <a class="filtro ninos" href="#equipo" data-filtro="ninos">Niños y adolescentes</a>
-            </div>
-            <div class="equipo-estado">
-              <p id="estado-equipo" aria-live="polite">Mostrando a las 4 personas del equipo.</p>
-              <button type="button" class="boton boton-contorno boton-chico" id="ver-todo" hidden>Ver todo el equipo</button>
+            <div class="equipo-control">
+              <div class="equipo-filtros">
+                <a class="filtro adultos" href="#equipo" data-filtro="adultos">Adultos</a>
+                <a class="filtro ninos" href="#equipo" data-filtro="ninos">Niños y adolescentes</a>
+              </div>
+              <div class="equipo-estado">
+                <p id="estado-equipo" aria-live="polite">Mostrando a las 4 personas del equipo.</p>
+                <button type="button" class="boton boton-contorno boton-chico" id="ver-todo" hidden>Ver todo el equipo</button>
+              </div>
             </div>
           </div>
 
           <ul class="personas">
             <li class="persona" data-atiende="adultos">
               <div class="persona-quien">
-                <span class="ejemplo">Perfil de ejemplo</span>
                 <h3>Camila Rojas Fuentes</h3>
                 <p class="persona-rol">Psicóloga clínica</p>
+                <p class="persona-publico adultos">Adultos</p>
               </div>
               <div class="persona-que">
-                <ul class="atiende"><li class="adultos">Adultos</li></ul>
                 <p class="persona-temas">Ansiedad, estrés laboral, duelo y cambios importantes en la vida.</p>
+                <p class="persona-modo">En la consulta y online</p>
               </div>
-              <p class="persona-datos">
-                <span>En la consulta y online</span>
-                <span>Registro Superintendencia de Salud: <span class="dato-ejemplo">N.º 000101</span></span>
-              </p>
               <a class="boton boton-contorno boton-chico" href="https://wa.me/56900000000?text=Hola%2C%20quiero%20pedir%20hora%20con%20Camila%20Rojas.">Pedir hora con Camila</a>
             </li>
             <li class="persona" data-atiende="ninos">
               <div class="persona-quien">
-                <span class="ejemplo">Perfil de ejemplo</span>
                 <h3>Tomás Herrera Vidal</h3>
                 <p class="persona-rol">Psicólogo infanto-juvenil</p>
+                <p class="persona-publico ninos">Niños y adolescentes</p>
               </div>
               <div class="persona-que">
-                <ul class="atiende"><li class="ninos">Niños y adolescentes</li></ul>
                 <p class="persona-temas">Conducta, ánimo, adaptación escolar y acompañamiento a madres y padres.</p>
+                <p class="persona-modo">En la consulta</p>
               </div>
-              <p class="persona-datos">
-                <span>En la consulta</span>
-                <span>Registro Superintendencia de Salud: <span class="dato-ejemplo">N.º 000102</span></span>
-              </p>
               <a class="boton boton-contorno boton-chico" href="https://wa.me/56900000000?text=Hola%2C%20quiero%20pedir%20hora%20con%20Tom%C3%A1s%20Herrera.">Pedir hora con Tomás</a>
             </li>
             <li class="persona" data-atiende="adultos">
               <div class="persona-quien">
-                <span class="ejemplo">Perfil de ejemplo</span>
                 <h3>Ignacio Paredes León</h3>
                 <p class="persona-rol">Psicólogo clínico</p>
+                <p class="persona-publico adultos">Adultos</p>
               </div>
               <div class="persona-que">
-                <ul class="atiende"><li class="adultos">Adultos</li></ul>
                 <p class="persona-temas">Depresión, autoestima, relaciones y momentos de crisis personal.</p>
+                <p class="persona-modo">Online</p>
               </div>
-              <p class="persona-datos">
-                <span>Online</span>
-                <span>Registro Superintendencia de Salud: <span class="dato-ejemplo">N.º 000104</span></span>
-              </p>
               <a class="boton boton-contorno boton-chico" href="https://wa.me/56900000000?text=Hola%2C%20quiero%20pedir%20hora%20con%20Ignacio%20Paredes.">Pedir hora con Ignacio</a>
             </li>
             <li class="persona" data-atiende="ninos">
               <div class="persona-quien">
-                <span class="ejemplo">Perfil de ejemplo</span>
                 <h3>Francisca Lagos Díaz</h3>
                 <p class="persona-rol">Psicóloga de adolescentes</p>
+                <p class="persona-publico ninos">Adolescentes</p>
               </div>
               <div class="persona-que">
-                <ul class="atiende"><li class="ninos">Adolescentes</li></ul>
                 <p class="persona-temas">Ansiedad, identidad, relación con las pantallas y presión escolar.</p>
+                <p class="persona-modo">En la consulta y online</p>
               </div>
-              <p class="persona-datos">
-                <span>En la consulta y online</span>
-                <span>Registro Superintendencia de Salud: <span class="dato-ejemplo">N.º 000105</span></span>
-              </p>
               <a class="boton boton-contorno boton-chico" href="https://wa.me/56900000000?text=Hola%2C%20quiero%20pedir%20hora%20con%20Francisca%20Lagos.">Pedir hora con Francisca</a>
             </li>
-            <!-- Sin data-atiende: el filtro no la oculta ni la cuenta. -->
-            <li class="persona-ayuda">
-              <div>
-                <h3>¿No sabes con quién?</h3>
-                <p>
-                  Cuéntanos en un par de líneas qué está pasando y te decimos quién del equipo trabaja con eso.
-                  Preguntar no te compromete a nada.
-                </p>
-              </div>
-              <a class="boton boton-contorno boton-chico" href="https://wa.me/56900000000?text=Hola%2C%20no%20s%C3%A9%20con%20qui%C3%A9n%20atenderme%20y%20quiero%20orientaci%C3%B3n.">Pedir orientación</a>
-            </li>
           </ul>
+
+          <div class="persona-ayuda">
+            <div>
+              <h3>¿No sabes con quién?</h3>
+              <p>Cuéntanos en un par de líneas qué está pasando y te decimos quién del equipo trabaja con eso. Preguntar no te compromete a nada.</p>
+            </div>
+            <a class="boton boton-contorno boton-chico" href="https://wa.me/56900000000?text=Hola%2C%20no%20s%C3%A9%20con%20qui%C3%A9n%20atenderme%20y%20quiero%20orientaci%C3%B3n.">Pedir orientación</a>
+          </div>
+
+          <details class="plegado registros">
+            <summary>Registro de cada profesional en la Superintendencia de Salud</summary>
+            <div>
+              <ul>
+                <li>Camila Rojas Fuentes: <span class="dato-ejemplo">N.º 000101</span></li>
+                <li>Tomás Herrera Vidal: <span class="dato-ejemplo">N.º 000102</span></li>
+                <li>Ignacio Paredes León: <span class="dato-ejemplo">N.º 000104</span></li>
+                <li>Francisca Lagos Díaz: <span class="dato-ejemplo">N.º 000105</span></li>
+              </ul>
+              <p>Los cuatro perfiles de esta página son de ejemplo.</p>
+            </div>
+          </details>
         </div>
       </section>
 
@@ -204,56 +171,29 @@
           <div class="panel durazno valores">
             <div class="valores-cabeza">
               <h2 id="titulo-precios">Cuánto cuesta</h2>
-              <p><span class="dato-ejemplo">El valor es el mismo en la consulta y online.</span></p>
+              <p><span class="dato-ejemplo">Cada sesión dura 50 minutos y vale lo mismo en la consulta y online.</span></p>
             </div>
-            <dl class="tarifa">
-              <div>
-                <dt>Sesión particular <small><span class="dato-ejemplo">50 minutos</span></small></dt>
-                <dd class="precio-valor"><span class="dato-ejemplo">$30.000</span></dd>
-              </div>
-              <div>
-                <dt>Sesión FONASA <small><span class="dato-ejemplo">50 minutos</span></small></dt>
-                <dd class="precio-valor"><span class="dato-ejemplo">$25.000</span></dd>
-              </div>
-            </dl>
-            <div class="pago">
-              <h3>Cómo se paga</h3>
-              <dl>
+            <div class="valores-cuerpo">
+              <dl class="tarifa">
                 <div>
-                  <dt>Pago</dt>
-                  <dd><span class="dato-ejemplo">Por transferencia.</span></dd>
+                  <dt>Sesión particular</dt>
+                  <dd class="precio-valor"><span class="dato-ejemplo">$30.000</span></dd>
                 </div>
                 <div>
-                  <dt>Reembolso</dt>
-                  <dd><span class="dato-ejemplo">Entregamos boleta de honorarios para que la presentes en tu Isapre o seguro complementario.</span></dd>
-                </div>
-                <div>
-                  <dt>Cambios de hora</dt>
-                  <dd><span class="dato-ejemplo">Sin costo si avisas con 24 horas de anticipación.</span></dd>
+                  <dt><span class="dato-ejemplo">Sesión FONASA</span></dt>
+                  <dd class="precio-valor"><span class="dato-ejemplo">$25.000</span></dd>
                 </div>
               </dl>
+              <details class="plegado">
+                <summary>Cómo se paga y qué pasa si cambio la hora</summary>
+                <ul class="pago">
+                  <li><span class="dato-ejemplo">Se paga por transferencia.</span></li>
+                  <li><span class="dato-ejemplo">Entregamos boleta de honorarios para que la presentes en tu Isapre o seguro complementario.</span></li>
+                  <li><span class="dato-ejemplo">Cambiar la hora no tiene costo si avisas con 24 horas de anticipación.</span></li>
+                </ul>
+              </details>
             </div>
           </div>
-        </div>
-      </section>
-
-      <section class="seccion" id="empezar" aria-labelledby="titulo-empezar">
-        <div class="envoltura pasos-fila">
-          <h2 id="titulo-empezar">Del primer mensaje a la primera sesión</h2>
-          <ol class="pasos">
-            <li>
-              <h3><em>Escribes</em></h3>
-              <p>Por WhatsApp, a la persona que elegiste o al centro. Basta con decir para quién es la hora y qué días te acomodan.</p>
-            </li>
-            <li>
-              <h3><em>Acordamos la hora</em></h3>
-              <p>Te ofrecemos los horarios disponibles, en la consulta o por videollamada, y te confirmamos el valor antes de reservar.</p>
-            </li>
-            <li>
-              <h3><em>Se conocen</em></h3>
-              <p>En la primera sesión cuentas lo que está pasando y haces tus preguntas. Al final deciden juntos cómo seguir.</p>
-            </li>
-          </ol>
         </div>
       </section>
 
@@ -263,45 +203,41 @@
           <div class="preguntas">
             <div class="preguntas-grupo adultos">
               <h3>Si la hora es para ti</h3>
-              <div class="preguntas-lista">
-                <div class="pregunta">
-                  <h4>¿Y si no sé si lo mío es para ir al psicólogo?</h4>
-                  <p>No hace falta estar muy mal para consultar. Si algo te pesa o se repite hace tiempo, es motivo suficiente para una primera conversación.</p>
-                </div>
-                <div class="pregunta">
-                  <h4>¿La terapia online funciona igual?</h4>
-                  <p>Para muchos motivos de consulta es una buena alternativa. Si en tu caso conviene más venir a la consulta, te lo diremos desde el principio.</p>
-                </div>
-                <div class="pregunta">
-                  <h4>¿Lo que cuente queda en la sesión?</h4>
-                  <p>Sí. Lo que hablas en sesión es confidencial, salvo las excepciones que establece la ley, por ejemplo cuando hay un riesgo serio para tu vida o la de otra persona.</p>
-                </div>
-                <div class="pregunta">
-                  <h4>¿Dan licencias o recetan medicamentos?</h4>
-                  <p>No. Los psicólogos no recetan medicamentos ni emiten licencias médicas; eso lo hace un médico.</p>
-                </div>
-              </div>
+              <details open>
+                <summary>¿Y si no sé si lo mío es para ir al psicólogo?</summary>
+                <p>No hace falta estar muy mal para consultar. Si algo te pesa o se repite hace tiempo, es motivo suficiente para una primera conversación.</p>
+              </details>
+              <details>
+                <summary>¿La terapia online funciona igual?</summary>
+                <p>Para muchos motivos de consulta es una buena alternativa. <span class="dato-ejemplo">Si en tu caso conviene más venir a la consulta, te lo diremos desde el principio.</span></p>
+              </details>
+              <details>
+                <summary>¿Lo que cuente queda en la sesión?</summary>
+                <p>Sí. Lo que hablas en sesión es confidencial, salvo las excepciones que establece la ley, por ejemplo cuando hay un riesgo serio para tu vida o la de otra persona.</p>
+              </details>
+              <details>
+                <summary>¿Dan licencias o recetan medicamentos?</summary>
+                <p>No. Los psicólogos no recetan medicamentos ni emiten licencias médicas; eso lo hace un médico.</p>
+              </details>
             </div>
             <div class="preguntas-grupo ninos">
               <h3>Si es para tu hijo o hija</h3>
-              <div class="preguntas-lista">
-                <div class="pregunta">
-                  <h4>¿Desde qué edad atienden?</h4>
-                  <p><span class="dato-ejemplo">Atendemos a niños y niñas desde los 4 años.</span></p>
-                </div>
-                <div class="pregunta">
-                  <h4>¿Tengo que ir yo también?</h4>
-                  <p><span class="dato-ejemplo">Sí, al comienzo. La primera sesión es con la madre, el padre o el adulto a cargo.</span></p>
-                </div>
-                <div class="pregunta">
-                  <h4>Mi hijo adolescente no quiere ir, ¿qué hago?</h4>
-                  <p>Es frecuente. <span class="dato-ejemplo">Escríbenos y vemos contigo cómo plantearlo antes de pedir la hora.</span></p>
-                </div>
-                <div class="pregunta">
-                  <h4>¿Me van a contar lo que conversa?</h4>
-                  <p><span class="dato-ejemplo">Lo que habla en sesión se cuida, porque sin esa confianza la terapia no funciona. Con ustedes conversamos cómo va el proceso y les avisamos de inmediato si algo pone en riesgo su seguridad.</span></p>
-                </div>
-              </div>
+              <details open>
+                <summary>¿Desde qué edad atienden?</summary>
+                <p><span class="dato-ejemplo">Atendemos a niños y niñas desde los 4 años.</span></p>
+              </details>
+              <details>
+                <summary>¿Tengo que ir yo también?</summary>
+                <p><span class="dato-ejemplo">Sí, al comienzo. La primera sesión es con la madre, el padre o el adulto a cargo.</span></p>
+              </details>
+              <details>
+                <summary>Mi hijo adolescente no quiere ir, ¿qué hago?</summary>
+                <p>Es frecuente. <span class="dato-ejemplo">Escríbenos y vemos contigo cómo plantearlo antes de pedir la hora.</span></p>
+              </details>
+              <details>
+                <summary>¿Me van a contar lo que conversa?</summary>
+                <p><span class="dato-ejemplo">Lo que habla en sesión se cuida, porque sin esa confianza la terapia no funciona. Con ustedes conversamos cómo va el proceso y les avisamos de inmediato si algo pone en riesgo su seguridad.</span></p>
+              </details>
             </div>
           </div>
         </div>
@@ -312,18 +248,26 @@
           <div class="panel salvia cierre">
             <div class="cierre-llamado">
               <h2 id="titulo-contacto">El primer paso es <em>un mensaje.</em></h2>
-              <p>Dinos para quién es la hora y qué días te acomodan.</p>
               <a class="boton boton-principal" id="escribir" href="https://wa.me/56900000000?text=Hola%2C%20quiero%20pedir%20hora%20en%20Entre%20Mentes.">Escribir por WhatsApp</a>
+              <p>
+                <span class="dato-ejemplo">+56 9 0000 0000</span> · <a href="mailto:hola@ejemplo.cl"><span class="dato-ejemplo">hola@ejemplo.cl</span></a>
+              </p>
             </div>
-            <dl class="canales">
-              <div>
-                <dt>WhatsApp</dt>
-                <dd><span class="dato-ejemplo">+56 9 0000 0000</span></dd>
-              </div>
-              <div>
-                <dt>Correo</dt>
-                <dd><a href="mailto:hola@ejemplo.cl"><span class="dato-ejemplo">hola@ejemplo.cl</span></a></dd>
-              </div>
+            <ol class="pasos" id="empezar" aria-label="Cómo empezar">
+              <li>
+                <h3><em>Escribes</em></h3>
+                <p><span class="dato-ejemplo">Por WhatsApp, a la persona que elegiste o al centro.</span></p>
+              </li>
+              <li>
+                <h3><em>Acordamos la hora</em></h3>
+                <p><span class="dato-ejemplo">Te ofrecemos horarios y te confirmamos el valor antes de reservar.</span></p>
+              </li>
+              <li>
+                <h3><em>Se conocen</em></h3>
+                <p><span class="dato-ejemplo">En la primera sesión cuentas qué pasa y, al final, deciden juntos cómo seguir.</span></p>
+              </li>
+            </ol>
+            <dl class="lugar">
               <div>
                 <dt>Dirección</dt>
                 <dd><span class="dato-ejemplo">Calle Ejemplo 123, oficina 4, Rancagua</span></dd>
@@ -354,7 +298,6 @@
           <ul>
             <li><a href="#equipo">Equipo</a></li>
             <li><a href="#precios">Valores</a></li>
-            <li><a href="#empezar">Cómo empezar</a></li>
             <li><a href="#preguntas">Preguntas</a></li>
             <li><a href="#contacto">Contacto</a></li>
             <li><a href="privacidad.html">Privacidad</a></li>

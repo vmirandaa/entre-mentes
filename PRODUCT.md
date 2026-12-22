@@ -28,14 +28,14 @@ Visitors mostly on mobile, often reaching the site from a search, a referral or 
 
 ## Capabilities and Constraints
 
-- Audiences: adults, children and adolescents. Couples and families are unconfirmed (their Instagram does not mention them); the option is hidden for now.
+- Audiences: adults, children and adolescents. Couples and families are unconfirmed (their Instagram does not mention them); the home page has no option for them yet.
 - Modalities: presencial and online.
 - Undecided [confirmar]: address, prices, Isapre/Fonasa reimbursement, session length, WhatsApp number, email, team members and their registration numbers (Superintendencia de Salud).
 - Visible text in Spanish (Chile). Health data is sensitive (Ley 21.719): the site collects nothing in stage 1, and a privacy page exists from the start.
 
 ## Brand Commitments
 
-Name: "Entre Mentes" (Instagram @entrementesrancagua, Rancagua). Brand palette taken from their Instagram posts: cream #fff2df, petrol #153736, teal #09645d, mint #eaf7e9, sage greens, coral #e8785a accent. They have a logo (profile head with a tree inside); the site still uses a temporary sprig until they send it.
+Name: "Entre Mentes" (Instagram @entrementesrancagua, Rancagua). Brand palette started from their Instagram posts and was warmed in the 22-12-2026 redesign (sand, peach, sage grey, muted petrol; see design.md and scss/_tokens.scss). They have a logo (profile head with a tree inside); the site uses a temporary two-circle mark until they send it.
 
 ## Evidence on Hand
 
