@@ -49,3 +49,19 @@ Publicación https://www.instagram.com/p/DhGQaAjGvG0 de @entrementesrancagua. De
 - **Botón «Pedir hora»:** lleva a WhatsApp hasta que exista la agenda.
 - Decidir con el cliente si el rediseño reemplaza a `main`.
 
+## Preguntas para el centro (salieron de la revisión de contenido del 22-12-2026)
+
+Hoy la página responde estas cosas con datos de ejemplo; hay que confirmarlas o borrar el texto.
+
+1. ¿El valor FONASA es una rebaja propia o se paga con bono?
+2. ¿Online y presencial valen lo mismo?
+3. ¿Hay medios de pago además de transferencia?
+4. ¿La primera sesión infantil es con los adultos a cargo? ¿Desde qué edad atienden?
+5. ¿Qué les dicen a los padres de un adolescente que no quiere ir?
+6. ¿Qué se comparte con los padres de lo que conversa su hijo o hija?
+7. Confirmar los tres pasos de «Cómo empezar», en especial que el valor se confirma antes de reservar.
+8. Política de cambios de hora (hoy: sin costo con 24 horas de aviso).
+9. Una línea «cómo trabajo» en palabras simples por profesional.
+10. ¿El contacto del sitio es WhatsApp, Instagram o ambos?
+11. Pendiente de decidir: mencionar el trabajo con personas neurodivergentes y los temas que aparecen en su Instagram.
+

@@ -24,15 +24,31 @@ Nada floral: sin plantas, hojas ni enredadera.
 - Dentro de un título, las palabras destacadas van en `<em>`: Alegreya cursiva. Una o dos palabras por título, no más.
 - Texto base de 18 px.
 
-## Piezas
+## Composición (revisada el 22-12-2026 tras una auditoría de originalidad, espacio y contenido)
 
-- **Barra (`.barra`):** flotante, en píldora, queda pegada arriba al bajar. Bajo 56rem deja solo la marca y «Pedir hora».
+El primer armado se leía como copia de las referencias y dejaba media pantalla vacía. Reglas desde entonces:
+
+- **Cada sección tiene su propia composición;** ninguna repite la de la anterior ni la de una referencia. No se usan: fila de píldoras de pago, lista 01/02/03, acordeón con «+», fila de tarjetas de precio, etiquetas en píldora sobre los títulos.
+- **Un dato, un lugar.** Valores y pago solo en `#precios`; dirección y horario completos solo en `#contacto`; «te ayudamos a elegir» solo en la última fila del equipo. El índice de la portada enlaza a esas secciones.
+- **Color con significado, no por posición.** Un solo panel durazno (valores), un solo panel salvia (contacto) y petróleo solo en el pie. Los puntos `--adultos` y `--ninos` marcan el público en el selector, el equipo y las preguntas.
+- **Todo el ancho.** A 1920 px cada sección ocupa de lado a lado con columnas; los párrafos limitan su propia línea.
+- **Cursiva Alegreya** solo en: el titular, los verbos de los pasos, las preguntas y «un mensaje» del cierre.
+
+## Secciones
+
+1. **Portada (`.portada`):** titular a la izquierda con el aviso de crisis (línea con filete coral), selector a la derecha (`.selector`, dos filas `.opcion` que filtran el equipo) y abajo un índice de tres datos (`.sumario`).
+2. **Equipo (`#equipo`):** riel con título, filtros (`.filtro`) y estado; al lado, directorio en filas (`.persona`) sin tarjetas ni retratos, y una fila fija `.persona-ayuda`.
+3. **Valores (`#precios`):** panel durazno con tarifa de línea de puntos (`.tarifa`) y «Cómo se paga» (`.pago`).
+4. **Cómo empezar (`#empezar`):** línea de tiempo de tres pasos (`.pasos`) sobre arena, con el verbo en cursiva verde.
+5. **Preguntas (`#preguntas`):** abiertas, en dos grupos según para quién es la hora (`.preguntas-grupo`), separadas por un hilo.
+6. **Contacto (`#contacto`):** panel salvia con el llamado y una ficha de cuatro datos en cruz (`.canales`).
+7. **Pie:** marca a un lado y enlaces al otro, sobre petróleo.
+
+## Piezas comunes
+
+- **Barra (`.barra`):** flotante, en píldora, queda pegada arriba al bajar. Bajo 64rem deja solo la marca y «Pedir hora».
 - **Marca (`.marca`):** dos círculos que se encuentran y «entre *mentes*». Provisional hasta tener el logo del centro.
-- **Etiqueta (`.etiqueta`):** píldora chica con un punto, sobre cada sección y tarjeta.
-- **Panel (`.panel`):** bloque grande redondeado (`--radio`) con color propio: `.salvia`, `.durazno` u `.oscuro`.
-- **Lista numerada (`.lista-numerada`):** 01, 02, 03 en serif cursiva, con línea entre puntos.
-- **Opciones de la portada (`.opcion`):** dos tarjetas grandes que filtran el equipo; la elegida queda con borde.
-- **Equipo (`.persona`):** tarjeta con retrato de iniciales (`.retrato`) hasta tener fotos.
+- **Panel (`.panel`):** bloque grande redondeado (`--radio`) con color propio.
 - **Botones:** píldora. Uno principal por pantalla; el resto de contorno.
 
 ## Reglas que se mantienen

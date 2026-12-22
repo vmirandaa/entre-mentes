@@ -1,47 +1,54 @@
-// Portada del sitio, de arriba hacia abajo.
+// Portada del sitio, de arriba hacia abajo. Cada sección tiene su propia composición:
+// ninguna repite la de la anterior. Cortes: desde 80rem (grande), 56–80rem (medio), bajo 40rem (celular).
 
 .seccion {
   padding-top: clamp(var(--paso-7), 9vw, var(--paso-9));
-}
-
-.seccion-cabeza {
-  display: grid;
-  align-content: start;
-  gap: var(--paso-4);
-  max-width: 44rem;
-  margin-bottom: var(--paso-6);
-
-  > p:not(.etiqueta) {
-    max-width: 52ch;
-    color: var(--texto-suave);
-    font-size: 1.1875rem;
-  }
 }
 
 h2 {
   font-size: clamp(2rem, 1.3rem + 2.8vw, 3.5rem);
 }
 
-// Primera vista: titular al centro, aviso de crisis y las dos tarjetas para elegir.
+// Punto de color por público: significa lo mismo en el selector, el equipo y las preguntas.
+.adultos {
+  --punto: var(--adultos);
+}
+
+.ninos {
+  --punto: var(--ninos);
+}
+
+.parejas {
+  --punto: var(--parejas);
+}
+
+// ——— 1. Portada: titular a la izquierda, selector a la derecha y un índice de datos abajo.
 .portada {
-  padding-top: clamp(var(--paso-7), 8vw, var(--paso-9));
-  text-align: center;
+  padding-top: clamp(var(--paso-6), 6vw, var(--paso-8));
 
   .envoltura {
     display: grid;
-    justify-items: center;
-    gap: var(--paso-5);
-  }
-
-  > .envoltura > .etiqueta {
-    justify-self: center;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    gap: var(--paso-6);
+    align-items: center;
   }
 
   h1 {
-    max-width: 16ch;
-    font-size: clamp(2.75rem, 1.4rem + 6vw, 5.75rem);
+    max-width: 17ch;
+    font-size: clamp(2.75rem, 1.2rem + 4.4vw, 5.5rem);
     line-height: 1;
   }
+}
+
+.portada-texto {
+  display: grid;
+  gap: var(--paso-5);
+}
+
+.portada-lugar {
+  color: var(--texto-suave);
+  font-size: 1rem;
+  font-weight: 500;
 }
 
 .portada-bajada {
@@ -50,12 +57,11 @@ h2 {
   font-size: clamp(1.125rem, 1rem + 0.5vw, 1.375rem);
 }
 
+// Aviso de crisis: una línea con filete coral, sin caja.
 .urgencia {
-  max-width: 44rem;
-  padding: var(--paso-3) var(--paso-5);
-  border: 1px solid var(--coral);
-  border-radius: var(--radio-chico);
-  background: var(--papel);
+  max-width: 56ch;
+  padding: var(--paso-1) 0 var(--paso-1) var(--paso-4);
+  border-left: 3px solid var(--coral);
   font-size: 1rem;
 
   strong,
@@ -65,173 +71,256 @@ h2 {
   }
 }
 
+.selector {
+  padding: var(--paso-5);
+  border: 1px solid var(--hilo);
+  border-radius: var(--radio);
+  background: var(--papel);
+}
+
 .portada-pregunta {
-  margin-top: var(--paso-6);
+  margin: 0 0 var(--paso-3);
+  padding-inline: var(--paso-4);
   font-size: 1.5rem;
   letter-spacing: -0.01em;
 }
 
 .opciones {
   display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: var(--paso-4);
-  width: 100%;
-  max-width: 80rem;
   padding: 0;
   list-style: none;
-  text-align: left;
+
+  li + li {
+    border-top: 1px solid var(--hilo);
+  }
 }
 
 .opcion {
   display: grid;
-  gap: var(--paso-3);
-  height: 100%;
-  padding: var(--paso-6);
-  border: 2px solid transparent;
-  border-radius: var(--radio);
+  grid-template-columns: auto minmax(0, 1fr) auto;
+  align-items: center;
+  gap: var(--paso-4);
+  padding: var(--paso-5) var(--paso-4);
+  border-radius: var(--radio-chico);
   color: var(--texto);
   text-decoration: none;
-  transition:
-    transform 0.3s var(--salida),
-    border-color 0.3s var(--salida);
+  transition: background-color 0.2s var(--salida);
 
-  strong {
-    margin-top: var(--paso-6);
-    font-size: clamp(1.75rem, 1.3rem + 1.8vw, 2.5rem);
-    font-weight: 500;
-    letter-spacing: -0.02em;
-    line-height: 1.05;
+  &:hover {
+    background: var(--arena-honda);
   }
 
-  > span:not(.etiqueta) {
+  // La opción elegida queda marcada.
+  &[aria-current="true"] {
+    background: var(--arena-honda);
+    box-shadow: inset 0 0 0 2px var(--petroleo);
+  }
+}
+
+.opcion-punto {
+  width: 0.75rem;
+  height: 0.75rem;
+  border-radius: 50%;
+  background: var(--punto);
+}
+
+.opcion-texto {
+  display: grid;
+  gap: var(--paso-1);
+
+  strong {
+    font-size: clamp(1.5rem, 1.2rem + 1vw, 2rem);
+    font-weight: 500;
+    letter-spacing: -0.02em;
+    line-height: 1.1;
+  }
+
+  > span {
     color: var(--texto-suave);
   }
 
-  &:hover {
-    transform: translateY(-3px);
-  }
-
-  // La opción elegida queda marcada con borde.
-  &[aria-current="true"] {
-    border-color: var(--petroleo);
-  }
-}
-
-.opcion-pie {
-  display: flex;
-  flex-wrap: wrap;
-  justify-content: space-between;
-  gap: var(--paso-2) var(--paso-4);
-  margin-top: var(--paso-3);
-  padding-top: var(--paso-4);
-  border-top: 1px solid var(--hilo);
-  font-weight: 700;
-
-  > :last-child {
+  .opcion-cuenta {
     color: var(--texto);
+    font-size: 0.9375rem;
+    font-weight: 700;
   }
 }
 
-.pagos {
-  display: flex;
-  flex-wrap: wrap;
-  justify-content: center;
-  gap: var(--paso-2);
-  padding: 0;
-  list-style: none;
-  color: var(--texto-suave);
-  font-size: 0.9375rem;
+.opcion-flecha {
+  font-size: 1.5rem;
+}
 
-  li {
-    padding: 0.3em 0.9em;
-    border: 1px solid var(--hilo);
-    border-radius: var(--radio-pildora);
+// Índice de tres datos que llevan a su sección.
+.sumario {
+  grid-column: 1 / -1;
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  border-top: 1px solid var(--hilo);
+
+  div {
+    padding: var(--paso-4) var(--paso-5);
 
     &:first-child {
-      border-color: transparent;
-      padding-inline: 0;
+      padding-left: 0;
+    }
+
+    & + div {
+      border-left: 1px solid var(--hilo);
+    }
+  }
+
+  dt {
+    color: var(--texto-suave);
+    font-size: 0.875rem;
+  }
+
+  dd {
+    font-size: 1.375rem;
+    font-weight: 500;
+  }
+
+  // En bloque y no en flex: el flex se come el espacio entre el dato y el texto que lo sigue.
+  a {
+    display: inline-block;
+    padding-block: 0.4rem;
+    text-decoration: none;
+
+    &:hover {
+      text-decoration: underline;
     }
   }
 }
 
-.panel > .etiqueta {
-  margin-bottom: var(--paso-4);
+@media (min-width: 80rem) {
+  .portada .envoltura {
+    grid-template-columns: minmax(0, 7fr) minmax(0, 5fr);
+    gap: var(--paso-7) var(--paso-8);
+  }
 }
 
-// Equipo
-.equipo-estado {
+@media (max-width: 56rem) {
+  .portada .envoltura {
+    grid-template-columns: 1fr;
+  }
+
+  .sumario {
+    grid-template-columns: 1fr;
+
+    div,
+    div:first-child {
+      display: grid;
+      grid-template-columns: 5rem minmax(0, 1fr);
+      align-items: center;
+      padding: var(--paso-2) 0;
+    }
+
+    div + div {
+      border-top: 1px solid var(--hilo);
+      border-left: 0;
+    }
+
+    dd {
+      font-size: 1.125rem;
+    }
+  }
+}
+
+// ——— 2. Equipo: un riel con título y filtros, y al lado un directorio en filas.
+.con-riel {
+  display: grid;
+  gap: var(--paso-6);
+  align-items: start;
+}
+
+.riel {
+  display: grid;
+  gap: var(--paso-4);
+  align-content: start;
+
+  > p {
+    max-width: 44ch;
+    color: var(--texto-suave);
+  }
+}
+
+.equipo-filtros {
   display: flex;
   flex-wrap: wrap;
+  gap: var(--paso-2) var(--paso-5);
+}
+
+.filtro {
+  display: inline-flex;
   align-items: center;
-  justify-content: space-between;
-  gap: var(--paso-3) var(--paso-5);
+  gap: var(--paso-2);
   min-height: 44px;
-  margin-bottom: var(--paso-5);
+  font-weight: 500;
+  text-decoration-thickness: 1px;
+
+  &::before {
+    content: "";
+    width: 0.6em;
+    height: 0.6em;
+    border-radius: 50%;
+    background: var(--punto);
+  }
+
+  &[aria-current="true"] {
+    font-weight: 700;
+    text-decoration-thickness: 2px;
+  }
+}
+
+.equipo-estado {
+  display: grid;
+  gap: var(--paso-3);
+  justify-items: start;
   font-weight: 700;
 }
 
 .personas {
   display: grid;
-  // Cuatro por fila en pantallas grandes, dos en medianas y una en celular: nunca queda una tarjeta sola abajo.
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-
-  @media (min-width: 80rem) {
-    grid-template-columns: repeat(4, minmax(0, 1fr));
-  }
-
-  @media (max-width: 40rem) {
-    grid-template-columns: 1fr;
-  }
-  gap: var(--paso-4);
   padding: 0;
   list-style: none;
 }
 
 .persona {
   display: grid;
-  align-content: start;
-  gap: var(--paso-3);
-  padding: var(--paso-5);
-  border: 1px solid var(--hilo);
-  border-radius: var(--radio);
-  background: var(--tarjeta);
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.4fr);
+  grid-template-areas:
+    "quien que"
+    "boton datos";
+  gap: var(--paso-4) var(--paso-6);
+  align-items: center;
+  padding: var(--paso-5) 0;
+  border-top: 1px solid var(--hilo);
 
   h3 {
     font-size: 1.5rem;
   }
 
   .boton {
+    grid-area: boton;
     justify-self: start;
-    margin-top: auto;
   }
 }
 
-.persona-cabeza {
-  display: grid;
-  grid-template-columns: auto minmax(0, 1fr);
-  align-items: center;
-  gap: var(--paso-4);
-
-  > div {
-    display: grid;
-    gap: var(--paso-1);
-  }
+.persona-quien {
+  grid-area: quien;
 }
 
-// Retrato provisional con iniciales, hasta tener las fotos del equipo.
-.retrato {
-  display: grid;
-  place-items: center;
-  width: 4.5rem;
-  aspect-ratio: 1;
-  border-radius: 50%;
-  background: var(--durazno);
-  color: var(--petroleo);
-  font: italic 400 1.75rem/1 var(--serif);
+.persona-que {
+  grid-area: que;
 }
 
-.persona:nth-child(even) .retrato {
-  background: var(--salvia);
+.persona-datos {
+  grid-area: datos;
+}
+
+.persona-quien,
+.persona-que {
+  display: grid;
+  gap: var(--paso-2);
 }
 
 .ejemplo {
@@ -241,7 +330,6 @@ h2 {
 
 .persona-rol {
   color: var(--texto-suave);
-  font-size: 1rem;
 }
 
 .atiende {
@@ -251,7 +339,7 @@ h2 {
   padding: 0;
   list-style: none;
   font-size: 0.9375rem;
-  font-weight: 500;
+  font-weight: 700;
 
   li {
     display: inline-flex;
@@ -266,18 +354,6 @@ h2 {
       background: var(--punto);
     }
   }
-
-  .adultos {
-    --punto: var(--adultos);
-  }
-
-  .ninos {
-    --punto: var(--ninos);
-  }
-
-  .parejas {
-    --punto: var(--parejas);
-  }
 }
 
 .persona-datos {
@@ -287,105 +363,141 @@ h2 {
   font-size: 0.9375rem;
 }
 
-// Cómo empezar: cabecera a la izquierda y pasos a la derecha dentro del panel oscuro.
-#empezar .panel {
+// Última fila, fija: para quien no sabe a quién elegir.
+.persona-ayuda {
   display: grid;
-  grid-template-columns: minmax(0, 1fr) minmax(0, 1.2fr);
-  gap: var(--paso-6) var(--paso-8);
-}
-
-// Preguntas: cabecera a un lado y las preguntas al otro.
-.dos-columnas {
-  display: grid;
-  grid-template-columns: minmax(0, 1fr) minmax(0, 1.4fr);
-  gap: var(--paso-5) var(--paso-8);
-  align-items: start;
-}
-
-.preguntas {
-  display: grid;
-  gap: var(--paso-3);
-
-  details {
-    border: 1px solid var(--hilo);
-    border-radius: var(--radio-chico);
-    background: var(--tarjeta);
-  }
-
-  summary {
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    gap: var(--paso-4);
-    min-height: 56px;
-    padding: var(--paso-3) var(--paso-5);
-    font-size: 1.125rem;
-    font-weight: 500;
-    cursor: pointer;
-    list-style: none;
-
-    &::-webkit-details-marker {
-      display: none;
-    }
-
-    &::after {
-      content: "+";
-      flex: none;
-      color: var(--texto-suave);
-      font-size: 1.5rem;
-      line-height: 1;
-      transition: transform 0.3s var(--salida);
-    }
-  }
-
-  details[open] summary::after {
-    transform: rotate(45deg);
-  }
-
-  p {
-    max-width: var(--medida);
-    padding: 0 var(--paso-5) var(--paso-5);
-    color: var(--texto-suave);
-  }
-}
-
-// Precios
-.precios {
-  display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: var(--paso-4);
-  padding: 0;
-  list-style: none;
-}
-
-.precio {
-  display: grid;
-  align-content: start;
-  gap: var(--paso-3);
-  padding: var(--paso-6);
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: center;
+  gap: var(--paso-5);
+  margin-top: var(--paso-5);
+  padding: var(--paso-5);
   border: 1px solid var(--hilo);
-  border-radius: var(--radio);
-  background: var(--fondo, var(--tarjeta));
-
-  &:not(.durazno, .salvia) {
-    background: var(--tarjeta);
-  }
+  border-radius: var(--radio-chico);
+  background: var(--papel);
 
   h3 {
     font-size: 1.5rem;
   }
 
-  ul {
-    display: grid;
-    gap: var(--paso-2);
-    padding: var(--paso-4) 0 0;
-    border-top: 1px solid var(--hilo);
-    list-style: none;
+  p {
+    max-width: 60ch;
+    margin-top: var(--paso-1);
     color: var(--texto-suave);
   }
+}
 
-  > p:not(.precio-valor) {
+@media (min-width: 56rem) and (max-width: 80rem) {
+  .riel {
+    grid-template-columns: 1fr 1fr;
+    column-gap: var(--paso-6);
+
+    h2,
+    > p {
+      grid-column: 1;
+    }
+
+    .equipo-filtros {
+      grid-column: 2;
+      grid-row: 1;
+      align-self: end;
+    }
+
+    .equipo-estado {
+      grid-column: 2;
+      grid-row: 2;
+    }
+  }
+}
+
+@media (min-width: 80rem) {
+  .con-riel {
+    grid-template-columns: minmax(0, 3fr) minmax(0, 9fr);
+    gap: var(--paso-8);
+  }
+
+  .persona {
+    grid-template-columns: minmax(0, 3fr) minmax(0, 4fr) minmax(0, 2.5fr) auto;
+    grid-template-areas: "quien que datos boton";
+    gap: var(--paso-6);
+
+    h3 {
+      font-size: 1.75rem;
+    }
+  }
+}
+
+@media (max-width: 40rem) {
+  .persona {
+    grid-template-columns: 1fr;
+    grid-template-areas:
+      "quien"
+      "que"
+      "datos"
+      "boton";
+  }
+
+  .persona-ayuda {
+    grid-template-columns: 1fr;
+  }
+
+  .persona .boton,
+  .persona-ayuda .boton {
+    width: 100%;
+  }
+}
+
+// ——— 3. Valores: el único panel durazno. Una tarifa con línea de puntos y, al lado, cómo se paga.
+.valores {
+  display: grid;
+  grid-template-columns: minmax(0, 7fr) minmax(0, 5fr);
+  gap: var(--paso-6) var(--paso-7);
+  align-items: start;
+}
+
+.valores-cabeza {
+  grid-column: 1 / -1;
+
+  p {
+    margin-top: var(--paso-3);
     color: var(--texto-suave);
+  }
+}
+
+.tarifa div {
+  display: flex;
+  align-items: baseline;
+  gap: var(--paso-3);
+  padding-block: var(--paso-4);
+
+  & + div {
+    border-top: 1px solid var(--hilo);
+  }
+}
+
+.tarifa dt {
+  font-size: 1.5rem;
+  font-weight: 500;
+
+  small {
+    display: block;
+    color: var(--texto-suave);
+    font-size: 1rem;
+    font-weight: 400;
+  }
+}
+
+// La línea de puntos une el nombre con su valor, como en una carta.
+.tarifa dd {
+  display: flex;
+  flex: 1;
+  align-items: baseline;
+  gap: var(--paso-3);
+
+  &::before {
+    content: "";
+    flex: 1;
+    min-width: 1rem;
+    border-bottom: 2px dotted var(--texto-suave);
   }
 }
 
@@ -394,39 +506,256 @@ h2 {
   font-weight: 500;
   letter-spacing: -0.03em;
   line-height: 1;
+  white-space: nowrap;
 }
 
-.precio-duda .boton {
-  justify-self: start;
-  margin-top: var(--paso-3);
-}
+.pago {
+  padding-left: var(--paso-6);
+  border-left: 1px solid var(--hilo);
 
-// Cierre: llamado a escribir y los canales al lado.
-.cierre {
-  display: grid;
-  grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr);
-  gap: var(--paso-6) var(--paso-8);
-  align-items: center;
-
-  .seccion-cabeza {
-    margin-bottom: 0;
+  h3 {
+    margin-bottom: var(--paso-3);
+    font-size: 1.25rem;
   }
 
-  .boton {
-    justify-self: start;
-    margin-top: var(--paso-3);
+  dl div {
+    padding-block: var(--paso-3);
+    border-top: 1px solid var(--hilo);
+  }
+
+  dt {
+    color: var(--texto-suave);
+    font-size: 0.875rem;
+  }
+}
+
+@media (min-width: 80rem) {
+  .valores {
+    grid-template-columns: minmax(0, 3fr) minmax(0, 5fr) minmax(0, 4fr);
+    gap: var(--paso-7);
+  }
+
+  .valores-cabeza {
+    grid-column: auto;
+  }
+}
+
+@media (max-width: 56rem) {
+  .valores {
+    grid-template-columns: 1fr;
+  }
+
+  .pago {
+    padding: var(--paso-5) 0 0;
+    border-top: 1px solid var(--hilo);
+    border-left: 0;
+  }
+}
+
+@media (max-width: 40rem) {
+  .tarifa dt {
+    font-size: 1.125rem;
+  }
+
+  .precio-valor {
+    font-size: 2rem;
+  }
+}
+
+// ——— 4. Cómo empezar: una línea de tiempo sobre arena, sin panel ni números.
+.pasos-fila {
+  display: grid;
+  gap: var(--paso-6);
+  align-items: start;
+
+  h2 {
+    max-width: 24ch;
+  }
+}
+
+.pasos {
+  position: relative;
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: var(--paso-5);
+  padding: var(--paso-5) 0 0;
+  border-top: 1px solid var(--hilo);
+  list-style: none;
+
+  li {
+    position: relative;
+
+    // El punto queda montado sobre la línea.
+    &::before {
+      content: "";
+      position: absolute;
+      top: calc(-1 * var(--paso-5) - 0.375rem);
+      left: 0;
+      width: 0.75rem;
+      height: 0.75rem;
+      border-radius: 50%;
+      background: var(--petroleo);
+    }
+  }
+
+  h3 {
+    color: var(--verde);
+    font-size: clamp(1.75rem, 1.4rem + 1.2vw, 2.5rem);
+  }
+
+  p {
+    max-width: 40ch;
+    margin-top: var(--paso-2);
+    color: var(--texto-suave);
+  }
+}
+
+@media (min-width: 80rem) {
+  .pasos-fila {
+    grid-template-columns: minmax(0, 3fr) minmax(0, 9fr);
+    gap: var(--paso-8);
+  }
+
+  .pasos {
+    gap: var(--paso-6);
+  }
+}
+
+@media (max-width: 56rem) {
+  .pasos {
+    grid-template-columns: 1fr;
+    gap: var(--paso-6);
+    padding: 0 0 0 var(--paso-5);
+    border-top: 0;
+    border-left: 1px solid var(--hilo);
+
+    li::before {
+      top: 0.6rem;
+      left: calc(-1 * var(--paso-5) - 0.375rem);
+    }
+  }
+}
+
+// ——— 5. Preguntas: abiertas, en dos grupos según para quién es la hora. Sin acordeón ni cajas.
+#preguntas h2 {
+  margin-bottom: var(--paso-6);
+}
+
+.preguntas {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+}
+
+.preguntas-grupo + .preguntas-grupo {
+  padding-left: var(--paso-6);
+  border-left: 1px solid var(--hilo);
+}
+
+.preguntas-grupo:first-child {
+  padding-right: var(--paso-6);
+}
+
+.preguntas-grupo h3 {
+  display: flex;
+  align-items: center;
+  gap: var(--paso-2);
+  margin-bottom: var(--paso-3);
+  font-size: 1.25rem;
+
+  &::before {
+    content: "";
+    width: 0.6em;
+    height: 0.6em;
+    border-radius: 50%;
+    background: var(--punto);
+  }
+}
+
+.preguntas-lista {
+  display: grid;
+  gap: 0 var(--paso-6);
+}
+
+.pregunta {
+  padding-block: var(--paso-5);
+  border-top: 1px solid var(--hilo);
+
+  h4 {
+    margin: 0 0 var(--paso-2);
+    font: italic 400 1.375rem/1.2 var(--serif);
+    text-wrap: balance;
+  }
+
+  p {
+    color: var(--texto-suave);
+  }
+}
+
+@media (min-width: 80rem) {
+  .preguntas-grupo + .preguntas-grupo {
+    padding-left: var(--paso-8);
+  }
+
+  .preguntas-grupo:first-child {
+    padding-right: var(--paso-8);
+  }
+
+  .preguntas-lista {
+    grid-template-columns: 1fr 1fr;
+  }
+}
+
+@media (max-width: 56rem) {
+  .preguntas {
+    grid-template-columns: 1fr;
+  }
+
+  .preguntas-grupo:first-child {
+    padding-right: 0;
+  }
+
+  .preguntas-grupo + .preguntas-grupo {
+    margin-top: var(--paso-7);
+    padding-left: 0;
+    border-left: 0;
+  }
+}
+
+@media (min-width: 40rem) and (max-width: 56rem) {
+  .preguntas-lista {
+    grid-template-columns: 1fr 1fr;
+  }
+}
+
+// ——— 6. Contacto: el único panel salvia. Llamado a escribir y una ficha de cuatro datos en cruz.
+.cierre {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: var(--paso-6);
+  align-items: center;
+}
+
+.cierre-llamado {
+  display: grid;
+  gap: var(--paso-4);
+  justify-items: start;
+
+  p {
+    max-width: 44ch;
+    color: var(--texto-suave);
+    font-size: 1.1875rem;
   }
 }
 
 .canales {
   display: grid;
-  gap: var(--paso-3);
 
   div {
-    padding: var(--paso-4) var(--paso-5);
-    border: 1px solid var(--hilo);
-    border-radius: var(--radio-chico);
-    background: var(--tarjeta);
+    padding: var(--paso-4) 0;
+
+    & + div {
+      border-top: 1px solid var(--hilo);
+    }
   }
 
   dt {
@@ -435,38 +764,60 @@ h2 {
   }
 
   dd {
+    font-size: 1.375rem;
     font-weight: 500;
+    overflow-wrap: anywhere;
+  }
+
+  a {
+    text-decoration-thickness: 1px;
   }
 }
 
-@media (max-width: 56rem) {
-  #empezar .panel,
-  .dos-columnas,
-  .cierre {
-    grid-template-columns: 1fr;
-  }
+// En dos columnas los hilos forman una cruz.
+@mixin canales-en-cruz {
+  .canales {
+    grid-template-columns: 1fr 1fr;
 
-  .precios {
-    grid-template-columns: 1fr;
-  }
-}
+    div {
+      padding: var(--paso-5);
 
-@media (max-width: 40rem) {
-  .opciones {
-    grid-template-columns: 1fr;
-  }
+      & + div {
+        border-top: 0;
+      }
 
-  .opcion {
-    padding: var(--paso-5);
+      &:nth-child(even) {
+        border-left: 1px solid var(--hilo);
+      }
 
-    strong {
-      margin-top: var(--paso-4);
+      &:nth-child(n + 3) {
+        border-top: 1px solid var(--hilo);
+      }
     }
   }
 }
 
-@media (prefers-reduced-motion: reduce) {
-  .opcion:hover {
-    transform: none;
+@media (min-width: 80rem) {
+  .cierre {
+    grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
+    gap: var(--paso-8);
+  }
+
+  @include canales-en-cruz;
+}
+
+@media (max-width: 56rem) {
+  .cierre {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (min-width: 40rem) and (max-width: 56rem) {
+  @include canales-en-cruz;
+}
+
+@media (max-width: 40rem) {
+  .cierre-llamado .boton {
+    width: 100%;
   }
 }

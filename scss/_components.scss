@@ -1,4 +1,4 @@
-// Piezas que se repiten en las dos páginas: barra, marca, botones, etiqueta, panel y pie.
+// Piezas que se repiten en las dos páginas: barra, marca, botones, panel y pie.
 
 // Barra flotante con forma de píldora, separada del borde.
 .barra {
@@ -44,7 +44,7 @@
 }
 
 // En pantallas angostas la barra deja la marca y el botón; las secciones están en el pie.
-@media (max-width: 56rem) {
+@media (max-width: 64rem) {
   .barra nav {
     display: none;
   }
@@ -131,89 +131,28 @@
   font-size: 0.9375rem;
 }
 
-// Etiqueta pequeña en píldora, con un punto, sobre cada sección y tarjeta.
-.etiqueta {
-  display: inline-flex;
-  align-items: center;
-  gap: var(--paso-2);
-  justify-self: start;
-  padding: 0.3em 0.9em;
-  border: 1px solid var(--hilo);
-  border-radius: var(--radio-pildora);
-  background: var(--tarjeta);
-  color: var(--texto);
-  font-size: 0.875rem;
-  font-weight: 500;
-
-  &::before {
-    content: "";
-    width: 0.4em;
-    height: 0.4em;
-    border-radius: 50%;
-    background: var(--ninos);
-  }
-}
-
 // Panel: bloque grande de esquinas redondeadas con su propio color.
 .panel {
   padding: clamp(var(--paso-5), 5vw, var(--paso-8));
   border-radius: var(--radio);
 }
 
-// Lista numerada 01, 02, 03 con una línea entre cada punto.
-.lista-numerada {
-  display: grid;
-  padding: 0;
-  list-style: none;
-  counter-reset: punto;
-
-  li {
-    display: grid;
-    grid-template-columns: 3.5rem minmax(0, 1fr);
-    gap: var(--paso-1) var(--paso-4);
-    padding-block: var(--paso-5);
-    border-top: 1px solid var(--hilo);
-    counter-increment: punto;
-
-    &::before {
-      content: counter(punto, decimal-leading-zero);
-      grid-row: span 2;
-      color: var(--texto-suave);
-      font: italic 400 2rem/1 var(--serif);
-    }
-  }
-
-  h3 {
-    font-size: 1.5rem;
-  }
-
-  p {
-    max-width: var(--medida);
-    color: var(--texto-suave);
-  }
-}
-
-// Pie en columnas sobre petróleo.
+// Pie: la marca a un lado y los enlaces al otro, sobre petróleo (el único bloque oscuro de la página).
 .pie {
   margin-top: var(--paso-8);
-  padding-block: var(--paso-8) var(--paso-6);
+  padding-block: var(--paso-7) var(--paso-6);
 
   .envoltura {
     display: grid;
-    grid-template-columns: minmax(0, 1.6fr) minmax(0, 1fr) minmax(0, 1.2fr);
-    gap: var(--paso-6) var(--paso-7);
+    grid-template-columns: minmax(0, 1fr) auto;
+    align-items: end;
+    gap: var(--paso-5) var(--paso-7);
   }
 
-  h2 {
-    margin-bottom: var(--paso-3);
-    font-size: 1rem;
-    font-weight: 700;
-    letter-spacing: 0;
-  }
-
-  ul {
-    display: grid;
-    gap: var(--paso-2);
+  nav ul {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--paso-1) var(--paso-5);
     padding: 0;
     list-style: none;
   }
@@ -226,7 +165,7 @@
   a {
     display: inline-flex;
     align-items: center;
-    min-height: 32px;
+    min-height: 44px;
     text-decoration: none;
 
     &:hover {
@@ -238,11 +177,10 @@
 
 .pie-marca {
   display: grid;
-  gap: var(--paso-3);
-  align-content: start;
+  gap: var(--paso-2);
 
   p {
-    max-width: 34ch;
+    max-width: 48ch;
   }
 }
 
@@ -264,5 +202,11 @@
 @media (max-width: 48rem) {
   .pie .envoltura {
     grid-template-columns: 1fr;
+    align-items: start;
+  }
+
+  .pie nav ul {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
   }
 }

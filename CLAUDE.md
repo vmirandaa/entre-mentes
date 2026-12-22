@@ -22,8 +22,8 @@ ENTRE MENTES: sitio de un centro de salud mental con varios psicólogos (adultos
 ## Estructura
 
 - `index.html` (portada) y `privacidad.html`. Los nombres en español son las URLs públicas. La barra (con su botón «Pedir hora») y el pie se repiten en ambas: si cambias uno, cambia el otro.
-- `js/main.js`: script clásico (no módulo). Las tarjetas de la portada (hoy dos: «Para mí» y «Para mi hijo o hija»; falta confirmar si atienden parejas y familias) filtran el equipo por `data-filtro` / `data-atiende`, dicen el resultado en palabras, cambian el mensaje del botón de WhatsApp y muestran cuántos profesionales atienden cada caso (`data-cuenta`). Sin JavaScript todo se ve igual y las opciones solo bajan al equipo.
-- `scss/`: `_tokens.scss` (paleta y medidas: el único lugar con colores), `_fonts.scss`, `_base.scss`, `_components.scss` (barra, marca, botones, etiqueta, panel, lista numerada, pie) y una parte por página en `scss/pages/`.
+- `js/main.js`: script clásico (no módulo). Las opciones del selector de la portada y los filtros del riel del equipo (hoy dos: «Para mí» y «Para mi hijo o hija»; falta confirmar si atienden parejas y familias) filtran el equipo por `data-filtro` / `data-atiende`, dicen el resultado en palabras, cambian el mensaje del botón de WhatsApp y muestran cuántos profesionales atienden cada caso (`data-cuenta`). Sin JavaScript todo se ve igual y las opciones solo bajan al equipo.
+- `scss/`: `_tokens.scss` (paleta y medidas: el único lugar con colores), `_fonts.scss`, `_base.scss`, `_components.scss` (barra, marca, botones, panel, pie) y una parte por página en `scss/pages/`.
 - `assets/fonts/`: Alegreya (títulos) y Alegreya Sans (texto), guardadas en el proyecto.
 
 ## Datos por confirmar
