@@ -133,7 +133,7 @@
 
 // Panel: bloque grande de esquinas redondeadas con su propio color.
 .panel {
-  padding: clamp(var(--paso-5), 5vw, 6rem) clamp(var(--paso-5), 5vw, var(--paso-8));
+  padding: clamp(var(--paso-5), 4vw, var(--paso-8)) clamp(var(--paso-5), 4vw, var(--paso-8));
   border-radius: var(--radio);
 }
 

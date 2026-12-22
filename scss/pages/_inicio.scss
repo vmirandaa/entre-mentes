@@ -95,6 +95,7 @@ h2 {
   grid-template-columns: repeat(2, minmax(0, 1fr));
   gap: var(--paso-4);
   width: 100%;
+  max-width: 68rem; // las tarjetas no se estiran a todo el ancho: quedan como dos recuadros medianos al centro
   margin-top: var(--paso-5);
   padding: 0;
   list-style: none;
@@ -106,8 +107,8 @@ h2 {
   grid-template-rows: auto 1fr auto auto;
   gap: var(--paso-3);
   height: 100%;
-  min-height: clamp(17rem, 38vh, 26rem);
-  padding: clamp(var(--paso-5), 3vw, var(--paso-7));
+  min-height: clamp(12rem, 24vh, 15rem);
+  padding: clamp(var(--paso-5), 2.2vw, var(--paso-6));
   border: 2px solid transparent;
   border-radius: var(--radio);
   color: var(--texto);
@@ -126,7 +127,7 @@ h2 {
 
   strong {
     align-self: end;
-    font-size: clamp(2.25rem, 1.4rem + 2.6vw, 4rem);
+    font-size: clamp(2rem, 1.5rem + 1.6vw, 3rem);
     font-weight: 500;
     letter-spacing: -0.02em;
     line-height: 1;
@@ -195,7 +196,7 @@ h2 {
 @media (min-width: 40.0625rem) {
   .urgencia {
     order: 1;
-    max-width: none;
+    max-width: 68rem; // mismo ancho que las tarjetas, para que quede alineado con ellas
     margin-top: var(--paso-3);
   }
 }
@@ -212,7 +213,7 @@ h2 {
   }
 
   .opcion {
-    min-height: 13rem;
+    min-height: 0;
   }
 }
 
@@ -294,8 +295,8 @@ h2 {
 .persona {
   display: grid;
   align-content: start;
-  gap: var(--paso-5);
-  padding: clamp(var(--paso-5), 2.6vw, 2.5rem);
+  gap: var(--paso-4);
+  padding: clamp(var(--paso-5), 2vw, var(--paso-6));
   border: 1px solid var(--hilo);
   border-radius: var(--radio);
   background: var(--tarjeta);
@@ -340,7 +341,7 @@ h2 {
   align-items: center;
   gap: var(--paso-5);
   margin-top: var(--paso-5);
-  padding: var(--paso-5) clamp(var(--paso-5), 2.6vw, 2.5rem);
+  padding: var(--paso-5) clamp(var(--paso-5), 2vw, var(--paso-6));
   border: 1px solid var(--hilo);
   border-radius: var(--radio);
 
