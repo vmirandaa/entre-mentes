@@ -1,109 +1,161 @@
-// Portada: atlas (primera vista), equipo, cómo atendemos, cómo empezar, preguntas y contacto.
+// Portada del sitio, de arriba hacia abajo.
 
 .seccion {
-  position: relative;
-  padding-block: var(--paso-9) var(--paso-8);
+  padding-top: clamp(var(--paso-7), 9vw, var(--paso-9));
 }
-
-@media (max-width: 40rem) {
-  .seccion {
-    padding-block: var(--paso-8) var(--paso-7);
-  }
-}
-
 
 .seccion-cabeza {
   display: grid;
+  align-content: start;
   gap: var(--paso-4);
-  max-width: var(--medida);
-  margin-bottom: var(--paso-7);
-
-  p {
-    color: var(--texto-suave);
-    font-size: 1.125rem;
-  }
-
-}
-
-// Primera vista
-.atlas {
-  padding-block: var(--paso-6) var(--paso-8);
-
-  h1 {
-    font-size: clamp(2.5rem, 1.5rem + 4.2vw, 5rem);
-    max-width: 14ch;
-  }
-}
-
-.atlas-intro {
-  display: grid;
-  grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr);
-  align-items: end;
-  gap: var(--paso-5) var(--paso-7);
+  max-width: 44rem;
   margin-bottom: var(--paso-6);
 
-  p {
-    max-width: 46ch;
+  > p:not(.etiqueta) {
+    max-width: 52ch;
     color: var(--texto-suave);
     font-size: 1.1875rem;
   }
+}
 
-  strong {
-    color: var(--texto);
+h2 {
+  font-size: clamp(2rem, 1.3rem + 2.8vw, 3.5rem);
+}
+
+// Primera vista: titular al centro, aviso de crisis y las dos tarjetas para elegir.
+.portada {
+  padding-top: clamp(var(--paso-7), 8vw, var(--paso-9));
+  text-align: center;
+
+  .envoltura {
+    display: grid;
+    justify-items: center;
+    gap: var(--paso-5);
+  }
+
+  > .envoltura > .etiqueta {
+    justify-self: center;
+  }
+
+  h1 {
+    max-width: 16ch;
+    font-size: clamp(2.75rem, 1.4rem + 6vw, 5.75rem);
+    line-height: 1;
+  }
+}
+
+.portada-bajada {
+  max-width: 46ch;
+  color: var(--texto-suave);
+  font-size: clamp(1.125rem, 1rem + 0.5vw, 1.375rem);
+}
+
+.urgencia {
+  max-width: 44rem;
+  padding: var(--paso-3) var(--paso-5);
+  border: 1px solid var(--coral);
+  border-radius: var(--radio-chico);
+  background: var(--papel);
+  font-size: 1rem;
+
+  strong,
+  a {
+    color: var(--coral);
     font-weight: 700;
   }
 }
 
-.enredadera {
-  padding: var(--paso-6) 0 0; // lugar para el rulo con que nace la enredadera
-  list-style: none;
+.portada-pregunta {
+  margin-top: var(--paso-6);
+  font-size: 1.5rem;
+  letter-spacing: -0.01em;
 }
 
-// La enredadera (.vid) se ubica respecto de la portada.
-.atlas {
-  position: relative;
-}
-
-.atlas-accion {
-  position: relative;
+.opciones {
   display: grid;
-  justify-items: center;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
   gap: var(--paso-4);
-  padding-top: var(--paso-6);
-  text-align: center;
-
-
+  width: 100%;
+  max-width: 58rem;
+  padding: 0;
+  list-style: none;
+  text-align: left;
 }
 
-.atlas-accion .boton {
-  position: relative;
-}
+.opcion {
+  display: grid;
+  gap: var(--paso-3);
+  height: 100%;
+  padding: var(--paso-6);
+  border: 2px solid transparent;
+  border-radius: var(--radio);
+  color: var(--texto);
+  text-decoration: none;
+  transition:
+    transform 0.3s var(--salida),
+    border-color 0.3s var(--salida);
 
-@media (max-width: 52rem) {
-  .atlas-intro {
-    grid-template-columns: 1fr;
+  strong {
+    margin-top: var(--paso-6);
+    font-size: clamp(1.75rem, 1.3rem + 1.8vw, 2.5rem);
+    font-weight: 500;
+    letter-spacing: -0.02em;
+    line-height: 1.05;
+  }
+
+  > span:not(.etiqueta) {
+    color: var(--texto-suave);
+  }
+
+  &:hover {
+    transform: translateY(-3px);
+  }
+
+  // La opción elegida queda marcada con borde.
+  &[aria-current="true"] {
+    border-color: var(--petroleo);
   }
 }
 
-@media (max-width: 40rem) {
-  .atlas {
-    padding-block: var(--paso-6) var(--paso-7);
+.opcion-pie {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: var(--paso-2) var(--paso-4);
+  margin-top: var(--paso-3);
+  padding-top: var(--paso-4);
+  border-top: 1px solid var(--hilo);
+  font-weight: 700;
+
+  > :last-child {
+    color: var(--texto);
   }
+}
 
-  .atlas-intro {
-    margin-bottom: var(--paso-5);
+.pagos {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: var(--paso-2);
+  padding: 0;
+  list-style: none;
+  color: var(--texto-suave);
+  font-size: 0.9375rem;
 
-    p {
-      font-size: 1.0625rem;
+  li {
+    padding: 0.3em 0.9em;
+    border: 1px solid var(--hilo);
+    border-radius: var(--radio-pildora);
+
+    &:first-child {
+      border-color: transparent;
+      padding-inline: 0;
     }
   }
+}
 
-  .atlas-accion {
-    justify-items: stretch;
-    text-align: left;
-
-  }
-
+.panel > .etiqueta {
+  margin-bottom: var(--paso-4);
 }
 
 // Equipo
@@ -111,30 +163,17 @@
   display: flex;
   flex-wrap: wrap;
   align-items: center;
-  gap: var(--paso-2) var(--paso-4);
-  padding-block: var(--paso-4);
-  border-block: 1px solid var(--hilo);
-  margin-bottom: var(--paso-6);
+  justify-content: space-between;
+  gap: var(--paso-3) var(--paso-5);
+  min-height: 44px;
+  margin-bottom: var(--paso-5);
   font-weight: 700;
-
-  button {
-    min-height: 44px;
-    padding: 0;
-    border: 0;
-    background: none;
-    color: var(--texto);
-    font: inherit;
-    font-weight: 400;
-    text-decoration: underline;
-    text-underline-offset: 0.2em;
-    cursor: pointer;
-  }
 }
 
 .personas {
   display: grid;
   grid-template-columns: repeat(auto-fill, minmax(min(100%, 20rem), 1fr));
-  gap: var(--paso-7) var(--paso-6);
+  gap: var(--paso-4);
   padding: 0;
   list-style: none;
 }
@@ -143,36 +182,93 @@
   display: grid;
   align-content: start;
   gap: var(--paso-3);
+  padding: var(--paso-5);
+  border: 1px solid var(--hilo);
+  border-radius: var(--radio);
+  background: var(--tarjeta);
 
   h3 {
-    font-size: 1.75rem;
+    font-size: 1.375rem;
   }
 
   .boton {
     justify-self: start;
-    margin-top: var(--paso-2);
-  }
-
-  @media (prefers-reduced-motion: no-preference) {
-    animation: aparecer 0.5s var(--salida) both;
+    margin-top: auto;
   }
 }
 
-@keyframes aparecer {
-  from {
-    opacity: 0;
+.persona-cabeza {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  align-items: center;
+  gap: var(--paso-4);
+
+  > div {
+    display: grid;
+    gap: var(--paso-1);
   }
+}
+
+// Retrato provisional con iniciales, hasta tener las fotos del equipo.
+.retrato {
+  display: grid;
+  place-items: center;
+  width: 4.5rem;
+  aspect-ratio: 1;
+  border-radius: 50%;
+  background: var(--durazno);
+  color: var(--petroleo);
+  font: italic 400 1.75rem/1 var(--serif);
+}
+
+.persona:nth-child(even) .retrato {
+  background: var(--salvia);
+}
+
+.ejemplo {
+  color: var(--texto-suave);
+  font-size: 0.8125rem;
 }
 
 .persona-rol {
-  font-family: var(--serif);
-  font-style: italic;
-  font-size: 1.0625rem;
   color: var(--texto-suave);
+  font-size: 1rem;
 }
 
-.persona-temas {
-  max-width: 40ch;
+.atiende {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--paso-1) var(--paso-4);
+  padding: 0;
+  list-style: none;
+  font-size: 0.9375rem;
+  font-weight: 500;
+
+  li {
+    display: inline-flex;
+    align-items: center;
+    gap: var(--paso-2);
+
+    &::before {
+      content: "";
+      width: 0.6em;
+      height: 0.6em;
+      border-radius: 50%;
+      background: var(--punto);
+    }
+  }
+
+  .adultos {
+    --punto: var(--adultos);
+  }
+
+  .ninos {
+    --punto: var(--ninos);
+  }
+
+  .parejas {
+    --punto: var(--parejas);
+  }
 }
 
 .persona-datos {
@@ -182,141 +278,40 @@
   font-size: 0.9375rem;
 }
 
-.ejemplo {
-  justify-self: start;
-  padding: 0.1em 0.5em;
-  border: 1px solid var(--hilo);
-  border-radius: var(--radio-pildora);
-  color: var(--texto-suave);
-  font-size: 0.8125rem;
-}
-
-// Qué atiende cada persona: una marca del pigmento de la lámina y su nombre en palabras.
-.atiende {
-  display: flex;
-  flex-wrap: wrap;
-  gap: var(--paso-2) var(--paso-4);
-  padding: 0;
-  list-style: none;
-  font-size: 0.9375rem;
-
-  li {
-    display: inline-flex;
-    align-items: center;
-    gap: var(--paso-2);
-
-    &::before {
-      content: "";
-      width: 0.75rem;
-      height: 0.75rem;
-      border-radius: 50%;
-      background: var(--pigmento);
-    }
-  }
-}
-
-// Cómo atendemos
-.modalidades {
+// Cómo empezar: cabecera a la izquierda y pasos a la derecha dentro del panel oscuro.
+#empezar .panel {
   display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: var(--paso-6);
-  margin-bottom: var(--paso-7);
-
-  article {
-    display: grid;
-    align-content: start;
-    gap: var(--paso-3);
-    padding-top: var(--paso-4);
-    border-top: 1px solid var(--hilo);
-  }
-
-  p {
-    color: var(--texto-suave);
-    max-width: 42ch;
-  }
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.2fr);
+  gap: var(--paso-6) var(--paso-8);
 }
 
-.condiciones {
+// Preguntas: cabecera a un lado y las preguntas al otro.
+.dos-columnas {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(min(100%, 12rem), 1fr));
-  gap: 0 var(--paso-6);
-
-  div {
-    display: grid;
-    gap: var(--paso-1);
-    padding-block: var(--paso-4);
-    border-top: 1px solid var(--hilo);
-  }
-
-  dt {
-    color: var(--texto-suave);
-    font-size: 0.9375rem;
-  }
-
-  dd {
-    font-size: 1.125rem;
-  }
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.4fr);
+  gap: var(--paso-5) var(--paso-8);
+  align-items: start;
 }
 
-@media (max-width: 40rem) {
-  .modalidades {
-    grid-template-columns: 1fr;
-  }
-}
-
-// Cómo empezar: el orden importa, por eso va numerado.
-.pasos {
-  display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: var(--paso-6);
-  padding: 0;
-  list-style: none;
-  counter-reset: paso;
-
-  li {
-    display: grid;
-    align-content: start;
-    gap: var(--paso-3);
-    counter-increment: paso;
-
-    &::before {
-      content: counter(paso);
-      font-family: var(--serif);
-      font-size: 3.5rem;
-      line-height: 1;
-      color: var(--verde-azulado);
-    }
-  }
-
-  p {
-    color: var(--texto-suave);
-  }
-}
-
-@media (max-width: 52rem) {
-  .pasos {
-    grid-template-columns: 1fr;
-  }
-}
-
-// Preguntas frecuentes
 .preguntas {
-  max-width: 52rem;
-  border-top: 1px solid var(--hilo);
+  display: grid;
+  gap: var(--paso-3);
 
   details {
-    border-bottom: 1px solid var(--hilo);
+    border: 1px solid var(--hilo);
+    border-radius: var(--radio-chico);
+    background: var(--tarjeta);
   }
 
   summary {
     display: flex;
-    justify-content: space-between;
     align-items: center;
+    justify-content: space-between;
     gap: var(--paso-4);
-    min-height: 44px;
-    padding-block: var(--paso-4);
-    font-family: var(--serif);
-    font-size: 1.3125rem;
+    min-height: 56px;
+    padding: var(--paso-3) var(--paso-5);
+    font-size: 1.125rem;
+    font-weight: 500;
     cursor: pointer;
     list-style: none;
 
@@ -325,175 +320,144 @@
     }
 
     &::after {
-      content: "";
+      content: "+";
       flex: none;
-      width: 0.6rem;
-      height: 0.6rem;
-      border-right: 1.5px solid currentColor;
-      border-bottom: 1.5px solid currentColor;
-      transform: rotate(45deg) translateY(-25%);
+      color: var(--texto-suave);
+      font-size: 1.5rem;
+      line-height: 1;
       transition: transform 0.3s var(--salida);
     }
   }
 
   details[open] summary::after {
-    transform: rotate(225deg) translateY(-25%);
+    transform: rotate(45deg);
   }
 
-  details > div {
-    display: grid;
-    gap: var(--paso-3);
+  p {
     max-width: var(--medida);
-    padding-bottom: var(--paso-5);
+    padding: 0 var(--paso-5) var(--paso-5);
     color: var(--texto-suave);
   }
 }
 
-.urgencia {
+// Precios
+.precios {
   display: grid;
-  gap: var(--paso-2);
-  max-width: 52rem;
-  margin-top: var(--paso-7);
-  padding: var(--paso-5);
-  border: 2px solid var(--coral);
-  border-radius: var(--radio);
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: var(--paso-4);
+  padding: 0;
+  list-style: none;
+}
 
-  strong {
-    font-family: var(--serif);
+.precio {
+  display: grid;
+  align-content: start;
+  gap: var(--paso-3);
+  padding: var(--paso-6);
+  border: 1px solid var(--hilo);
+  border-radius: var(--radio);
+  background: var(--fondo, var(--tarjeta));
+
+  &:not(.durazno, .salvia) {
+    background: var(--tarjeta);
+  }
+
+  h3 {
     font-size: 1.375rem;
-    font-weight: 500;
+  }
+
+  ul {
+    display: grid;
+    gap: var(--paso-2);
+    padding: var(--paso-4) 0 0;
+    border-top: 1px solid var(--hilo);
+    list-style: none;
+    color: var(--texto-suave);
+  }
+
+  > p:not(.precio-valor) {
+    color: var(--texto-suave);
   }
 }
 
-// Contacto: el cierre de la página
-.contacto {
-  .envoltura {
-    display: grid;
-    grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr);
-    gap: var(--paso-7);
-    align-items: start;
-  }
+.precio-valor {
+  font-size: clamp(2.5rem, 2rem + 2vw, 3.5rem);
+  font-weight: 500;
+  letter-spacing: -0.03em;
+  line-height: 1;
+}
 
-  h2 {
-    font-size: clamp(2.5rem, 1.5rem + 4vw, 4.5rem);
-  }
+.precio-duda .boton {
+  justify-self: start;
+  margin-top: var(--paso-3);
+}
+
+// Cierre: llamado a escribir y los canales al lado.
+.cierre {
+  display: grid;
+  grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr);
+  gap: var(--paso-6) var(--paso-8);
+  align-items: center;
 
   .seccion-cabeza {
-    margin-bottom: var(--paso-6);
+    margin-bottom: 0;
+  }
+
+  .boton {
+    justify-self: start;
+    margin-top: var(--paso-3);
   }
 }
 
-.contacto-datos {
+.canales {
   display: grid;
+  gap: var(--paso-3);
 
   div {
-    display: grid;
-    gap: var(--paso-1);
-    padding-block: var(--paso-4);
-    border-top: 1px solid var(--hilo);
+    padding: var(--paso-4) var(--paso-5);
+    border: 1px solid var(--hilo);
+    border-radius: var(--radio-chico);
+    background: var(--tarjeta);
   }
 
   dt {
     color: var(--texto-suave);
-    font-size: 0.9375rem;
+    font-size: 0.875rem;
   }
 
   dd {
-    font-size: 1.125rem;
+    font-weight: 500;
   }
 }
 
-@media (max-width: 52rem) {
-  .contacto .envoltura {
+@media (max-width: 56rem) {
+  #empezar .panel,
+  .dos-columnas,
+  .cierre {
     grid-template-columns: 1fr;
-    gap: var(--paso-5);
+  }
+
+  .precios {
+    grid-template-columns: 1fr;
   }
 }
 
-// Follaje de los costados: siete ramas distintas, ninguna repetida (assets/follaje-a…g.svg, generadas con tools/follaje.py)
-// usadas como máscara y pintadas con --follaje. Van detrás del contenido y no reciben clics.
-// Una sola por sección y alternando lados; la portada es la única con dos (derecha arriba, izquierda abajo).
-.atlas,
-.seccion {
-  isolation: isolate;
-}
-
-.atlas::before,
-.atlas::after,
-.seccion::after {
-  content: "";
-  position: absolute;
-  z-index: -1;
-  top: var(--paso-7);
-  right: 0;
-  width: var(--follaje-ancho, clamp(6rem, 17vw, 15rem));
-  aspect-ratio: var(--follaje-forma, 2 / 5);
-  background: var(--follaje);
-  -webkit-mask: var(--follaje-rama, url("../assets/follaje-a.svg")) no-repeat top right / contain;
-  mask: var(--follaje-rama, url("../assets/follaje-a.svg")) no-repeat top right / contain;
-  pointer-events: none;
-}
-
-.atlas::before {
-  top: 13rem;
-}
-
-// La segunda rama de la portada: con bayas, colgando a la izquierda junto a la segunda flor.
-.atlas::after {
-  --follaje-rama: url("../assets/follaje-g.svg");
-  --follaje-forma: 1 / 2;
-  --follaje-ancho: clamp(6rem, 16vw, 14rem);
-
-  top: auto;
-  right: auto;
-  bottom: var(--paso-6);
-  left: 0;
-  transform: scaleX(-1);
-}
-
-.follaje-b {
-  --follaje-rama: url("../assets/follaje-b.svg");
-  --follaje-forma: 4 / 5;
-  --follaje-ancho: clamp(7rem, 18vw, 15rem);
-}
-
-.follaje-c {
-  --follaje-rama: url("../assets/follaje-c.svg");
-  --follaje-forma: 2 / 7;
-  --follaje-ancho: clamp(4.5rem, 12vw, 10rem);
-}
-
-.follaje-d {
-  --follaje-rama: url("../assets/follaje-d.svg");
-  --follaje-forma: 16 / 17;
-  --follaje-ancho: clamp(8rem, 22vw, 19rem);
-}
-
-.follaje-e {
-  --follaje-rama: url("../assets/follaje-e.svg");
-  --follaje-forma: 11 / 21;
-  --follaje-ancho: clamp(6.5rem, 17vw, 14rem);
-}
-
-.follaje-f {
-  --follaje-rama: url("../assets/follaje-f.svg");
-  --follaje-forma: 9 / 23;
-  --follaje-ancho: clamp(5rem, 14vw, 12rem);
-}
-
-// A la izquierda la rama sube desde la esquina de abajo.
-.seccion.follaje-izq::after {
-  top: auto;
-  right: auto;
-  bottom: var(--paso-5);
-  left: 0;
-  transform: scale(-1);
-}
-
-// En celular solo quedan las ramas de la derecha, para no cruzar el texto.
 @media (max-width: 40rem) {
-  .atlas::after,
-  .seccion.follaje-izq::after {
-    content: none;
+  .opciones {
+    grid-template-columns: 1fr;
+  }
+
+  .opcion {
+    padding: var(--paso-5);
+
+    strong {
+      margin-top: var(--paso-4);
+    }
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .opcion:hover {
+    transform: none;
   }
 }

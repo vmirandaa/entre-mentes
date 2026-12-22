@@ -6,7 +6,7 @@
 
 html {
   -webkit-text-size-adjust: 100%;
-  scroll-padding-top: var(--paso-6);
+  scroll-padding-top: 6rem; // la barra flotante
 }
 
 @media (prefers-reduced-motion: no-preference) {
@@ -30,11 +30,18 @@ h1,
 h2,
 h3 {
   margin: 0;
-  font-family: var(--serif);
+  font-family: var(--sans);
   font-weight: 500;
   line-height: 1.08;
-  letter-spacing: -0.01em;
+  letter-spacing: -0.02em;
   text-wrap: balance;
+
+  // Las palabras destacadas de un título van en serif cursiva.
+  em {
+    font-family: var(--serif);
+    font-weight: 400;
+    letter-spacing: -0.01em;
+  }
 }
 
 h2 {
@@ -75,7 +82,7 @@ svg {
 }
 
 ::selection {
-  background: var(--coral-claro);
+  background: var(--durazno);
   color: var(--texto);
 }
 
@@ -105,7 +112,7 @@ svg {
     height: auto;
     padding: var(--paso-3) var(--paso-5);
     clip-path: none;
-    background: var(--menta);
-    color: var(--petroleo);
+    background: var(--papel);
+    color: var(--tinta);
   }
 }

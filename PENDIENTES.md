@@ -39,3 +39,13 @@ Publicación https://www.instagram.com/p/DhGQaAjGvG0 de @entrementesrancagua. De
 - Paso intermedio posible sin programar: el botón «Agendar» lleva a Cal.com o a la agenda de citas de Google Calendar.
 - Sistema propio: horas libres por profesional, reserva, pago (Flow, como en amiguito3d), confirmación y recordatorios por correo, cancelar o cambiar hora, panel del centro para la disponibilidad.
 - Datos de salud = datos sensibles (Ley 21.719): guardar lo mínimo (nombre, contacto, hora), sin notas clínicas.
+
+## Rediseño del 22-12-2026 (rama `rediseno`)
+
+- **Fotos:** las referencias del centro se apoyan en fotografías. Faltan fotos del equipo (hoy retratos con iniciales) y del lugar.
+- **Logo:** la marca de dos círculos es provisional; el centro tiene logo propio (cabeza con árbol).
+- **Precios, formas de pago y las tres ventajas** son de ejemplo: confirmar con el centro.
+- **Tercera tarjeta «Para nosotros»** (parejas y familias): no está; agregarla si el centro confirma que atiende esos casos.
+- **Botón «Pedir hora»:** lleva a WhatsApp hasta que exista la agenda.
+- Decidir con el cliente si el rediseño reemplaza a `main`.
+

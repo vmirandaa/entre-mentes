@@ -8,9 +8,9 @@
       name="description"
       content="Centro de salud mental con psicólogos para adultos, niños y adolescentes. Atención presencial y online."
     />
-    <meta name="theme-color" content="#0d2726" />
+    <meta name="theme-color" content="#f5f0e8" />
     <link rel="icon" href="favicon.svg" type="image/svg+xml" />
-    <link rel="preload" href="assets/fonts/alegreya-latin.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="preload" href="assets/fonts/alegreya-sans-500-latin.woff2" as="font" type="font/woff2" crossorigin />
     <link rel="stylesheet" href="css/main.css" />
     <script src="js/main.js" defer></script>
   </head>
@@ -21,240 +21,117 @@
       <div class="envoltura">
         <a class="marca" href="./" aria-label="Entre Mentes, inicio">
           <svg viewBox="0 0 32 32" aria-hidden="true">
-            <path class="marca-tallo" d="M16 30C16 22 15.5 13 16 4" />
-            <path class="marca-hoja" d="M16 23C9 22 5 17 3.5 10.5C10 11.5 15 15.5 16 23Z" />
-            <path class="marca-hoja" d="M16 16.5C22.5 15.5 27 11.5 28.5 5C22 6 17 9.5 16 16.5Z" />
+            <circle class="marca-a" cx="12" cy="16" r="9" />
+            <circle class="marca-b" cx="20" cy="16" r="9" />
           </svg>
-          <span><strong>Entre Mentes</strong><small>Centro de salud mental</small></span>
+          <span>entre <em>mentes</em></span>
         </a>
         <nav aria-label="Secciones">
           <ul>
             <li><a href="#equipo">Equipo</a></li>
-            <li><a href="#atencion">Cómo atendemos</a></li>
+            <li><a href="#empezar">Cómo empezar</a></li>
             <li><a href="#preguntas">Preguntas</a></li>
+            <li><a href="#precios">Precios</a></li>
             <li><a href="#contacto">Contacto</a></li>
           </ul>
         </nav>
-        <a class="boton boton-principal boton-chico" href="https://wa.me/56900000000?text=Hola%2C%20quiero%20pedir%20hora%20en%20Entre%20Mentes.">Escríbenos</a>
+        <a class="boton boton-principal boton-chico" href="https://wa.me/56900000000?text=Hola%2C%20quiero%20pedir%20hora%20en%20Entre%20Mentes.">Pedir hora</a>
       </div>
     </header>
 
     <main>
-      <section class="atlas menta" aria-labelledby="titulo">
-        <!-- La enredadera la dibuja js/main.js aquí dentro. -->
-        <svg class="vid" aria-hidden="true"></svg>
+      <section class="portada" aria-labelledby="titulo">
         <div class="envoltura">
-          <div class="atlas-intro">
-            <h1 id="titulo">¿Para quién buscas ayuda?</h1>
-            <p>
-              <strong>Entre Mentes</strong> es un centro de salud mental con un equipo de psicólogos para adultos, niños y
-              adolescentes. Atendemos presencial en
-              <span class="dato-ejemplo">el centro de Rancagua</span> y online.
-            </p>
-          </div>
+          <p class="etiqueta">Centro de salud mental · <span class="dato-ejemplo">Rancagua</span></p>
+          <h1 id="titulo">Psicología cercana para <em>cada etapa</em> de la vida.</h1>
+          <p class="portada-bajada">
+            Un equipo de psicólogos para adultos, niños y adolescentes. Atendemos presencial en
+            <span class="dato-ejemplo">el centro de Rancagua</span> y online.
+          </p>
+          <p class="urgencia" role="note">
+            <strong>¿Es una urgencia?</strong> Llama al <a href="tel:*4141">*4141</a>, la línea de prevención del
+            suicidio: gratuita, todos los días a toda hora.
+          </p>
 
-          <ul class="enredadera" aria-label="Elige para quién es la atención">
+          <h2 class="portada-pregunta">¿Para quién buscas ayuda?</h2>
+          <ul class="opciones" aria-label="Elige para quién es la atención">
             <li>
-              <a class="rama adultos" href="#equipo" data-filtro="adultos">
-                <span class="medallon">
-                  <svg class="planta" viewBox="0 0 120 160" aria-hidden="true">
-                  <defs>
-                    <path id="am-p" d="M0 0C-5.5-5-6-15 0-19C6-15 5.5-5 0 0Z" />
-                    <g id="am-flor" class="p-pig">
-                      <use href="#am-p" />
-                      <use href="#am-p" transform="rotate(60)" />
-                      <use href="#am-p" transform="rotate(120)" />
-                      <use href="#am-p" transform="rotate(180)" />
-                      <use href="#am-p" transform="rotate(240)" />
-                      <use href="#am-p" transform="rotate(300)" />
-                    </g>
-                    <g id="am-det">
-                      <g class="p-pig2">
-                        <use href="#am-p" transform="rotate(-30) scale(.6)" />
-                        <use href="#am-p" transform="rotate(30) scale(.6)" />
-                        <use href="#am-p" transform="rotate(180) scale(.6)" />
-                      </g>
-                      <path class="p-lin" d="M-1.5-4-3-10M0-4V-11M1.5-4 3-10" />
-                      <circle class="p-pig3" r="1.8" />
-                    </g>
-                  </defs>
-                  <g class="capa">
-                    <path class="p-t" d="M60 156C60 120 58 88 60 58" />
-                    <path class="p-t" d="M60 58C52 50 44 46 34 38M60 58C61 46 61 38 60 26M60 58C68 50 76 46 88 40M60 58C66 44 70 34 74 26" />
-                    <path class="p-h" d="M60 142C46 136 32 132 22 120C36 122 50 128 60 136Z" />
-                    <path class="p-hc" d="M60 124C74 118 88 112 98 100C84 104 70 110 60 118Z" />
-                    <path class="p-h" d="M60 106C48 100 38 94 30 82C42 86 52 92 60 98Z" />
-                    <path class="p-hc" d="M60 88C70 82 80 76 88 66C78 70 68 74 60 80Z" />
-                    <path class="p-h" d="M60 72C54 68 48 64 44 56C50 59 56 62 60 66Z" />
-                  </g>
-                  <g class="capa">
-                    <use href="#am-flor" transform="translate(34 38) rotate(-25)" />
-                    <use href="#am-flor" transform="translate(60 26)" />
-                    <use href="#am-flor" transform="translate(88 40) rotate(25)" />
-                    <ellipse class="p-pig" cx="75" cy="21" rx="3" ry="6.5" transform="rotate(18 75 21)" />
-                  </g>
-                  <g class="capa">
-                    <use href="#am-det" transform="translate(34 38) rotate(-25)" />
-                    <use href="#am-det" transform="translate(60 26)" />
-                    <use href="#am-det" transform="translate(88 40) rotate(25)" />
-                  </g>
-                </svg>
-                </span>
-                <span class="rama-texto">
-                  <strong>Para mí</strong>
-                  <span>Adultos<span class="rama-cuenta" data-cuenta="adultos"></span></span>
-                </span>
+              <a class="opcion durazno" href="#equipo" data-filtro="adultos">
+                <span class="etiqueta">Adultos</span>
+                <strong>Para mí</strong>
+                <span>Ansiedad, ánimo, duelo, estrés y cambios importantes en la vida.</span>
+                <span class="opcion-pie"><span data-cuenta="adultos"></span><span>Ver profesionales <span aria-hidden="true">→</span></span></span>
               </a>
             </li>
             <li>
-              <a class="rama ninos" href="#equipo" data-filtro="ninos">
-                <span class="medallon">
-                  <svg class="planta" viewBox="0 0 120 160" aria-hidden="true">
-                  <defs>
-                    <path id="az-p" d="M0 0C-2.8-2.8-3-7.5 0-10C3-7.5 2.8-2.8 0 0Z" />
-                    <g id="az-flor" class="p-pig">
-                      <use href="#az-p" />
-                      <use href="#az-p" transform="rotate(60)" />
-                      <use href="#az-p" transform="rotate(120)" />
-                      <use href="#az-p" transform="rotate(180)" />
-                      <use href="#az-p" transform="rotate(240)" />
-                      <use href="#az-p" transform="rotate(300)" />
-                    </g>
-                    <g id="az-det">
-                      <g class="p-pig2">
-                        <use href="#az-p" transform="scale(.5)" />
-                        <use href="#az-p" transform="rotate(60) scale(.5)" />
-                        <use href="#az-p" transform="rotate(120) scale(.5)" />
-                        <use href="#az-p" transform="rotate(180) scale(.5)" />
-                        <use href="#az-p" transform="rotate(240) scale(.5)" />
-                        <use href="#az-p" transform="rotate(300) scale(.5)" />
-                      </g>
-                      <circle class="p-pol" r="1.6" />
-                    </g>
-                  </defs>
-                  <g class="capa">
-                    <path class="p-h" d="M60 156C50 132 40 112 26 98C42 112 54 132 63 154Z" />
-                    <path class="p-hc" d="M60 156C68 130 80 110 96 96C82 112 70 132 63 154Z" />
-                    <path class="p-hc" d="M58 156C52 140 44 130 36 124C48 132 55 142 61 154Z" />
-                    <path class="p-h" d="M62 156C68 142 76 134 86 130C76 138 69 146 64 155Z" />
-                    <path class="p-t" d="M60 156C61 120 60 84 60 40" />
-                    <path class="p-t" d="M60 78C67 68 75 62 86 58M60 92C53 82 45 76 34 72M60 60C54 52 48 46 40 42M60 46C64 38 68 32 76 26M60 66C56 62 52 60 47 58" />
-                  </g>
-                  <g class="capa">
-                    <use href="#az-flor" transform="translate(86 58) scale(1.3)" />
-                    <use href="#az-flor" transform="translate(34 72) scale(1.3) rotate(20)" />
-                    <use href="#az-flor" transform="translate(40 42) scale(1.3) rotate(10)" />
-                    <use href="#az-flor" transform="translate(76 26) scale(1.3) rotate(30)" />
-                    <use href="#az-flor" transform="translate(60 36) scale(1.3)" />
-                    <ellipse class="p-pig3" cx="46" cy="57" rx="2.2" ry="3.6" transform="rotate(-50 46 57)" />
-                  </g>
-                  <g class="capa">
-                    <use href="#az-det" transform="translate(86 58) scale(1.3)" />
-                    <use href="#az-det" transform="translate(34 72) scale(1.3) rotate(20)" />
-                    <use href="#az-det" transform="translate(40 42) scale(1.3) rotate(10)" />
-                    <use href="#az-det" transform="translate(76 26) scale(1.3) rotate(30)" />
-                    <use href="#az-det" transform="translate(60 36) scale(1.3)" />
-                  </g>
-                </svg>
-                </span>
-                <span class="rama-texto">
-                  <strong>Para mi hijo o hija</strong>
-                  <span>Niños y adolescentes<span class="rama-cuenta" data-cuenta="ninos"></span></span>
-                </span>
+              <a class="opcion salvia" href="#equipo" data-filtro="ninos">
+                <span class="etiqueta">Niños y adolescentes</span>
+                <strong>Para mi hijo o hija</strong>
+                <span>Conducta, ánimo, adaptación escolar y orientación a madres y padres.</span>
+                <span class="opcion-pie"><span data-cuenta="ninos"></span><span>Ver profesionales <span aria-hidden="true">→</span></span></span>
               </a>
             </li>
-            <!-- Opción «Para nosotros» (parejas y familias) sacada por ahora (18-12-2026): falta confirmar si el centro las atiende. Para volver a mostrarla, quitar este comentario.
-            <li>
-              <a class="rama parejas" href="#equipo" data-filtro="parejas">
-                <span class="medallon">
-                  <svg class="planta" viewBox="0 0 120 160" aria-hidden="true">
-                  <defs>
-                    <path id="ch-h" d="M0 0C-4-3-5-9 0-14C5-9 4-3 0 0Z" />
-                    <g id="ch-flor">
-                      <path class="p-pig" d="M-1.6 0H1.6L2 8C8 11 12 17 13 23C8 19 4 16 1.5 15.5H-1.5C-4 16-8 19-13 23C-12 17-8 11-2 8Z" />
-                      <path class="p-pig3" d="M-4.5 13C-5.5 19-4 25 0 27C4 25 5.5 19 4.5 13Z" />
-                    </g>
-                    <g id="ch-det">
-                      <path class="p-linp" d="M0 26V35M-1.5 26-2.8 34M1.5 26 2.8 34" />
-                      <circle class="p-pig2" cy="36" r="1.3" />
-                      <path class="p-pig2" d="M-1 3H1L1.2 8H-1.2Z" />
-                    </g>
-                  </defs>
-                  <g class="capa">
-                    <path class="p-m" d="M46 156C44 124 42 92 46 64C50 42 70 30 100 36" />
-                    <path class="p-m" d="M45 104C34 96 26 86 22 72" />
-                    <g class="p-h">
-                      <use href="#ch-h" transform="translate(45 136) rotate(-60) scale(1.4)" />
-                      <use href="#ch-h" transform="translate(44 116) rotate(55) scale(1.4)" />
-                      <use href="#ch-h" transform="translate(44 88) rotate(-50) scale(1.4)" />
-                      <use href="#ch-h" transform="translate(54 50) rotate(70) scale(1.3)" />
-                      <use href="#ch-h" transform="translate(72 36) rotate(-10) scale(1.3)" />
-                      <use href="#ch-h" transform="translate(28 84) rotate(20) scale(1.2)" />
-                    </g>
-                    <g class="p-hc">
-                      <use href="#ch-h" transform="translate(45 136) rotate(60) scale(1.4)" />
-                      <use href="#ch-h" transform="translate(44 116) rotate(-55) scale(1.4)" />
-                      <use href="#ch-h" transform="translate(44 88) rotate(60) scale(1.4)" />
-                      <use href="#ch-h" transform="translate(54 50) rotate(-20) scale(1.3)" />
-                      <use href="#ch-h" transform="translate(72 36) rotate(100) scale(1.3)" />
-                      <use href="#ch-h" transform="translate(28 84) rotate(-90) scale(1.2)" />
-                    </g>
-                    <path class="p-t" d="M62 42C62 48 63 52 64 56M84 33C85 40 86 45 86 50M96 37C98 44 99 50 98 56M24 77C22 84 22 88 23 94" />
-                  </g>
-                  <g class="capa">
-                    <use href="#ch-flor" transform="translate(64 56) scale(.9)" />
-                    <use href="#ch-flor" transform="translate(86 50) scale(.9) rotate(-6)" />
-                    <use href="#ch-flor" transform="translate(98 56) scale(.9) rotate(6)" />
-                    <use href="#ch-flor" transform="translate(23 94) scale(.9) rotate(4)" />
-                  </g>
-                  <g class="capa">
-                    <use href="#ch-det" transform="translate(64 56) scale(.9)" />
-                    <use href="#ch-det" transform="translate(86 50) scale(.9) rotate(-6)" />
-                    <use href="#ch-det" transform="translate(98 56) scale(.9) rotate(6)" />
-                    <use href="#ch-det" transform="translate(23 94) scale(.9) rotate(4)" />
-                  </g>
-                </svg>
-                </span>
-                <span class="rama-texto">
-                  <strong>Para nosotros</strong>
-                  <span>Parejas y familias<span class="rama-cuenta" data-cuenta="parejas"></span></span>
-                </span>
-              </a>
-            </li>
-            -->
           </ul>
 
-          <div class="atlas-accion">
-            <a
-              class="boton boton-principal"
-              id="escribir"
-              href="https://wa.me/56900000000?text=Hola%2C%20quiero%20pedir%20hora%20en%20Entre%20Mentes."
-              >Escribir por WhatsApp</a
-            >
+          <ul class="pagos" aria-label="Formas de pago">
+            <li>Aceptamos</li>
+            <li><span class="dato-ejemplo">FONASA, con precio diferencial</span></li>
+            <li><span class="dato-ejemplo">Particular</span></li>
+            <li><span class="dato-ejemplo">Transferencia</span></li>
+            <li><span class="dato-ejemplo">Boleta para Isapre o seguro</span></li>
+          </ul>
+        </div>
+      </section>
+
+      <section class="seccion" aria-labelledby="titulo-ventajas">
+        <div class="envoltura">
+          <div class="panel salvia">
+            <p class="etiqueta">Cómo atendemos</p>
+            <h2 id="titulo-ventajas" class="solo-lector">Cómo atendemos</h2>
+            <ol class="lista-numerada">
+              <li>
+                <h3>Presencial u online</h3>
+                <p>
+                  En nuestra consulta en <span class="dato-ejemplo">Calle Ejemplo 123, oficina 4, Rancagua</span> o por videollamada desde
+                  cualquier lugar de Chile.
+                </p>
+              </li>
+              <li>
+                <h3>Precio diferencial FONASA</h3>
+                <p><span class="dato-ejemplo">Si eres paciente FONASA, la sesión tiene un valor menor. También entregamos boleta para tu Isapre o seguro.</span></p>
+              </li>
+              <li>
+                <h3>Te ayudamos a elegir</h3>
+                <p>Si no sabes con quién atenderte, nos cuentas qué te pasa y te sugerimos a la persona indicada.</p>
+              </li>
+            </ol>
           </div>
         </div>
       </section>
 
-      <section class="seccion follaje-d follaje-izq" id="equipo" aria-labelledby="titulo-equipo">
+      <section class="seccion" id="equipo" aria-labelledby="titulo-equipo">
         <div class="envoltura">
           <div class="seccion-cabeza">
-            <h2 id="titulo-equipo">Nuestro equipo</h2>
-            <p>
-              Cada profesional tiene su experiencia y su forma de trabajar. Si no sabes a quién elegir, escríbenos y te
-              orientamos.
-            </p>
+            <p class="etiqueta">Nuestro equipo</p>
+            <h2 id="titulo-equipo">Personas que <em>escuchan</em> primero.</h2>
+            <p>Cada profesional tiene su experiencia y su forma de trabajar.</p>
           </div>
 
           <div class="equipo-estado">
             <p id="estado-equipo" aria-live="polite">Mostrando a las 6 personas del equipo.</p>
-            <button type="button" id="ver-todo" hidden>Ver todo el equipo</button>
+            <button type="button" class="boton boton-contorno boton-chico" id="ver-todo" hidden>Ver todo el equipo</button>
           </div>
 
           <ul class="personas">
             <li class="persona" data-atiende="adultos">
-              <span class="ejemplo">Perfil de ejemplo</span>
-              <h3>Camila Rojas Fuentes</h3>
-              <p class="persona-rol">Psicóloga clínica · enfoque cognitivo-conductual</p>
+              <div class="persona-cabeza">
+                <span class="retrato" aria-hidden="true">CR</span>
+                <div>
+                  <span class="ejemplo">Perfil de ejemplo</span>
+                  <h3>Camila Rojas Fuentes</h3>
+                  <p class="persona-rol">Psicóloga clínica · enfoque cognitivo-conductual</p>
+                </div>
+              </div>
               <ul class="atiende">
                 <li class="adultos">Adultos</li>
               </ul>
@@ -266,9 +143,14 @@
               <a class="boton boton-contorno boton-chico" href="https://wa.me/56900000000?text=Hola%2C%20quiero%20pedir%20hora%20con%20Camila%20Rojas.">Pedir hora con Camila</a>
             </li>
             <li class="persona" data-atiende="ninos parejas">
-              <span class="ejemplo">Perfil de ejemplo</span>
-              <h3>Tomás Herrera Vidal</h3>
-              <p class="persona-rol">Psicólogo infanto-juvenil · enfoque sistémico</p>
+              <div class="persona-cabeza">
+                <span class="retrato" aria-hidden="true">TH</span>
+                <div>
+                  <span class="ejemplo">Perfil de ejemplo</span>
+                  <h3>Tomás Herrera Vidal</h3>
+                  <p class="persona-rol">Psicólogo infanto-juvenil · enfoque sistémico</p>
+                </div>
+              </div>
               <ul class="atiende">
                 <li class="ninos">Niños y adolescentes</li>
                 <li class="parejas">Familias</li>
@@ -278,12 +160,17 @@
                 <span>Presencial</span>
                 <span>Registro Superintendencia de Salud: <span class="dato-ejemplo">N.º 000102</span></span>
               </p>
-              <a class="boton boton-contorno boton-chico" href="https://wa.me/56900000000?text=Hola%2C%20quiero%20pedir%20hora%20con%20Tomás%20Herrera.">Pedir hora con Tomás</a>
+              <a class="boton boton-contorno boton-chico" href="https://wa.me/56900000000?text=Hola%2C%20quiero%20pedir%20hora%20con%20Tom%C3%A1s%20Herrera.">Pedir hora con Tomás</a>
             </li>
             <li class="persona" data-atiende="parejas adultos">
-              <span class="ejemplo">Perfil de ejemplo</span>
-              <h3>Valentina Muñoz Soto</h3>
-              <p class="persona-rol">Terapeuta de pareja y familia · enfoque sistémico</p>
+              <div class="persona-cabeza">
+                <span class="retrato" aria-hidden="true">VM</span>
+                <div>
+                  <span class="ejemplo">Perfil de ejemplo</span>
+                  <h3>Valentina Muñoz Soto</h3>
+                  <p class="persona-rol">Terapeuta de pareja y familia · enfoque sistémico</p>
+                </div>
+              </div>
               <ul class="atiende">
                 <li class="parejas">Parejas y familias</li>
                 <li class="adultos">Adultos</li>
@@ -293,12 +180,17 @@
                 <span>Presencial y online</span>
                 <span>Registro Superintendencia de Salud: <span class="dato-ejemplo">N.º 000103</span></span>
               </p>
-              <a class="boton boton-contorno boton-chico" href="https://wa.me/56900000000?text=Hola%2C%20quiero%20pedir%20hora%20con%20Valentina%20Muñoz.">Pedir hora con Valentina</a>
+              <a class="boton boton-contorno boton-chico" href="https://wa.me/56900000000?text=Hola%2C%20quiero%20pedir%20hora%20con%20Valentina%20Mu%C3%B1oz.">Pedir hora con Valentina</a>
             </li>
             <li class="persona" data-atiende="adultos">
-              <span class="ejemplo">Perfil de ejemplo</span>
-              <h3>Ignacio Paredes León</h3>
-              <p class="persona-rol">Psicólogo clínico · enfoque psicodinámico</p>
+              <div class="persona-cabeza">
+                <span class="retrato" aria-hidden="true">IP</span>
+                <div>
+                  <span class="ejemplo">Perfil de ejemplo</span>
+                  <h3>Ignacio Paredes León</h3>
+                  <p class="persona-rol">Psicólogo clínico · enfoque psicodinámico</p>
+                </div>
+              </div>
               <ul class="atiende">
                 <li class="adultos">Adultos</li>
               </ul>
@@ -310,9 +202,14 @@
               <a class="boton boton-contorno boton-chico" href="https://wa.me/56900000000?text=Hola%2C%20quiero%20pedir%20hora%20con%20Ignacio%20Paredes.">Pedir hora con Ignacio</a>
             </li>
             <li class="persona" data-atiende="ninos">
-              <span class="ejemplo">Perfil de ejemplo</span>
-              <h3>Francisca Lagos Díaz</h3>
-              <p class="persona-rol">Psicóloga de adolescentes · enfoque integrativo</p>
+              <div class="persona-cabeza">
+                <span class="retrato" aria-hidden="true">FL</span>
+                <div>
+                  <span class="ejemplo">Perfil de ejemplo</span>
+                  <h3>Francisca Lagos Díaz</h3>
+                  <p class="persona-rol">Psicóloga de adolescentes · enfoque integrativo</p>
+                </div>
+              </div>
               <ul class="atiende">
                 <li class="ninos">Adolescentes</li>
               </ul>
@@ -324,9 +221,14 @@
               <a class="boton boton-contorno boton-chico" href="https://wa.me/56900000000?text=Hola%2C%20quiero%20pedir%20hora%20con%20Francisca%20Lagos.">Pedir hora con Francisca</a>
             </li>
             <li class="persona" data-atiende="adultos parejas">
-              <span class="ejemplo">Perfil de ejemplo</span>
-              <h3>Martina Castro Ibáñez</h3>
-              <p class="persona-rol">Psicóloga perinatal y de familia · enfoque humanista</p>
+              <div class="persona-cabeza">
+                <span class="retrato" aria-hidden="true">MC</span>
+                <div>
+                  <span class="ejemplo">Perfil de ejemplo</span>
+                  <h3>Martina Castro Ibáñez</h3>
+                  <p class="persona-rol">Psicóloga perinatal y de familia · enfoque humanista</p>
+                </div>
+              </div>
               <ul class="atiende">
                 <li class="adultos">Adultos</li>
                 <li class="parejas">Familias</li>
@@ -342,174 +244,170 @@
         </div>
       </section>
 
-      <section class="seccion oscuro follaje-c" id="atencion" aria-labelledby="titulo-atencion">
+      <section class="seccion" id="empezar" aria-labelledby="titulo-empezar">
         <div class="envoltura">
-          <div class="seccion-cabeza">
-            <h2 id="titulo-atencion">Cómo atendemos</h2>
-            <p>Puedes venir a la consulta o conectarte desde donde estés. Tú eliges lo que te acomode.</p>
+          <div class="panel oscuro">
+            <div class="seccion-cabeza">
+              <p class="etiqueta">Cómo empezar</p>
+              <h2 id="titulo-empezar">Empezar, <em>sin apuro.</em></h2>
+              <p>No necesitas tener todo claro antes de escribir. Para eso es la primera conversación.</p>
+            </div>
+            <ol class="lista-numerada">
+              <li>
+                <h3>Nos escribes</h3>
+                <p>Por WhatsApp o correo, cuéntanos en pocas palabras para quién es la ayuda y qué te gustaría trabajar.</p>
+              </li>
+              <li>
+                <h3>Te proponemos a alguien</h3>
+                <p>Según tu caso te sugerimos un profesional del equipo y un horario, presencial u online.</p>
+              </li>
+              <li>
+                <h3>Primera sesión</h3>
+                <p>Conversan sobre lo que te trae y, al final, ustedes deciden cómo seguir.</p>
+              </li>
+            </ol>
           </div>
-
-          <div class="modalidades">
-            <article>
-              <h3>Presencial</h3>
-              <p>
-                En nuestra consulta en <span class="dato-ejemplo">Calle Ejemplo 123, oficina 4, Rancagua</span>, un espacio tranquilo y
-                privado.
-              </p>
-            </article>
-            <article>
-              <h3>Online</h3>
-              <p>Por videollamada, desde cualquier lugar de Chile. Solo necesitas un lugar donde puedas hablar con calma.</p>
-            </article>
-          </div>
-
-          <dl class="condiciones">
-            <div>
-              <dt>Duración de la sesión</dt>
-              <dd><span class="dato-ejemplo">50 minutos</span></dd>
-            </div>
-            <div>
-              <dt>Valor de la sesión</dt>
-              <dd><span class="dato-ejemplo">$30.000 · precio diferencial FONASA: $25.000</span></dd>
-            </div>
-            <div>
-              <dt>Reembolso Isapre o seguro</dt>
-              <dd><span class="dato-ejemplo">Boleta de honorarios para tu Isapre o seguro</span></dd>
-            </div>
-            <div>
-              <dt>Horario de atención</dt>
-              <dd><span class="dato-ejemplo">Lunes a viernes de 9:00 a 20:00 y sábados de 9:00 a 13:00</span></dd>
-            </div>
-          </dl>
         </div>
       </section>
 
-      <section class="seccion menta follaje-b follaje-izq" aria-labelledby="titulo-empezar">
-        <div class="envoltura">
+      <section class="seccion" id="preguntas" aria-labelledby="titulo-preguntas">
+        <div class="envoltura dos-columnas">
           <div class="seccion-cabeza">
-            <h2 id="titulo-empezar">Cómo empezar</h2>
-            <p>No necesitas tener todo claro antes de escribir. Para eso es la primera conversación.</p>
-          </div>
-          <ol class="pasos">
-            <li>
-              <h3>Nos escribes</h3>
-              <p>Por WhatsApp o correo, cuéntanos en pocas palabras para quién es la ayuda y qué te gustaría trabajar.</p>
-            </li>
-            <li>
-              <h3>Te proponemos a alguien</h3>
-              <p>Según tu caso te sugerimos un profesional del equipo y un horario, presencial u online.</p>
-            </li>
-            <li>
-              <h3>Primera sesión</h3>
-              <p>Conversan sobre lo que te trae y, al final, ustedes deciden cómo seguir.</p>
-            </li>
-          </ol>
-        </div>
-      </section>
-
-      <section class="seccion follaje-e" id="preguntas" aria-labelledby="titulo-preguntas">
-        <div class="envoltura">
-          <div class="seccion-cabeza">
-            <h2 id="titulo-preguntas">Preguntas frecuentes</h2>
+            <p class="etiqueta">Preguntas frecuentes</p>
+            <h2 id="titulo-preguntas">Antes de <em>pedir hora.</em></h2>
+            <p>Las dudas más comunes de quienes recién nos conocen.</p>
           </div>
           <div class="preguntas">
-            <details>
-              <summary>¿Cómo sé qué profesional me conviene?</summary>
-              <div>
-                <p>
-                  Elige arriba para quién es la ayuda y verás quién atiende esos casos. Si aun así dudas, escríbenos
-                  contando brevemente qué te pasa y te sugerimos a la persona con más experiencia en eso.
-                </p>
-              </div>
-            </details>
-            <details>
-              <summary>¿La terapia online es igual que la presencial?</summary>
-              <div>
-                <p>
-                  Para muchos motivos de consulta es una buena alternativa. Si en tu caso conviene más venir a la consulta,
-                  te lo diremos desde el principio.
-                </p>
-              </div>
-            </details>
-            <details>
-              <summary>¿Lo que converso es confidencial?</summary>
-              <div>
-                <p>
-                  Sí. Lo que hablas en sesión es confidencial, salvo las excepciones que establece la ley, por ejemplo
-                  cuando hay un riesgo serio para tu vida o la de otra persona.
-                </p>
-              </div>
-            </details>
-            <details>
-              <summary>¿Desde qué edad atienden a niños?</summary>
-              <div>
+              <details>
+                <summary>¿Cómo sé qué profesional me conviene?</summary>
+                <p>Elige arriba para quién es la ayuda y verás quién atiende esos casos. Si aun así dudas, escríbenos contando brevemente qué te pasa y te sugerimos a la persona con más experiencia en eso.</p>
+              </details>
+              <details>
+                <summary>¿La terapia online es igual que la presencial?</summary>
+                <p>Para muchos motivos de consulta es una buena alternativa. Si en tu caso conviene más venir a la consulta, te lo diremos desde el principio.</p>
+              </details>
+              <details>
+                <summary>¿Lo que converso es confidencial?</summary>
+                <p>Sí. Lo que hablas en sesión es confidencial, salvo las excepciones que establece la ley, por ejemplo cuando hay un riesgo serio para tu vida o la de otra persona.</p>
+              </details>
+              <details>
+                <summary>¿Desde qué edad atienden a niños?</summary>
                 <p><span class="dato-ejemplo">Atendemos a niños y niñas desde los 4 años.</span></p>
-              </div>
-            </details>
-            <details>
-              <summary>¿Puedo reembolsar las sesiones?</summary>
-              <div>
+              </details>
+              <details>
+                <summary>¿Puedo reembolsar las sesiones?</summary>
                 <p><span class="dato-ejemplo">Sí. Entregamos boleta de honorarios para que la presentes en tu Isapre o seguro complementario. Si eres paciente FONASA, tenemos un precio diferencial.</span></p>
-              </div>
-            </details>
-            <details>
-              <summary>¿Qué pasa si necesito cancelar o cambiar mi hora?</summary>
-              <div>
+              </details>
+              <details>
+                <summary>¿Qué pasa si necesito cancelar o cambiar mi hora?</summary>
                 <p><span class="dato-ejemplo">Puedes cancelar o cambiar tu hora sin costo avisando con al menos 24 horas de anticipación.</span></p>
-              </div>
-            </details>
-          </div>
-
-          <div class="urgencia" role="note">
-            <strong>Si estás en crisis, no esperes una hora.</strong>
-            <p>
-              Si piensas en hacerte daño, llama al <a href="tel:*4141">*4141</a>, la línea de prevención del suicidio
-              (gratuita, todos los días a toda hora), o acude al servicio de urgencia más cercano.
-            </p>
+              </details>
           </div>
         </div>
       </section>
 
-      <section class="seccion contacto oscuro follaje-f follaje-izq" id="contacto" aria-labelledby="titulo-contacto">
+      <section class="seccion" id="precios" aria-labelledby="titulo-precios">
         <div class="envoltura">
-          <div>
-            <div class="seccion-cabeza">
-              <h2 id="titulo-contacto">Escríbenos</h2>
-              <p>Cuéntanos para quién es la ayuda y te respondemos lo antes posible.</p>
-            </div>
-            <a
-              class="boton boton-principal"
-              href="https://wa.me/56900000000?text=Hola%2C%20quiero%20pedir%20hora%20en%20Entre%20Mentes."
-              >Escribir por WhatsApp</a
-            >
+          <div class="seccion-cabeza">
+            <p class="etiqueta">Precios</p>
+            <h2 id="titulo-precios">Valores <em>claros</em> desde el principio.</h2>
           </div>
-          <dl class="contacto-datos">
-            <div>
-              <dt>WhatsApp</dt>
-              <dd><span class="dato-ejemplo">+56 9 0000 0000</span></dd>
+          <ul class="precios">
+            <li class="precio">
+              <span class="etiqueta">Particular</span>
+              <h3>Sesión individual</h3>
+              <p class="precio-valor"><span class="dato-ejemplo">$30.000</span></p>
+              <ul>
+                <li><span class="dato-ejemplo">50 minutos</span></li>
+                <li>Presencial u online</li>
+                <li><span class="dato-ejemplo">Boleta de honorarios para tu Isapre o seguro</span></li>
+              </ul>
+            </li>
+            <li class="precio durazno">
+              <span class="etiqueta">FONASA</span>
+              <h3>Sesión con precio diferencial</h3>
+              <p class="precio-valor"><span class="dato-ejemplo">$25.000</span></p>
+              <ul>
+                <li><span class="dato-ejemplo">50 minutos</span></li>
+                <li>Presencial u online</li>
+                <li><span class="dato-ejemplo">Para pacientes FONASA</span></li>
+              </ul>
+            </li>
+            <li class="precio salvia precio-duda">
+              <h3>¿No sabes si necesitas terapia?</h3>
+              <p>Escríbenos contando qué te pasa y te orientamos antes de que pidas una hora.</p>
+              <a class="boton boton-contorno boton-chico" href="https://wa.me/56900000000?text=Hola%2C%20no%20s%C3%A9%20si%20necesito%20terapia%20y%20quiero%20orientaci%C3%B3n.">Pedir orientación</a>
+            </li>
+          </ul>
+        </div>
+      </section>
+
+      <section class="seccion" id="contacto" aria-labelledby="titulo-contacto">
+        <div class="envoltura">
+          <div class="panel oscuro cierre">
+            <div class="seccion-cabeza">
+              <h2 id="titulo-contacto">Da el primer paso. <em>Escríbenos hoy.</em></h2>
+              <p>Cuéntanos para quién es la ayuda y te respondemos lo antes posible.</p>
+              <a class="boton boton-principal" id="escribir" href="https://wa.me/56900000000?text=Hola%2C%20quiero%20pedir%20hora%20en%20Entre%20Mentes.">Escribir por WhatsApp</a>
             </div>
-            <div>
-              <dt>Correo</dt>
-              <dd><span class="dato-ejemplo">hola@ejemplo.cl</span></dd>
-            </div>
-            <div>
-              <dt>Dirección</dt>
-              <dd><span class="dato-ejemplo">Calle Ejemplo 123, oficina 4, Rancagua</span></dd>
-            </div>
-            <div>
-              <dt>Horario</dt>
-              <dd><span class="dato-ejemplo">Lunes a viernes de 9:00 a 20:00 y sábados de 9:00 a 13:00</span></dd>
-            </div>
-          </dl>
+            <dl class="canales">
+              <div>
+                <dt>WhatsApp</dt>
+                <dd><span class="dato-ejemplo">+56 9 0000 0000</span></dd>
+              </div>
+              <div>
+                <dt>Correo</dt>
+                <dd><span class="dato-ejemplo">hola@ejemplo.cl</span></dd>
+              </div>
+              <div>
+                <dt>Dirección</dt>
+                <dd><span class="dato-ejemplo">Calle Ejemplo 123, oficina 4, Rancagua</span></dd>
+              </div>
+              <div>
+                <dt>Horario</dt>
+                <dd><span class="dato-ejemplo">Lunes a viernes de 9:00 a 20:00 y sábados de 9:00 a 13:00</span></dd>
+              </div>
+            </dl>
+          </div>
         </div>
       </section>
     </main>
 
-    <footer class="pie">
+    <footer class="pie oscuro">
       <div class="envoltura">
-        <p>Entre Mentes · Centro de salud mental</p>
-        <a href="privacidad.html">Privacidad</a>
-        <p>Sitio en preparación: el equipo, los precios y los datos de contacto son de ejemplo.</p>
+        <div class="pie-marca">
+          <a class="marca" href="./" aria-label="Entre Mentes, inicio">
+          <svg viewBox="0 0 32 32" aria-hidden="true">
+            <circle class="marca-a" cx="12" cy="16" r="9" />
+            <circle class="marca-b" cx="20" cy="16" r="9" />
+          </svg>
+          <span>entre <em>mentes</em></span>
+        </a>
+          <p>Centro de salud mental. Atención psicológica para adultos, niños y adolescentes, presencial y online.</p>
+        </div>
+        <nav aria-label="Pie de página">
+          <h2>El centro</h2>
+          <ul>
+            <li><a href="#equipo">Equipo</a></li>
+            <li><a href="#empezar">Cómo empezar</a></li>
+            <li><a href="#preguntas">Preguntas frecuentes</a></li>
+            <li><a href="#precios">Precios</a></li>
+            <li><a href="privacidad.html">Privacidad</a></li>
+          </ul>
+        </nav>
+        <div>
+          <h2>Contacto</h2>
+          <ul>
+            <li><span class="dato-ejemplo">Calle Ejemplo 123, oficina 4, Rancagua</span></li>
+            <li><span class="dato-ejemplo">hola@ejemplo.cl</span></li>
+            <li><span class="dato-ejemplo">+56 9 0000 0000</span></li>
+          </ul>
+        </div>
+        <p class="pie-legal">
+          <span>© 2026 Entre Mentes</span>
+          <span>Línea de prevención del suicidio: <a href="tel:*4141">*4141</a>, gratuita, todos los días a toda hora</span>
+          <span>Sitio en preparación: el equipo, los precios y los datos de contacto son de ejemplo.</span>
+        </p>
       </div>
     </footer>
   </body>

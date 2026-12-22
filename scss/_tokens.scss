@@ -1,46 +1,36 @@
 // Paleta y medidas. Ningún color se escribe fuera de este archivo: el resto usa estas variables.
 
 :root {
-  // Paleta de la marca, sacada de la publicación de Instagram del centro (18-12-2026).
-  --crema: #fff2df;
-  --menta: #eaf7e9;
-  --petroleo: #153736;
-  --petroleo-hondo: #0d2726;
-  --verde-azulado: #09645d;
-  --verde-azulado-hondo: #074b46;
-  --coral: #e8785a;
-  --coral-claro: #f7c9b8;
+  // Paleta cálida del rediseño (22-12-2026): los colores de la marca, más arena y menos saturados.
+  --arena: #f5f0e8;
+  --arena-honda: #ede6da;
+  --papel: #fbf8f3;
+  --durazno: #ebddd0;
+  --salvia: #e4e8e2;
+  --petroleo: #1f2e2d;
+  --petroleo-claro: #2c4341;
+  --tinta: #1e1b18;
+  --tinta-suave: #5e5750;
+  --verde: #3f5e5c;
+  --coral: #b5492d;
 
-  // Colores de región: la página es crema; .menta y .oscuro (petróleo) los cambian por sección.
-  --fondo: var(--crema);
-  --texto: var(--petroleo);
-  --texto-suave: #3d5f5b;
-  --hilo: rgb(21 55 54 / 0.2);
-  --follaje: rgb(91 148 131 / 0.2); // hojas de los costados: salvia muy diluida
-  --foco: var(--verde-azulado);
+  // Colores de región: la página es arena; .durazno, .salvia y .oscuro los cambian por panel.
+  --fondo: var(--arena);
+  --texto: var(--tinta);
+  --texto-suave: var(--tinta-suave);
+  --hilo: rgb(30 27 24 / 0.14);
+  --tarjeta: var(--papel);
+  --foco: var(--verde);
 
-  // Acción principal (escribir al centro): verde azulado sobre claro, crema sobre petróleo.
-  --accion: var(--verde-azulado);
-  --accion-hondo: var(--verde-azulado-hondo);
-  --accion-texto: var(--menta);
+  // Acción principal (escribir al centro): petróleo sobre claro, arena sobre petróleo.
+  --accion: var(--petroleo);
+  --accion-hondo: var(--verde);
+  --accion-texto: var(--arena);
 
-  // Un pigmento por tipo de atención; significa lo mismo en toda la página.
-  --amancay: #dc9b2f;
-  --amancay-claro: #f2c260;
-  --amancay-hondo: #6a2f1c;
-  --azulillo: #4a5fb0;
-  --azulillo-claro: #8396dc;
-  --azulillo-hondo: #2c3a78;
-  --chilco: #a8336f;
-  --chilco-claro: #d36a9e;
-  --chilco-hondo: #4f2462;
-
-  // Planta: hojas y tallos en los verdes salvia de la marca.
-  --hoja: #5b9483;
-  --hoja-clara: #78a795;
-  --tallo: #4b8776;
-  --madera: #5b3a2a;
-  --polen: #e9c34a;
+  // Un color por tipo de atención, para los puntos de las etiquetas del equipo.
+  --adultos: #c08457;
+  --ninos: #5f8582;
+  --parejas: #a5786f;
 
   --serif: "Alegreya", Georgia, serif;
   --sans: "Alegreya Sans", system-ui, sans-serif;
@@ -57,30 +47,35 @@
 
   --ancho: 72rem;
   --medida: 64ch;
-  --radio: 2px;
-  --radio-pildora: 999px; // botones y etiquetas, redondeados como en el Instagram del centro
+  --radio: 1.75rem; // paneles y tarjetas
+  --radio-chico: 1rem;
+  --radio-pildora: 999px; // botones, etiquetas y barra
   --salida: cubic-bezier(0.16, 1, 0.3, 1);
 }
 
-.menta {
-  --fondo: var(--menta);
+.durazno {
+  --fondo: var(--durazno);
+  --tarjeta: var(--papel);
 }
 
-.oscuro,
-.barra,
-.pie {
+.salvia {
+  --fondo: var(--salvia);
+}
+
+.oscuro {
   --fondo: var(--petroleo);
-  --texto: var(--crema);
-  --texto-suave: #bcd5cd;
-  --hilo: rgb(255 242 223 / 0.2);
-  --follaje: rgb(120 167 149 / 0.16);
-  --foco: var(--crema);
-  --accion: var(--crema);
-  --accion-hondo: var(--menta);
+  --texto: var(--arena);
+  --texto-suave: #c4c8c0;
+  --hilo: rgb(245 240 232 / 0.16);
+  --tarjeta: var(--petroleo-claro);
+  --foco: var(--arena);
+  --accion: var(--arena);
+  --accion-hondo: var(--durazno);
   --accion-texto: var(--petroleo);
 }
 
-.menta,
+.durazno,
+.salvia,
 .oscuro {
   background: var(--fondo);
   color: var(--texto);

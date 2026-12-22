@@ -1,26 +1,29 @@
-// Barra, marca, botones, enredadera, pendientes y pie.
+// Piezas que se repiten en las dos páginas: barra, marca, botones, etiqueta, panel y pie.
 
-// La barra lleva el mismo petróleo hondo que el pie.
+// Barra flotante con forma de píldora, separada del borde.
 .barra {
-  padding-block: var(--paso-4);
-  background: var(--petroleo-hondo);
-  color: var(--texto);
-  // «Escríbenos» va en verde azulado, igual que el botón de WhatsApp de la portada.
-  --accion: var(--verde-azulado);
-  --accion-hondo: var(--verde-azulado-hondo);
-  --accion-texto: var(--menta);
-  border-bottom: 1px solid var(--hilo);
+  position: sticky;
+  top: var(--paso-3);
+  z-index: 10;
+  margin-top: var(--paso-3);
 
   .envoltura {
     display: flex;
-    flex-wrap: wrap;
     align-items: center;
-    gap: var(--paso-3) var(--paso-6);
+    gap: var(--paso-5);
+    padding: var(--paso-2) var(--paso-2) var(--paso-2) var(--paso-5);
+    border: 1px solid var(--hilo);
+    border-radius: var(--radio-pildora);
+    background: rgb(251 248 243 / 0.88);
+    backdrop-filter: blur(12px);
+  }
+
+  nav {
+    margin-inline: auto;
   }
 
   nav ul {
     display: flex;
-    flex-wrap: wrap;
     gap: var(--paso-1) var(--paso-5);
     padding: 0;
     list-style: none;
@@ -31,79 +34,61 @@
     align-items: center;
     min-height: 44px;
     color: var(--texto-suave);
+    font-weight: 500;
     text-decoration: none;
 
     &:hover {
       color: var(--texto);
-      text-decoration: underline;
     }
   }
+}
 
-  .boton {
+// En pantallas angostas la barra deja la marca y el botón; las secciones están en el pie.
+@media (max-width: 56rem) {
+  .barra nav {
+    display: none;
+  }
+
+  .barra .boton {
     margin-left: auto;
   }
 }
 
+// Marca: dos círculos que se encuentran y el nombre en dos letras.
 .marca {
   display: inline-flex;
   align-items: center;
-  gap: var(--paso-3);
+  gap: var(--paso-2);
   min-height: 44px;
   color: var(--texto);
+  font-size: 1.375rem;
+  font-weight: 500;
+  letter-spacing: -0.02em;
   text-decoration: none;
+  white-space: nowrap;
 
   svg {
-    width: 2.25rem;
-    height: 2.25rem;
+    width: 1.75rem;
+    height: 1.75rem;
   }
 
-  span {
-    display: grid;
-    line-height: 1.1;
-  }
-
-  strong {
+  em {
     font-family: var(--serif);
-    font-size: 1.5rem;
-    font-weight: 500;
-  }
-
-  small {
-    color: var(--texto-suave);
-    font-size: 0.8125rem;
-    letter-spacing: 0.04em;
+    font-weight: 400;
   }
 }
 
-.marca-hoja {
-  fill: var(--hoja-clara);
+.marca-a {
+  fill: var(--adultos);
+  opacity: 0.85;
 }
 
-.marca-tallo {
-  fill: none;
-  stroke: var(--texto-suave);
-  stroke-width: 1.6;
-  stroke-linecap: round;
+.marca-b {
+  fill: var(--ninos);
+  opacity: 0.75;
 }
 
-@media (max-width: 40rem) {
-  .barra nav {
-    order: 3;
-    width: 100%;
-    overflow-x: auto;
-    scrollbar-width: none;
-  }
-
-  .barra nav ul {
-    flex-wrap: nowrap;
-  }
-
-  .barra nav a {
-    white-space: nowrap;
-  }
-}
-
-// Botones: uno principal (verde azulado) por pantalla; el resto es de contorno.
+// Botones: uno principal por pantalla; el resto es de contorno.
 .boton {
   display: inline-flex;
   align-items: center;
@@ -119,12 +104,6 @@
   transition:
     background-color 0.2s var(--salida),
     color 0.2s var(--salida);
-
-  svg {
-    width: 1.25rem;
-    height: 1.25rem;
-    flex: none;
-  }
 }
 
 .boton-principal {
@@ -137,338 +116,153 @@
 }
 
 .boton-contorno {
-  border-color: currentColor;
-  background: transparent;
-  color: inherit;
+  border-color: var(--hilo);
+  background: var(--tarjeta);
+  color: var(--texto);
 
   &:hover {
-    background: var(--hilo);
+    border-color: currentColor;
   }
 }
 
 .boton-chico {
   min-height: 44px;
-  padding: var(--paso-2) var(--paso-4);
+  padding: var(--paso-2) var(--paso-5);
   font-size: 0.9375rem;
 }
 
-// Pigmento de cada tipo de atención.
-.adultos {
-  --pigmento: var(--amancay);
-  --pigmento-claro: var(--amancay-claro);
-  --pigmento-hondo: var(--amancay-hondo);
-}
-
-.ninos {
-  --pigmento: var(--azulillo);
-  --pigmento-claro: var(--azulillo-claro);
-  --pigmento-hondo: var(--azulillo-hondo);
-}
-
-.parejas {
-  --pigmento: var(--chilco);
-  --pigmento-claro: var(--chilco-claro);
-  --pigmento-hondo: var(--chilco-hondo);
-}
-
-// Las opciones de la portada: en cada una, un medallón con su planta. La enredadera que las une va en .vid.
-.rama {
-  position: relative;
-  display: grid;
-  grid-template-columns: repeat(10, minmax(0, 1fr));
+// Etiqueta pequeña en píldora, con un punto, sobre cada sección y tarjeta.
+.etiqueta {
+  display: inline-flex;
   align-items: center;
-  min-height: 14rem;
+  gap: var(--paso-2);
+  justify-self: start;
+  padding: 0.3em 0.9em;
+  border: 1px solid var(--hilo);
+  border-radius: var(--radio-pildora);
+  background: var(--tarjeta);
   color: var(--texto);
-  text-decoration: none;
-  // La fila entera es el enlace, pero solo el círculo y el título reciben el puntero: el resto deja pasar el clic.
-  pointer-events: none;
-
-  &:focus-visible {
-    outline: none;
-  }
-}
-
-// Solo el círculo y el título reciben el puntero.
-.medallon,
-.rama-texto strong {
-  pointer-events: auto;
-}
-
-.medallon {
-  border-radius: 50%;
-}
-
-// Con teclado, el foco se marca en el texto en vez de en toda la fila.
-.rama:focus-visible strong {
-  outline: 3px solid var(--foco);
-  outline-offset: 4px;
-}
-
-.medallon {
-  position: relative;
-  isolation: isolate;
-  grid-column: 2 / 6;
-  justify-self: center;
-  width: 11rem;
-  aspect-ratio: 1;
-
-  // El círculo de papel con su filete interior.
-  &::before,
-  &::after {
-    content: "";
-    position: absolute;
-    border-radius: 50%;
-  }
+  font-size: 0.875rem;
+  font-weight: 500;
 
   &::before {
-    inset: 0;
-    z-index: 1;
-    background: var(--crema);
-  }
-
-  &::after {
-    inset: 0.4rem;
-    z-index: 2;
-    border: 1px solid var(--hilo);
-    transition:
-      border-color 0.3s var(--salida),
-      border-width 0.3s var(--salida);
-  }
-
-  .planta {
-    position: absolute;
-    inset: 12% 18% 8%;
-    z-index: 3;
-    width: 64%;
-    height: 80%;
+    content: "";
+    width: 0.4em;
+    height: 0.4em;
+    border-radius: 50%;
+    background: var(--ninos);
   }
 }
 
-.rama-texto {
-  display: grid;
-  gap: var(--paso-1);
-  grid-column: 6 / 11;
-  justify-self: start;
-  margin-left: var(--paso-6);
+// Panel: bloque grande de esquinas redondeadas con su propio color.
+.panel {
+  padding: clamp(var(--paso-5), 5vw, var(--paso-8));
+  border-radius: var(--radio);
+}
 
-  strong {
-    font-family: var(--serif);
-    font-size: clamp(1.75rem, 1.2rem + 1.8vw, 2.5rem);
-    font-weight: 500;
-    line-height: 1.05;
+// Lista numerada 01, 02, 03 con una línea entre cada punto.
+.lista-numerada {
+  display: grid;
+  padding: 0;
+  list-style: none;
+  counter-reset: punto;
+
+  li {
+    display: grid;
+    grid-template-columns: 3.5rem minmax(0, 1fr);
+    gap: var(--paso-1) var(--paso-4);
+    padding-block: var(--paso-5);
+    border-top: 1px solid var(--hilo);
+    counter-increment: punto;
+
+    &::before {
+      content: counter(punto, decimal-leading-zero);
+      grid-row: span 2;
+      color: var(--texto-suave);
+      font: italic 400 2rem/1 var(--serif);
+    }
   }
 
-  > span {
+  h3 {
+    font-size: 1.375rem;
+  }
+
+  p {
+    max-width: var(--medida);
     color: var(--texto-suave);
   }
 }
 
-.rama-cuenta:not(:empty)::before {
-  content: " · ";
-}
-
-// Ramas pares: el medallón a la derecha y el texto a la izquierda.
-.enredadera li:nth-child(even) {
-  .medallon {
-    grid-column: 6 / 10;
-    grid-row: 1;
-  }
-
-  .rama-texto {
-    grid-column: 1 / 6;
-    grid-row: 1;
-    justify-self: end;
-    margin: 0 var(--paso-6) 0 0;
-    text-align: right;
-  }
-}
-
-.medallon:hover::after {
-  border-color: var(--pigmento);
-}
-
-.rama[aria-current="true"] .medallon::after {
-  border: 3px solid var(--pigmento);
-}
-
-.rama strong:hover,
-.rama[aria-current="true"] strong {
-  text-decoration: underline;
-  text-decoration-color: var(--pigmento);
-  text-decoration-thickness: 2px;
-  text-underline-offset: 0.18em;
-}
-
-// En celular las flores van a la izquierda y el texto queda a su lado.
-@media (max-width: 40rem) {
-  .rama,
-  .enredadera li:nth-child(even) .rama {
-    grid-template-columns: 7rem minmax(0, 1fr);
-    min-height: 9.5rem;
-  }
-
-  .medallon,
-  .enredadera li:nth-child(even) .medallon {
-    grid-column: 1;
-    grid-row: 1;
-    width: 6.25rem;
-  }
-
-  .rama-texto,
-  .enredadera li:nth-child(even) .rama-texto {
-    grid-column: 2;
-    grid-row: 1;
-    justify-self: start;
-    margin: 0 0 0 var(--paso-4);
-    text-align: left;
-  }
-}
-
-// La enredadera: un solo dibujo que js/main.js traza por detrás de las flores y del botón.
-.vid {
-  position: absolute;
-  inset: 0;
-  z-index: -1;
-  width: 100%;
-  height: 100%;
-  overflow: visible;
-  pointer-events: none;
-
-  path {
-    fill: none;
-    stroke-linecap: round;
-  }
-
-  .vid-hoja {
-    fill: var(--hoja);
-
-    &.clara {
-      fill: var(--hoja-clara);
-    }
-  }
-}
-
-.vid-tallo {
-  stroke: var(--tallo);
-  stroke-width: 4;
-}
-
-// La hebra fina que se enrosca alrededor del tallo, los zarcillos y las ramitas.
-.vid-hebra,
-.vid-zarcillo {
-  stroke: var(--hoja-clara);
-  stroke-width: 2;
-}
-
-.vid-ramita {
-  stroke: var(--tallo);
-  stroke-width: 2;
-}
-
-.vid-nervio {
-  stroke: var(--menta);
-  stroke-width: 1;
-  opacity: 0.7;
-}
-
-// Clases de las plantas dibujadas (capas de color plano, sin sombras). Van sin ancestro en el selector
-// porque las flores se repiten con <use> y el selector no cruza al interior de cada copia.
-.p-h {
-  fill: var(--hoja);
-}
-
-.p-hc {
-  fill: var(--hoja-clara);
-}
-
-.p-t,
-.p-m {
-  fill: none;
-  stroke: var(--tallo);
-  stroke-width: 2.2;
-  stroke-linecap: round;
-}
-
-.p-m {
-  stroke: var(--madera);
-  stroke-width: 2.6;
-}
-
-.p-pig {
-  fill: var(--pigmento);
-}
-
-.p-pig2 {
-  fill: var(--pigmento-claro);
-}
-
-.p-pig3 {
-  fill: var(--pigmento-hondo);
-}
-
-.p-pol {
-  fill: var(--polen);
-}
-
-.p-lin,
-.p-linp {
-  fill: none;
-  stroke: var(--pigmento-hondo);
-  stroke-width: 0.8;
-  stroke-linecap: round;
-}
-
-.p-linp {
-  stroke: var(--pigmento);
-}
-
-.p-zarcillo {
-  fill: none;
-  stroke: var(--hoja-clara);
-  stroke-width: 1.6;
-  stroke-linecap: round;
-}
-
-// La planta elegida "se pega" capa por capa: el único movimiento de la página.
-@media (prefers-reduced-motion: no-preference) {
-  .rama[aria-current="true"] .capa {
-    animation: asentar 0.7s var(--salida) both;
-  }
-
-  .rama[aria-current="true"] .capa:nth-child(2) {
-    animation-delay: 0.08s;
-  }
-
-  .rama[aria-current="true"] .capa:nth-child(3) {
-    animation-delay: 0.16s;
-  }
-
-  @keyframes asentar {
-    from {
-      opacity: 0;
-      transform: translateY(-6px);
-    }
-  }
-}
-
+// Pie en columnas sobre petróleo.
 .pie {
-  padding-block: var(--paso-6);
-  background: var(--petroleo-hondo);
-  color: var(--texto-suave);
-  color: var(--texto-suave);
-  font-size: 0.9375rem;
+  margin-top: var(--paso-8);
+  padding-block: var(--paso-8) var(--paso-6);
 
   .envoltura {
-    display: flex;
-    flex-wrap: wrap;
-    justify-content: space-between;
-    align-items: center;
-    gap: var(--paso-4) var(--paso-6);
+    display: grid;
+    grid-template-columns: minmax(0, 1.6fr) minmax(0, 1fr) minmax(0, 1.2fr);
+    gap: var(--paso-6) var(--paso-7);
+  }
+
+  h2 {
+    margin-bottom: var(--paso-3);
+    font-size: 1rem;
+    font-weight: 700;
+    letter-spacing: 0;
+  }
+
+  ul {
+    display: grid;
+    gap: var(--paso-2);
+    padding: 0;
+    list-style: none;
+  }
+
+  p,
+  li {
+    color: var(--texto-suave);
   }
 
   a {
     display: inline-flex;
     align-items: center;
-    min-height: 44px;
+    min-height: 32px;
+    text-decoration: none;
+
+    &:hover {
+      color: var(--texto);
+      text-decoration: underline;
+    }
+  }
+}
+
+.pie-marca {
+  display: grid;
+  gap: var(--paso-3);
+  align-content: start;
+
+  p {
+    max-width: 34ch;
+  }
+}
+
+.pie-legal {
+  grid-column: 1 / -1;
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--paso-2) var(--paso-6);
+  padding-top: var(--paso-5);
+  border-top: 1px solid var(--hilo);
+  font-size: 0.9375rem;
+
+  a {
+    display: inline;
+    text-decoration: underline;
+  }
+}
+
+@media (max-width: 48rem) {
+  .pie .envoltura {
+    grid-template-columns: 1fr;
   }
 }
