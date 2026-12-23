@@ -65,7 +65,41 @@ h2 {
 
 // ——— 1. Portada: el titular al centro y dos mitades de color para elegir. Una sola idea.
 .portada {
-  padding-top: clamp(var(--paso-6), 5vw, var(--paso-8));
+  position: relative;
+  isolation: isolate;
+  padding-block: clamp(var(--paso-6), 5vw, var(--paso-8)) var(--paso-8);
+
+  // La casa del centro de fondo, velada con arena: casi tapada tras el titular, y más visible desde
+  // la franja que queda entre el titular y las tarjetas, donde asoman la copa del árbol y el techo.
+  // Sigue un poco más abajo que la sección y la máscara la apaga de a poco: los pasos intermedios
+  // suavizan el principio y el final del desvanecido, para que no se note dónde termina.
+  &::before {
+    content: "";
+    position: absolute;
+    inset: 0 0 calc(-1 * clamp(var(--paso-8), 8vw, 9rem)); // ocupa el aire que deja la sección siguiente
+    z-index: -1;
+    pointer-events: none;
+    background:
+      linear-gradient(
+        var(--arena),
+        color-mix(in srgb, var(--arena) 86%, transparent) 21%,
+        color-mix(in srgb, var(--arena) 56%, transparent) 33%,
+        color-mix(in srgb, var(--arena) 30%, transparent) 62%
+      ),
+      url("../assets/casa.webp") right bottom / cover no-repeat; // a la derecha, para que el letrero no asome cortado
+    // Parte recién bajo el letrero del centro, para no aclararlo.
+    $desvanecido: linear-gradient(
+      black 74%,
+      rgb(0 0 0 / 0.92) 78%,
+      rgb(0 0 0 / 0.74) 82.5%,
+      rgb(0 0 0 / 0.48) 87%,
+      rgb(0 0 0 / 0.24) 91.5%,
+      rgb(0 0 0 / 0.08) 96%,
+      transparent
+    );
+    -webkit-mask: $desvanecido;
+    mask: $desvanecido;
+  }
 
   .envoltura {
     display: grid;
@@ -95,7 +129,7 @@ h2 {
   grid-template-columns: repeat(2, minmax(0, 1fr));
   gap: var(--paso-4);
   width: 100%;
-  max-width: 68rem; // las tarjetas no se estiran a todo el ancho: quedan como dos recuadros medianos al centro
+  max-width: 60rem; // las tarjetas no se estiran a todo el ancho: quedan como dos recuadros medianos al centro
   margin-top: var(--paso-5);
   padding: 0;
   list-style: none;
@@ -107,8 +141,7 @@ h2 {
   grid-template-rows: auto 1fr auto auto;
   gap: var(--paso-3);
   height: 100%;
-  min-height: clamp(12rem, 24vh, 15rem);
-  padding: clamp(var(--paso-5), 2.2vw, var(--paso-6));
+  padding: clamp(1.25rem, 1.6vw, var(--paso-5)) var(--paso-5);
   border: 2px solid transparent;
   border-radius: var(--radio);
   color: var(--texto);
@@ -127,7 +160,7 @@ h2 {
 
   strong {
     align-self: end;
-    font-size: clamp(2rem, 1.5rem + 1.6vw, 3rem);
+    font-size: clamp(1.75rem, 1.4rem + 1.1vw, 2.5rem);
     font-weight: 500;
     letter-spacing: -0.02em;
     line-height: 1;
@@ -143,8 +176,11 @@ h2 {
   }
 }
 
+// Estas dos frases van sobre la foto: llevan fondo papel para que se lean.
 .portada-nota {
-  color: var(--texto-suave);
+  padding: var(--paso-2) var(--paso-5);
+  border-radius: var(--radio-chico);
+  background: var(--papel);
 }
 
 .opcion-publico {
@@ -185,8 +221,9 @@ h2 {
 .urgencia {
   width: 100%;
   max-width: 60ch;
-  padding: var(--paso-1) 0 var(--paso-1) var(--paso-4);
+  padding: var(--paso-3) var(--paso-4);
   border-left: 3px solid var(--coral);
+  background: var(--papel);
   text-align: left;
 
   strong,
@@ -200,7 +237,7 @@ h2 {
 @media (min-width: 40.0625rem) {
   .urgencia {
     order: 1;
-    max-width: 68rem; // mismo ancho que las tarjetas, para que quede alineado con ellas
+    max-width: 60rem; // mismo ancho que las tarjetas, para que quede alineado con ellas
     margin-top: var(--paso-3);
   }
 }
@@ -236,6 +273,18 @@ h2 {
 .urgencia a,
 .cierre-llamado p a {
   padding-block: 0.5rem;
+}
+
+// En pantallas anchas la foto se corre a la izquierda para que las tarjetas no tapen el letrero del centro.
+@media (min-width: 105rem) {
+  .portada::before {
+    background-size:
+      auto,
+      113% auto;
+    background-position:
+      0 0,
+      right 50%;
+  }
 }
 
 // ——— 2. Equipo: título y filtros en una fila; cuatro tarjetas grandes en 2 × 2.

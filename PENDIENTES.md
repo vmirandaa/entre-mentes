@@ -67,3 +67,11 @@ Hoy la página responde estas cosas con datos de ejemplo; hay que confirmarlas o
 Datos publicados por el propio centro, ya sin marca de ejemplo: centro de Rancagua, presencial y online, áreas de adultos y de niños, atención a personas neurodivergentes, precio diferencial FONASA (el monto sigue siendo de ejemplo), que cuentan horarios y valor antes de agendar, su frase «Un espacio para sentir, comprender y crecer» y el enlace a su Instagram.
 
 Falta, porque no está publicado: dirección exacta, horario, teléfono o WhatsApp, correo, montos y equipo. En las publicaciones aparece etiquetada una psicóloga; preguntar nombres, títulos y permiso antes de ponerlos en la página.
+
+## Foto de fondo de la portada (23-12-2026)
+
+`assets/casa.webp` sale de una publicación del Instagram del centro (https://www.instagram.com/p/DhEeAr-IzcP/, cuarta imagen). Está recortada para dejar fuera un auto y retocada: sin el tubo del techo ni los cables sobre el cielo y los árboles. **Antes de publicar:**
+
+- Pedir permiso al centro, contarles del retoque y pedir la foto original en mejor calidad.
+- Instagram marca esa publicación como «Contenido de IA»: preguntar si la casa se ve así de verdad.
+- Muestra la fachada: confirmar que no les incomoda, ya que la dirección exacta no está publicada.

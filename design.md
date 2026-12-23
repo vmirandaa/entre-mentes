@@ -39,7 +39,7 @@ Hubo dos intentos antes. El primero era aireado pero se leía como copia de las 
 
 ## Secciones
 
-1. **Portada (`.portada`):** línea de lugar, titular centrado («Estamos para acompañarte. *¿Por dónde empezamos?*») y dos tarjetas grandes de color (`.opcion`) que filtran el equipo. El aviso de crisis (`.urgencia`) va en el HTML antes de las tarjetas y desde 40rem se muestra debajo de ellas.
+1. **Portada (`.portada`):** línea de lugar, titular centrado («Estamos para acompañarte. *¿Por dónde empezamos?*») y dos tarjetas grandes de color (`.opcion`) que filtran el equipo. El aviso de crisis (`.urgencia`) va en el HTML antes de las tarjetas y desde 40rem se muestra debajo de ellas. De fondo va la foto de la casa del centro (`assets/casa.webp`, en `.portada::before`) con un velo arena: casi tapada tras el titular y más visible desde las tarjetas. Se desvanece hacia «El equipo», pero recién bajo el letrero, para no aclararlo. Todo texto sobre la foto que no esté tras el velo fuerte lleva fondo papel.
 2. **Equipo (`#equipo`):** título y filtros (`.filtro`) en una fila; cuatro tarjetas `.persona` en 2 × 2 con nombre, público, temas, modalidad y botón; fila `.persona-ayuda`; y los registros en un desplegable común (`.plegado.registros`).
 3. **Valores (`#precios`):** panel durazno con dos cifras grandes unidas por línea de puntos (`.tarifa`) y las condiciones de pago plegadas.
 4. **Preguntas (`#preguntas`):** dos grupos lado a lado; cada pregunta es un `<details>` en fila con hilo, sin caja, y solo la primera de cada grupo viene abierta.
