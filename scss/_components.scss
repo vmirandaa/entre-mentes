@@ -171,6 +171,7 @@
 
 .pie-marca {
   display: grid;
+  justify-items: start; // el enlace mide lo que la marca, no toda la columna
   gap: var(--paso-2);
 
   p {

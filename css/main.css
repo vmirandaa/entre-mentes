@@ -410,6 +410,7 @@ svg {
 
 .pie-marca {
   display: grid;
+  justify-items: start;
   gap: var(--paso-2);
 }
 .pie-marca p {
