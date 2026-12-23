@@ -70,7 +70,7 @@ Falta, porque no está publicado: dirección exacta, horario, teléfono o WhatsA
 
 ## Foto de fondo de la portada (23-12-2026)
 
-`assets/casa.webp` sale de una publicación del Instagram del centro (https://www.instagram.com/p/DhEeAr-IzcP/, cuarta imagen). Está recortada para dejar fuera un auto y retocada: sin el tubo del techo ni los cables sobre el cielo y los árboles. También se borró la punta del techo de la derecha, que asomaba sobre las tarjetas: el corte queda detrás de ellas, así que **esta versión sirve solo como fondo de la portada** (la que tiene el techo completo está en el commit `4a3901c`). Si cambian el tamaño o la posición de las tarjetas, revisar que el corte siga tapado. **Antes de publicar:**
+`assets/casa.webp` sale de una publicación del Instagram del centro (https://www.instagram.com/p/DhEeAr-IzcP/, cuarta imagen). Está recortada para dejar fuera un auto y retocada: sin los dos tubos del techo ni los cables sobre el cielo y los árboles. **Antes de publicar:**
 
 - Pedir permiso al centro, contarles del retoque y pedir la foto original en mejor calidad.
 - Instagram marca esa publicación como «Contenido de IA»: preguntar si la casa se ve así de verdad.
