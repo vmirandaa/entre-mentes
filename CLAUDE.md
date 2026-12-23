@@ -29,4 +29,4 @@ ENTRE MENTES: sitio de un centro de salud mental con varios psicólogos (adultos
 ## Datos por confirmar
 
 - Todo lo envuelto en `<span class="dato-ejemplo">` es un dato inventado de ejemplo (dirección, precios, horario, contacto, registros, respuestas de preguntas, datos de privacidad) que el centro debe reemplazar; no tiene estilo propio, la clase sirve para encontrarlos. Los cuatro perfiles del equipo también son de ejemplo, y el pie lo avisa.
-- Los botones de contacto («Pedir hora…», «Pedir orientación», «Escríbenos en WhatsApp») son `<button type="button">` sin acción a propósito, y el número `+56 9 0000 0000` es ficticio. Con el número real pasan a `<a href="https://wa.me/…?text=…">` en `index.html` y `privacidad.html`.
+- Los botones de contacto («Pedir hora…», «Pedir orientación», «Escríbenos por WhatsApp») son `<button type="button">` sin acción a propósito, y el número `+56 9 0000 0000` es ficticio. Con el número real pasan a `<a href="https://wa.me/…?text=…">` en `index.html` y `privacidad.html`.
