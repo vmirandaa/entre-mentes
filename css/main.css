@@ -499,8 +499,8 @@ h2 {
   z-index: -1;
   pointer-events: none;
   background: linear-gradient(var(--arena), color-mix(in srgb, var(--arena) 86%, transparent) 21%, color-mix(in srgb, var(--arena) 56%, transparent) 33%, color-mix(in srgb, var(--arena) 30%, transparent) 62%), url("../assets/casa.webp") right bottom / cover no-repeat;
-  -webkit-mask: linear-gradient(black 74%, rgba(0, 0, 0, 0.92) 78%, rgba(0, 0, 0, 0.74) 82.5%, rgba(0, 0, 0, 0.48) 87%, rgba(0, 0, 0, 0.24) 91.5%, rgba(0, 0, 0, 0.08) 96%, transparent);
-  mask: linear-gradient(black 74%, rgba(0, 0, 0, 0.92) 78%, rgba(0, 0, 0, 0.74) 82.5%, rgba(0, 0, 0, 0.48) 87%, rgba(0, 0, 0, 0.24) 91.5%, rgba(0, 0, 0, 0.08) 96%, transparent);
+  -webkit-mask: linear-gradient(black 74%, rgba(0, 0, 0, 0.92) 77.9%, rgba(0, 0, 0, 0.74) 82.58%, rgba(0, 0, 0, 0.48) 87%, rgba(0, 0, 0, 0.24) 91.42%, rgba(0, 0, 0, 0.08) 96.1%, transparent 100%);
+  mask: linear-gradient(black 74%, rgba(0, 0, 0, 0.92) 77.9%, rgba(0, 0, 0, 0.74) 82.58%, rgba(0, 0, 0, 0.48) 87%, rgba(0, 0, 0, 0.24) 91.42%, rgba(0, 0, 0, 0.08) 96.1%, transparent 100%);
 }
 .portada .envoltura {
   display: grid;
@@ -661,6 +661,13 @@ h2 {
   .portada::before {
     background-size: auto, 113% auto;
     background-position: 0 0, right 50%;
+  }
+}
+@media (min-width: 105rem) and (max-width: 130rem) {
+  .portada::before {
+    background-position: 0 0, right calc(22.5rem - 17.66vw);
+    -webkit-mask: linear-gradient(black 77.5%, rgba(0, 0, 0, 0.92) 80.2%, rgba(0, 0, 0, 0.74) 83.44%, rgba(0, 0, 0, 0.48) 86.5%, rgba(0, 0, 0, 0.24) 89.56%, rgba(0, 0, 0, 0.08) 92.8%, transparent 95.5%);
+    mask: linear-gradient(black 77.5%, rgba(0, 0, 0, 0.92) 80.2%, rgba(0, 0, 0, 0.74) 83.44%, rgba(0, 0, 0, 0.48) 86.5%, rgba(0, 0, 0, 0.24) 89.56%, rgba(0, 0, 0, 0.08) 92.8%, transparent 95.5%);
   }
 }
 .equipo-cabeza {

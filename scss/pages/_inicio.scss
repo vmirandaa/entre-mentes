@@ -63,6 +63,22 @@ h2 {
   }
 }
 
+// Apaga la foto de la portada entre dos alturas, con principio y final suaves.
+@mixin desvanecido($desde, $hasta) {
+  $paso: $hasta - $desde;
+  $m: linear-gradient(
+    black $desde,
+    rgb(0 0 0 / 0.92) $desde + $paso * 0.15,
+    rgb(0 0 0 / 0.74) $desde + $paso * 0.33,
+    rgb(0 0 0 / 0.48) $desde + $paso * 0.5,
+    rgb(0 0 0 / 0.24) $desde + $paso * 0.67,
+    rgb(0 0 0 / 0.08) $desde + $paso * 0.85,
+    transparent $hasta
+  );
+  -webkit-mask: $m;
+  mask: $m;
+}
+
 // ——— 1. Portada: el titular al centro y dos mitades de color para elegir. Una sola idea.
 .portada {
   position: relative;
@@ -88,17 +104,7 @@ h2 {
       ),
       url("../assets/casa.webp") right bottom / cover no-repeat; // a la derecha, para que el letrero no asome cortado
     // Parte recién bajo el letrero del centro, para no aclararlo.
-    $desvanecido: linear-gradient(
-      black 74%,
-      rgb(0 0 0 / 0.92) 78%,
-      rgb(0 0 0 / 0.74) 82.5%,
-      rgb(0 0 0 / 0.48) 87%,
-      rgb(0 0 0 / 0.24) 91.5%,
-      rgb(0 0 0 / 0.08) 96%,
-      transparent
-    );
-    -webkit-mask: $desvanecido;
-    mask: $desvanecido;
+    @include desvanecido(74%, 100%);
   }
 
   .envoltura {
@@ -284,6 +290,17 @@ h2 {
     background-position:
       0 0,
       right 50%;
+  }
+}
+
+// La altura sigue al ancho de la foto para que la punta del techo quede justo detrás de las tarjetas
+// (asomaba como un pedazo suelto) y el letrero, a la vista. En pantallas más anchas se ve casa suficiente.
+@media (min-width: 105rem) and (max-width: 130rem) {
+  .portada::before {
+    background-position:
+      0 0,
+      right calc(22.5rem - 17.66vw);
+    @include desvanecido(77.5%, 95.5%);
   }
 }
 
