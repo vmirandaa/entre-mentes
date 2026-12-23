@@ -320,23 +320,17 @@ svg {
   text-decoration: none;
   white-space: nowrap;
 }
-.marca svg {
-  width: 1.75rem;
-  height: 1.75rem;
-}
 .marca em {
   font-family: var(--serif);
   font-weight: 400;
 }
 
-.marca-a {
-  fill: var(--adultos);
-  opacity: 0.85;
-}
-
-.marca-b {
-  fill: var(--ninos);
-  opacity: 0.75;
+.marca-logo {
+  width: 2.25rem;
+  aspect-ratio: 138.3 / 160;
+  background: currentColor;
+  -webkit-mask: url("../assets/logo.svg") center / contain no-repeat;
+  mask: url("../assets/logo.svg") center / contain no-repeat;
 }
 
 .boton {
@@ -558,6 +552,10 @@ h2 {
 }
 .opcion[aria-current=true] {
   border-color: var(--petroleo);
+}
+
+.portada-nota {
+  color: var(--texto-suave);
 }
 
 .opcion-publico {

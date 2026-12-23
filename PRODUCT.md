@@ -35,7 +35,7 @@ Visitors mostly on mobile, often reaching the site from a search, a referral or 
 
 ## Brand Commitments
 
-Name: "Entre Mentes" (Instagram @entrementesrancagua, Rancagua). Brand palette started from their Instagram posts and was warmed in the 22-12-2026 redesign (sand, peach, sage grey, muted petrol; see design.md and scss/_tokens.scss). They have a logo (profile head with a tree inside); the site uses a temporary two-circle mark until they send it.
+Name: "Entre Mentes" (Instagram @entrementesrancagua, Rancagua). Brand palette started from their Instagram posts and was warmed in the 22-12-2026 redesign (sand, peach, sage grey, muted petrol; see design.md and scss/_tokens.scss). They have a logo (profile head with a tree inside); the site uses it without its text, traced from an Instagram slide (assets/logo.svg) until they send the original file.
 
 ## Evidence on Hand
 

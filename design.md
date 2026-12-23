@@ -49,7 +49,7 @@ Hubo dos intentos antes. El primero era aireado pero se leía como copia de las 
 ## Piezas comunes
 
 - **Barra (`.barra`):** flotante, en píldora, queda pegada arriba al bajar. Bajo 64rem deja solo la marca y «Pedir hora».
-- **Marca (`.marca`):** dos círculos que se encuentran y «entre *mentes*». Provisional hasta tener el logo del centro.
+- **Marca (`.marca`):** el logo del centro (cabeza de perfil con un árbol) sin su texto, junto a «entre *mentes*». `assets/logo.svg` se vectorizó desde una lámina de su Instagram; `.marca-logo` lo usa como máscara y toma el color del texto de cada región.
 - **Panel (`.panel`):** bloque grande redondeado (`--radio`) con color propio.
 - **Desplegable (`.plegado`):** una línea subrayada con flecha, sin caja.
 - **Botones:** píldora. Uno principal por pantalla; el resto de contorno.
