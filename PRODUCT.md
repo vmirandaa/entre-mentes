@@ -16,7 +16,7 @@ People in Chile looking for therapy for themselves, their child or teenager, or 
 
 ## Product Purpose
 
-Informational website for **Entre Mentes**, a mental health center with several psychologists. Stage 1: present the center, its team and areas of care, and route people to contact (Instagram direct message / email). Stage 2 (later): online appointment booking with the team's availability, confirmations and payments. Success in stage 1: a visitor understands what the center offers and contacts it.
+Informational website for **Entre Mentes**, a mental health center with several psychologists. Stage 1: present the center, its team and areas of care, and route people to contact (WhatsApp / email). Stage 2 (later): online appointment booking with the team's availability, confirmations and payments. Success in stage 1: a visitor understands what the center offers and contacts it.
 
 ## Positioning
 
@@ -24,7 +24,7 @@ A center (a team, not a single private practice) that attends adults, children a
 
 ## Operating Context
 
-Visitors mostly on mobile, often reaching the site from a search, a referral or social media. Contact happens by Instagram direct message or email until booking exists.
+Visitors mostly on mobile, often reaching the site from a search, a referral or social media. Contact happens by WhatsApp or email until booking exists.
 
 ## Capabilities and Constraints
 

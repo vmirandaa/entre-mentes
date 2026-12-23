@@ -16,12 +16,12 @@ Publicación https://www.instagram.com/p/DhGQaAjGvG0 de @entrementesrancagua. De
 - Áreas: ansiedad y estrés; duelo y adaptación a los cambios; regulación emocional y autoestima; trastornos de la personalidad; consumo problemático y adicciones. Acompañan a personas neurodivergentes.
 - Infantil: miedos y ansiedad de separación, manejo de emociones y frustración, cambios de ánimo y conducta, adaptación escolar y vínculos con pares, autoestima y autonomía; apoyo a niños y niñas neurodivergentes.
 - Ya tienen logo (una cabeza de perfil con un árbol por dentro) y un letrero «Entre Mentes · Salud y Bienestar». Ya está en el sitio sin su texto, vectorizado desde una lámina de Instagram; pedir el archivo original (SVG o PNG grande) para reemplazarlo.
-- El contacto es por mensaje directo de Instagram, y el sitio ya lo usa (decidido el 23-12-2026).
+- El centro pide escribir por mensaje directo de Instagram; el sitio dirá WhatsApp (decidido el 23-12-2026) y enlaza a su Instagram en el cierre.
 
 ## Del centro, para publicar
 
 - Comuna y dirección de la consulta, horario de atención.
-- Correo (hoy `hola@ejemplo.cl`) y, si quieren sumarlo, un número de WhatsApp. Todos los datos de ejemplo están marcados con `class="dato-ejemplo"` en el HTML.
+- **Número de WhatsApp real** y correo (hoy `+56 9 0000 0000` y `hola@ejemplo.cl`, ficticios). Hasta tenerlo, los botones de contacto no hacen nada: **activarlos antes de publicar**. Todos los datos de ejemplo están marcados con `class="dato-ejemplo"` en el HTML.
 - Equipo real: nombre, título, enfoque, a quién atiende, temas, modalidad y número de registro en la Superintendencia de Salud. ¿Con o sin foto?
 - Duración y valor de la sesión, boleta y reembolso (Isapre, Fonasa, seguros), política de cancelación, edad mínima de los niños.
 - Archivo original del logo (hoy `assets/logo.svg` y `favicon.svg` vienen de una lámina de Instagram).
@@ -45,7 +45,7 @@ Publicación https://www.instagram.com/p/DhGQaAjGvG0 de @entrementesrancagua. De
 - **Fotos:** las referencias del centro se apoyan en fotografías. Faltan fotos del equipo (hoy las tarjetas van sin foto) y del lugar.
 - **Precios, formas de pago y los tres pasos para empezar** son de ejemplo: confirmar con el centro.
 - **Tercera tarjeta «Para nosotros»** (parejas y familias): no está; agregarla si el centro confirma que atiende esos casos.
-- **Botón «Pedir hora»:** lleva al mensaje directo de Instagram hasta que exista la agenda.
+- **Botón «Pedir hora»:** no hace nada por ahora; llevará a WhatsApp hasta que exista la agenda.
 - Decidir con el cliente si el rediseño reemplaza a `main`.
 
 ## Preguntas para el centro (salieron de la revisión de contenido del 22-12-2026)

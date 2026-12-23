@@ -4,7 +4,7 @@ ENTRE MENTES: sitio de un centro de salud mental con varios psicólogos (adultos
 
 ## Etapas
 
-1. **Ahora: página informativa estática.** Sin servidor ni base de datos: HTML + SCSS compilado + un script pequeño. El contacto es por mensaje directo de Instagram (`https://ig.me/m/entrementesrancagua`), que no admite mensaje escrito de antemano.
+1. **Ahora: página informativa estática.** Sin servidor ni base de datos: HTML + SCSS compilado + un script pequeño. El contacto será por WhatsApp; mientras no haya número real, los botones de contacto no llevan a ninguna parte.
 2. **Después: agenda de citas.** Horas libres del equipo, reserva, pago, confirmaciones y panel del centro. Se planea aparte (ver `PENDIENTES.md`); probablemente con el mismo estilo de servidor Node de `../amiguito3d`.
 
 ## Comandos
@@ -29,4 +29,4 @@ ENTRE MENTES: sitio de un centro de salud mental con varios psicólogos (adultos
 ## Datos por confirmar
 
 - Todo lo envuelto en `<span class="dato-ejemplo">` es un dato inventado de ejemplo (dirección, precios, horario, contacto, registros, respuestas de preguntas, datos de privacidad) que el centro debe reemplazar; no tiene estilo propio, la clase sirve para encontrarlos. Los cuatro perfiles del equipo también son de ejemplo, y el pie lo avisa.
-- Todos los botones de contacto de `index.html` y `privacidad.html` usan el mismo enlace de Instagram: si cambia el canal, reemplázalo en ambas.
+- Los botones de contacto («Pedir hora…», «Pedir orientación», «Escríbenos en WhatsApp») son `<button type="button">` sin acción a propósito, y el número `+56 9 0000 0000` es ficticio. Con el número real pasan a `<a href="https://wa.me/…?text=…">` en `index.html` y `privacidad.html`.
