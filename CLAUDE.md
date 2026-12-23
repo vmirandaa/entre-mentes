@@ -15,7 +15,7 @@ ENTRE MENTES: sitio de un centro de salud mental con varios psicólogos (adultos
 ## Publicación
 
 - Repo: https://github.com/vmirandaa/entre-mentes (público). GitHub Pages publica la rama `main` tal cual, sin compilar: https://vmirandaa.github.io/entre-mentes/
-- La rama `rediseno` (22-12-2026) tiene el rediseño sin temática floral; `main` es lo publicado. No se hace push ni se une a `main` sin que el usuario lo pida.
+- El rediseño (rama `rediseno`) se unió a `main` y se publicó el 23-12-2026; la versión floral anterior quedó en el commit `e8c9384`. No se hace push sin que el usuario lo pida.
 - Para publicar un cambio: `npm run build:css`, commit (incluido `css/main.css`) y `git push`. Pages tarda cerca de un minuto.
 - El sitio vive bajo `/entre-mentes/`: las rutas de archivos deben ser relativas (`css/main.css`), nunca con `/` inicial.
 

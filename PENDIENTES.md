@@ -4,7 +4,7 @@ Ideas y pedidos para retomar más adelante. No están hechos.
 
 ## Dónde quedamos (22-12-2026)
 
-La página informativa (Etapa 1) está armada con datos de ejemplo: portada con dos tarjetas que filtran el equipo, equipo, valores, preguntas frecuentes, cierre con los pasos para empezar y el contacto, aviso de crisis y privacidad. Es el rediseño de la rama `rediseno`; lo publicado (`main`) todavía es la versión floral. Falta todo lo que debe dar el centro.
+La página informativa (Etapa 1) está armada con datos de ejemplo: portada con dos tarjetas que filtran el equipo, equipo, valores, preguntas frecuentes, cierre con los pasos para empezar y el contacto, aviso de crisis y privacidad. Es el rediseño, publicado el 23-12-2026 como muestra para el cliente, con datos de ejemplo y botones de contacto sin acción. Falta todo lo que debe dar el centro.
 
 ## Visto en el Instagram del centro (18-12-2026), por confirmar antes de pasarlo al sitio
 
@@ -46,7 +46,6 @@ Publicación https://www.instagram.com/p/DhGQaAjGvG0 de @entrementesrancagua. De
 - **Precios, formas de pago y los tres pasos para empezar** son de ejemplo: confirmar con el centro.
 - **Tercera tarjeta «Para nosotros»** (parejas y familias): no está; agregarla si el centro confirma que atiende esos casos.
 - **Botón «Pedir hora»:** no hace nada por ahora; llevará a WhatsApp hasta que exista la agenda.
-- Decidir con el cliente si el rediseño reemplaza a `main`.
 
 ## Preguntas para el centro (salieron de la revisión de contenido del 22-12-2026)
 

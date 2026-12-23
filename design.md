@@ -1,6 +1,6 @@
 # Sistema de diseño · Entre Mentes
 
-Rediseño del 22-12-2026 (rama `rediseno`), a partir de tres referencias que envió el centro. Reemplaza la dirección botánica anterior (flores, enredadera y follaje), que quedó en `main`. Todo cambio de diseño parte de aquí; se cambia a propósito.
+Rediseño del 22-12-2026 (rama `rediseno`), a partir de tres referencias que envió el centro. Reemplaza la dirección botánica anterior (flores, enredadera y follaje), que quedó en el commit `e8c9384`. Todo cambio de diseño parte de aquí; se cambia a propósito.
 
 ## Referencias y qué se tomó de cada una
 
