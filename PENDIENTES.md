@@ -16,12 +16,12 @@ Publicación https://www.instagram.com/p/DhGQaAjGvG0 de @entrementesrancagua. De
 - Áreas: ansiedad y estrés; duelo y adaptación a los cambios; regulación emocional y autoestima; trastornos de la personalidad; consumo problemático y adicciones. Acompañan a personas neurodivergentes.
 - Infantil: miedos y ansiedad de separación, manejo de emociones y frustración, cambios de ánimo y conducta, adaptación escolar y vínculos con pares, autoestima y autonomía; apoyo a niños y niñas neurodivergentes.
 - Ya tienen logo (una cabeza de perfil con un árbol por dentro) y un letrero «Entre Mentes · Salud y Bienestar». Ya está en el sitio sin su texto, vectorizado desde una lámina de Instagram; pedir el archivo original (SVG o PNG grande) para reemplazarlo.
-- El contacto hoy es por mensaje directo de Instagram: confirmar si el sitio usa WhatsApp, Instagram o ambos.
+- El contacto es por mensaje directo de Instagram, y el sitio ya lo usa (decidido el 23-12-2026).
 
 ## Del centro, para publicar
 
 - Comuna y dirección de la consulta, horario de atención.
-- Número de WhatsApp y correo (hoy `56900000000`, `+56 9 0000 0000` y `hola@ejemplo.cl`). Todos los datos de ejemplo están marcados con `class="dato-ejemplo"` en el HTML.
+- Correo (hoy `hola@ejemplo.cl`) y, si quieren sumarlo, un número de WhatsApp. Todos los datos de ejemplo están marcados con `class="dato-ejemplo"` en el HTML.
 - Equipo real: nombre, título, enfoque, a quién atiende, temas, modalidad y número de registro en la Superintendencia de Salud. ¿Con o sin foto?
 - Duración y valor de la sesión, boleta y reembolso (Isapre, Fonasa, seguros), política de cancelación, edad mínima de los niños.
 - Archivo original del logo (hoy `assets/logo.svg` y `favicon.svg` vienen de una lámina de Instagram).
@@ -45,7 +45,7 @@ Publicación https://www.instagram.com/p/DhGQaAjGvG0 de @entrementesrancagua. De
 - **Fotos:** las referencias del centro se apoyan en fotografías. Faltan fotos del equipo (hoy las tarjetas van sin foto) y del lugar.
 - **Precios, formas de pago y los tres pasos para empezar** son de ejemplo: confirmar con el centro.
 - **Tercera tarjeta «Para nosotros»** (parejas y familias): no está; agregarla si el centro confirma que atiende esos casos.
-- **Botón «Pedir hora»:** lleva a WhatsApp hasta que exista la agenda.
+- **Botón «Pedir hora»:** lleva al mensaje directo de Instagram hasta que exista la agenda.
 - Decidir con el cliente si el rediseño reemplaza a `main`.
 
 ## Preguntas para el centro (salieron de la revisión de contenido del 22-12-2026)
@@ -61,10 +61,9 @@ Hoy la página responde estas cosas con datos de ejemplo; hay que confirmarlas o
 7. Confirmar los tres pasos de «Cómo empezar», en especial que el valor se confirma antes de reservar.
 8. Política de cambios de hora (hoy: sin costo con 24 horas de aviso).
 9. Una línea «cómo trabajo» en palabras simples por profesional.
-10. ¿El contacto del sitio es WhatsApp, Instagram o ambos?
 
 ## Pasado desde Instagram al sitio (23-12-2026)
 
 Datos publicados por el propio centro, ya sin marca de ejemplo: centro de Rancagua, presencial y online, áreas de adultos y de niños, atención a personas neurodivergentes, precio diferencial FONASA (el monto sigue siendo de ejemplo), que cuentan horarios y valor antes de agendar, su frase «Un espacio para sentir, comprender y crecer» y el enlace a su Instagram.
 
-Falta, porque no está publicado: dirección exacta, horario, teléfono o WhatsApp, correo, montos y equipo. Instagram pide escribir por mensaje directo: decidir si el botón principal va a Instagram o a WhatsApp. En las publicaciones aparece etiquetada una psicóloga; preguntar nombres, títulos y permiso antes de ponerlos en la página.
+Falta, porque no está publicado: dirección exacta, horario, teléfono o WhatsApp, correo, montos y equipo. En las publicaciones aparece etiquetada una psicóloga; preguntar nombres, títulos y permiso antes de ponerlos en la página.

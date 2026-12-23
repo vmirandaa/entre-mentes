@@ -4,7 +4,7 @@ ENTRE MENTES: sitio de un centro de salud mental con varios psicólogos (adultos
 
 ## Etapas
 
-1. **Ahora: página informativa estática.** Sin servidor ni base de datos: HTML + SCSS compilado + un script pequeño. El contacto es por WhatsApp (enlaces `wa.me` con mensaje listo).
+1. **Ahora: página informativa estática.** Sin servidor ni base de datos: HTML + SCSS compilado + un script pequeño. El contacto es por mensaje directo de Instagram (`https://ig.me/m/entrementesrancagua`), que no admite mensaje escrito de antemano.
 2. **Después: agenda de citas.** Horas libres del equipo, reserva, pago, confirmaciones y panel del centro. Se planea aparte (ver `PENDIENTES.md`); probablemente con el mismo estilo de servidor Node de `../amiguito3d`.
 
 ## Comandos
@@ -22,11 +22,11 @@ ENTRE MENTES: sitio de un centro de salud mental con varios psicólogos (adultos
 ## Estructura
 
 - `index.html` (portada) y `privacidad.html`. Los nombres en español son las URLs públicas. La barra (con su botón «Pedir hora») y el pie se repiten en ambas: si cambias uno, cambia el otro.
-- `js/main.js`: script clásico (no módulo). Las dos tarjetas de la portada y los filtros junto al título del equipo (hoy dos: «Para mí» y «Para mi hijo o hija»; falta confirmar si atienden parejas y familias) filtran el equipo por `data-filtro` / `data-atiende`, dicen el resultado en palabras, cambian el mensaje del botón de WhatsApp y muestran cuántos profesionales atienden cada caso (`data-cuenta`). Sin JavaScript todo se ve igual y las opciones solo bajan al equipo.
+- `js/main.js`: script clásico (no módulo). Las dos tarjetas de la portada y los filtros junto al título del equipo (hoy dos: «Para mí» y «Para mi hijo o hija»; falta confirmar si atienden parejas y familias) filtran el equipo por `data-filtro` / `data-atiende`, dicen el resultado en palabras y muestran cuántos profesionales atienden cada caso (`data-cuenta`). Sin JavaScript todo se ve igual y las opciones solo bajan al equipo.
 - `scss/`: `_tokens.scss` (paleta y medidas: el único lugar con colores), `_fonts.scss`, `_base.scss`, `_components.scss` (barra, marca, botones, panel, pie) y una parte por página en `scss/pages/`.
 - `assets/fonts/`: Alegreya Sans (títulos y texto) y Alegreya (palabras en cursiva), guardadas en el proyecto.
 
 ## Datos por confirmar
 
 - Todo lo envuelto en `<span class="dato-ejemplo">` es un dato inventado de ejemplo (dirección, precios, horario, contacto, registros, respuestas de preguntas, datos de privacidad) que el centro debe reemplazar; no tiene estilo propio, la clase sirve para encontrarlos. Los cuatro perfiles del equipo también son de ejemplo, y el pie lo avisa.
-- El número de WhatsApp de prueba es `56900000000`: para cambiarlo, reemplázalo en todo `index.html` y `privacidad.html`.
+- Todos los botones de contacto de `index.html` y `privacidad.html` usan el mismo enlace de Instagram: si cambia el canal, reemplázalo en ambas.

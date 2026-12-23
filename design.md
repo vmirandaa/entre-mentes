@@ -43,7 +43,7 @@ Hubo dos intentos antes. El primero era aireado pero se leía como copia de las 
 2. **Equipo (`#equipo`):** título y filtros (`.filtro`) en una fila; cuatro tarjetas `.persona` en 2 × 2 con nombre, público, temas, modalidad y botón; fila `.persona-ayuda`; y los registros en un desplegable común (`.plegado.registros`).
 3. **Valores (`#precios`):** panel durazno con dos cifras grandes unidas por línea de puntos (`.tarifa`) y las condiciones de pago plegadas.
 4. **Preguntas (`#preguntas`):** dos grupos lado a lado; cada pregunta es un `<details>` en fila con hilo, sin caja, y solo la primera de cada grupo viene abierta.
-5. **Cierre (`#contacto`):** panel salvia con el llamado y el botón de WhatsApp, los tres pasos en una frase cada uno (`.pasos`, `id="empezar"`) y dirección y horario (`.lugar`).
+5. **Cierre (`#contacto`):** panel salvia con el llamado y el botón de Instagram, los tres pasos en una frase cada uno (`.pasos`, `id="empezar"`) y dirección y horario (`.lugar`).
 6. **Pie:** marca a un lado y enlaces al otro, sobre petróleo.
 
 ## Piezas comunes
