@@ -1,0 +1,2 @@
+# GitHub Pages convierte cada .md en una página del sitio. Son notas de trabajo: no se publican.
+exclude: ["*.md", package.json, package-lock.json, scss]

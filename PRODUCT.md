@@ -8,11 +8,11 @@ web
 
 ## Stack
 
-Static HTML + SCSS compiled to `css/main.css` (sass), no framework or bundler; same way of working as the user's other project (amiguito3d). Hostable on GitHub Pages or similar. A Node server (appointments, mail, Flow payments) comes later, in the scheduling stage.
+Static HTML + SCSS compiled to `css/main.css` (sass), no framework or bundler. Hostable on GitHub Pages or similar. A Node server (appointments, mail, Flow payments) comes later, in the scheduling stage.
 
 ## Users
 
-People in Chile looking for therapy for themselves, their child or teenager, or their couple/family. Often they arrive anxious or unsure, comparing centers on the phone, and need to know quickly: who attends, for what, how (presencial u online), and how to take the first step. Secondary: parents deciding for a child.
+People in Chile looking for therapy for themselves or for their child or teenager (couples and families: unconfirmed). Often they arrive anxious or unsure, comparing centers on the phone, and need to know quickly: who attends, for what, how (presencial u online), and how to take the first step. Secondary: parents deciding for a child.
 
 ## Product Purpose
 
@@ -20,7 +20,7 @@ Informational website for **Entre Mentes**, a mental health center with several 
 
 ## Positioning
 
-A center (a team, not a single private practice) that attends adults, children and adolescents, and couples and families, both in person and online. No other differentiator has been confirmed yet.
+A center (a team, not a single private practice) that attends adults, children and adolescents, both in person and online (couples and families: unconfirmed). No other differentiator has been confirmed yet.
 
 ## Operating Context
 
@@ -39,7 +39,7 @@ Name: "Entre Mentes" (Instagram @entrementesrancagua, Rancagua). Brand palette s
 
 ## Evidence on Hand
 
-None yet: no photos of the team or place, no bios, no testimonials. Team profiles are placeholders clearly marked as examples; never invent testimonials, credentials, statistics or photos of real-looking people.
+One photo of the building's facade, from their Instagram (assets/casa.webp; permission pending, see PENDIENTES.md). No photos of the team, no bios, no testimonials. Team profiles are placeholders clearly marked as examples; never invent testimonials, credentials, statistics or photos of real-looking people.
 
 ## Product Principles
 

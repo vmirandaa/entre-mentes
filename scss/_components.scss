@@ -14,7 +14,8 @@
     padding: var(--paso-2) var(--paso-2) var(--paso-2) var(--paso-5);
     border: 1px solid var(--hilo);
     border-radius: var(--radio-pildora);
-    background: color-mix(in srgb, var(--papel) 88%, transparent);
+    background: var(--papel-velo);
+    -webkit-backdrop-filter: blur(12px); // Safari anterior a 18
     backdrop-filter: blur(12px);
   }
 
@@ -41,20 +42,46 @@
       color: var(--texto);
     }
   }
+
+  // Siempre está a la vista: compensa el scroll-padding de html para que enfocarla no mueva la página.
+  a,
+  .boton {
+    scroll-margin-block: -6rem 6rem;
+  }
 }
 
 // En pantallas angostas la barra deja la marca y el botón; las secciones están en el pie.
 @media (max-width: 64rem) {
+  // Con la letra agrandada no caben los dos: el nombre se esconde y queda el logo, y la barra sigue en una línea.
+  .barra .marca {
+    flex-wrap: wrap;
+    min-width: 2.25rem;
+    max-height: 2.75rem;
+    overflow: hidden;
+  }
+
   .barra nav {
     display: none;
   }
 
   .barra .boton {
+    flex: none;
     margin-left: auto;
   }
 }
 
-// Marca: dos círculos que se encuentran y el nombre en dos letras.
+@media (max-width: 22rem) {
+  .barra .envoltura {
+    gap: var(--paso-2);
+    padding-left: var(--paso-4);
+  }
+
+  .barra .boton {
+    padding-inline: var(--paso-4);
+  }
+}
+
+// Marca: el logo del centro y el nombre, con «mentes» en cursiva.
 .marca {
   display: inline-flex;
   align-items: center;
@@ -80,6 +107,11 @@
   background: currentColor;
   -webkit-mask: url("../assets/logo.svg") center / contain no-repeat;
   mask: url("../assets/logo.svg") center / contain no-repeat;
+
+  // En los temas de contraste de Windows el fondo se pierde: toma el color de los enlaces.
+  @media (forced-colors: active) {
+    background: LinkText;
+  }
 }
 
 // Botones: uno principal por pantalla; el resto es de contorno.
@@ -122,7 +154,6 @@
 .boton-chico {
   min-height: 44px;
   padding: var(--paso-2) var(--paso-5);
-  font-size: 1rem;
 }
 
 // Panel: bloque grande de esquinas redondeadas con su propio color.
@@ -190,9 +221,18 @@
 
   a {
     display: inline;
-    padding-block: 0.5rem; // zona táctil de 44 px
     text-decoration: underline;
   }
+}
+
+// Zona táctil de 44 px para los enlaces dentro de una frase, sin cambiar el alto de línea ni el anillo de foco.
+.urgencia a,
+.cierre-llamado p a,
+.pie-legal a {
+  position: relative; // sobre el renglón de abajo, que si no se lleva parte del toque
+  margin-inline: -0.375rem;
+  padding: 0.875rem 0.375rem;
+  outline-offset: -3px;
 }
 
 @media (max-width: 48rem) {

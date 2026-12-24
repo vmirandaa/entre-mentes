@@ -1,6 +1,6 @@
 // Fuentes guardadas en assets/fonts (bajadas de Google Fonts). Rutas relativas a css/main.css.
 
-@mixin face($family, $file, $style: normal, $weight: 400 900) {
+@mixin face($family, $file, $weight, $style: normal) {
   @font-face {
     font-family: $family;
     font-style: $style;
@@ -21,9 +21,29 @@
   }
 }
 
-// Alegreya (palabras en cursiva) es variable: un archivo sirve todos los pesos. Alegreya Sans (títulos y texto) trae un archivo por peso.
-@include face("Alegreya", "alegreya");
-@include face("Alegreya", "alegreya-italic", italic);
-@include face("Alegreya Sans", "alegreya-sans-400", normal, 400);
-@include face("Alegreya Sans", "alegreya-sans-500", normal, 500);
-@include face("Alegreya Sans", "alegreya-sans-700", normal, 700);
+// Solo lo que el sitio usa: Alegreya en cursiva (palabras destacadas) y Alegreya Sans en tres pesos.
+@include face("Alegreya", "alegreya-italic", 400, italic);
+@include face("Alegreya Sans", "alegreya-sans-400", 400);
+@include face("Alegreya Sans", "alegreya-sans-500", 500);
+@include face("Alegreya Sans", "alegreya-sans-700", 700);
+
+// Letras del sistema que se ven mientras llegan las de arriba, ajustadas para que cada línea mida lo mismo:
+// así el texto no salta al cambiar. $ajuste = ancho de Alegreya ÷ ancho de la otra, medido con el texto del sitio.
+@mixin respaldo($family, $local, $ajuste, $weight, $style: normal) {
+  @font-face {
+    font-family: $family;
+    font-style: $style;
+    font-weight: $weight;
+    src: $local;
+    size-adjust: $ajuste;
+    unicode-range: U+0000-02FF, U+2000-206F; // solo letras y puntuación: la flecha → sigue siendo la del sistema
+  }
+}
+
+@include respaldo("Respaldo Arial", (local("Arial"), local("ArialMT")), 85.2%, 400 500);
+@include respaldo("Respaldo Arial", (local("Arial Bold"), local("Arial-BoldMT")), 81.2%, 700);
+@include respaldo("Respaldo Roboto", (local("Roboto"), local("Roboto-Regular")), 84.8%, 400 500);
+@include respaldo("Respaldo Roboto", (local("Roboto Bold"), local("Roboto-Bold")), 86.9%, 700);
+@include respaldo("Respaldo Georgia", (local("Georgia Italic"), local("Georgia-Italic")), 79%, 400, italic);
+// Android no trae Georgia: ahí la cursiva provisoria es Roboto, que el navegador inclina porque se declara recta.
+@include respaldo("Respaldo Cursiva", (local("Roboto"), local("Roboto-Regular")), 77%, 400);

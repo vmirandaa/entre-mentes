@@ -28,8 +28,14 @@ function filtrar(filtro) {
 }
 
 for (const opcion of opciones) {
-  // El enlace sigue bajando al equipo; aquí solo se filtra.
-  opcion.addEventListener("click", () => filtrar(opcion.dataset.filtro));
+  // Las tarjetas bajan al equipo como enlace. Los filtros ya están ahí: se baja sin navegar, para no perder el foco.
+  opcion.addEventListener("click", (evento) => {
+    filtrar(opcion.dataset.filtro);
+    if (opcion.matches(".filtro")) {
+      evento.preventDefault();
+      document.getElementById("equipo").scrollIntoView();
+    }
+  });
 }
 verTodo.addEventListener("click", () => {
   filtrar(null);
@@ -37,8 +43,12 @@ verTodo.addEventListener("click", () => {
   document.querySelector(".filtro")?.focus();
 });
 
-// Cuántas personas atienden cada caso, al lado de cada opción.
+// Al cargar, los números salen del equipo que hay en la página: los del HTML son para quien no tiene JavaScript.
+filtrar(null);
 for (const cuenta of document.querySelectorAll("[data-cuenta]")) {
   const n = [...personas].filter((p) => p.dataset.atiende.split(" ").includes(cuenta.dataset.cuenta)).length;
   cuenta.textContent = `${n} ${n === 1 ? "profesional" : "profesionales"}`;
 }
+
+// Desplazamiento suave recién con la página cargada (ver scss/_base.scss).
+addEventListener("load", () => document.documentElement.classList.add("suave"));

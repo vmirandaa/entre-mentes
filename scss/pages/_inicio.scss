@@ -1,13 +1,11 @@
 // Portada del sitio, de arriba hacia abajo. Estructura intermedia (22-12-2026): una pregunta por sección,
 // pocos bloques grandes, máximo dos columnas de lectura y el detalle plegado con <details>.
-// Cortes: desde 80rem (grande), 56–80rem (medio), bajo 40rem (celular). Letra mínima: 1rem.
+// Cortes: desde 95 y 105rem (solo la foto), desde 80rem (grande), 56–80rem (medio), bajo 40rem (celular). Letra mínima: 1rem.
 
 .seccion {
-  padding-top: clamp(var(--paso-8), 8vw, 9.5rem);
-}
-
-h2 {
-  font-size: clamp(2rem, 1.3rem + 2.8vw, 3.5rem);
+  --aire: clamp(var(--paso-8), 8vw, 9.5rem);
+  padding-top: var(--aire);
+  scroll-margin-top: calc(-1 * var(--aire)); // al entrar por la barra se salta el aire y se ve el título arriba
 }
 
 // Punto de color por público: significa lo mismo en la portada, el equipo y las preguntas.
@@ -65,6 +63,7 @@ h2 {
 
 // ——— 1. Portada: el titular al centro y dos mitades de color para elegir. Una sola idea.
 .portada {
+  --casa: url("../assets/casa.webp");
   position: relative;
   isolation: isolate;
   padding-block: clamp(var(--paso-6), 5vw, var(--paso-8)) var(--paso-8);
@@ -73,6 +72,8 @@ h2 {
   // la franja que queda entre el titular y las tarjetas, donde asoman la copa del árbol y el techo.
   // Sigue un poco más abajo que la sección y la máscara la apaga de a poco: los pasos intermedios
   // suavizan el principio y el final del desvanecido, para que no se note dónde termina.
+  // Debajo va la misma foto en 48 × 24 px, escrita aquí mismo: se ve borrosa al instante, mientras baja la
+  // de verdad, que al llegar la tapa. Si cambia casa.webp hay que volver a sacarla, y también casa-celular.webp.
   &::before {
     content: "";
     position: absolute;
@@ -86,7 +87,8 @@ h2 {
         color-mix(in srgb, var(--arena) 56%, transparent) 33%,
         color-mix(in srgb, var(--arena) 30%, transparent) 62%
       ),
-      url("../assets/casa.webp") right bottom / cover no-repeat; // a la derecha, para que el letrero no asome cortado
+      var(--casa) right bottom / cover no-repeat, // a la derecha, para que el letrero no asome cortado
+      url("data:image/webp;base64,UklGRjYBAABXRUJQVlA4ICoBAABQBwCdASowABgAPpk8mUkloyKhMA1QsBMJZACDB52LbfnFAxCZPK5o/pc02kf2e5KIyV+JrVFV8r8qbwCwHilGLTVwAP7+YURwPcXD7o1fgrK1gor//r7QunOEEfbNx0JYROvtF0JrFBCf/jy9t1v3gVmoNoeLtlcXkENxnLyn8csOZTqozMPjmOBw0BnlcN4Ze0SQ6YCPzmrOlgkcqm4zAipeT0n0wNL4Vno8G2tUQrg2cH4fKz5F71nmEzKtykQDmbybNhav559lH150phOdemJlxOusLotUo88C5Cndocbg3rr7YxiT749oNsStYpSt8oa+at9RMQG4JsUuF9zTn7bscK9dQZBuY21pjsTQSDO/M/lKW4tj150Dno5K2zoGZigqJ+qOpgAA") right bottom / cover no-repeat;
     // Parte recién bajo el letrero del centro, para no aclararlo.
     $desvanecido: linear-gradient(
       black 74%,
@@ -138,7 +140,7 @@ h2 {
 
 .opcion {
   display: grid;
-  grid-template-rows: auto 1fr auto auto;
+  grid-template-rows: auto auto 1fr auto;
   gap: var(--paso-3);
   height: 100%;
   padding: clamp(1.25rem, 1.6vw, var(--paso-5)) var(--paso-5);
@@ -159,7 +161,6 @@ h2 {
   }
 
   strong {
-    align-self: end;
     font-size: clamp(1.75rem, 1.4rem + 1.1vw, 2.5rem);
     font-weight: 500;
     letter-spacing: -0.02em;
@@ -168,6 +169,11 @@ h2 {
 
   &:hover {
     transform: translateY(-4px);
+  }
+
+  // La foto se ve en el hueco del anillo de foco: un halo claro lo separa del follaje.
+  &:focus-visible {
+    box-shadow: 0 0 0 3px var(--papel);
   }
 
   // La opción elegida queda marcada con borde.
@@ -220,7 +226,7 @@ h2 {
 // pantalla y para que en celular quede en la primera pantalla); en pantallas anchas se muestra debajo.
 .urgencia {
   width: 100%;
-  max-width: 60ch;
+  max-width: 35.6rem; // en rem y no en ch: así no cambia de ancho cuando llega la letra
   padding: var(--paso-3) var(--paso-4);
   border-left: 3px solid var(--coral);
   background: var(--papel);
@@ -243,47 +249,53 @@ h2 {
 }
 
 @media (max-width: 40rem) {
+  // En celular solo cabe la franja derecha de la foto: se baja ese recorte (480 px) y no la entera.
+  .portada {
+    --casa: url("../assets/casa-celular.webp");
+  }
+
   .portada .envoltura {
     justify-items: start;
     text-align: left;
+  }
+
+  // El salto separa los dos teléfonos del aviso: sin él, en tableta quedan uno sobre otro y es fácil
+  // marcar el equivocado. En celular ya quedan lejos, y el salto solo sumaría una línea.
+  .urgencia br {
+    display: none;
   }
 
   .opciones {
     grid-template-columns: 1fr;
     margin-top: 0;
   }
-
-  .opcion {
-    min-height: 0;
-  }
 }
 
-@media (prefers-reduced-motion: reduce) {
-  .opcion:hover {
-    transform: none;
-  }
-
-  .plegado summary::before,
-  .preguntas-grupo summary::before {
-    transition: none;
-  }
-}
-
-// Zona táctil de 44 px para los enlaces dentro de una frase, sin cambiar el alto de línea.
-.urgencia a,
-.cierre-llamado p a {
-  padding-block: 0.5rem;
-}
-
-// En pantallas anchas la foto se corre a la izquierda para que las tarjetas no tapen el letrero del centro.
-@media (min-width: 105rem) {
+// En pantallas anchas la foto se corre a la izquierda para que el letrero del centro se vea entero:
+// ni cortado por el borde ni tapado por las tarjetas.
+@media (min-width: 95rem) {
   .portada::before {
+    --baja: 0.32; // cuánto baja la foto dentro de la portada: 0 arriba, 1 abajo
     background-size:
       auto,
+      113% auto,
       113% auto;
     background-position:
       0 0,
-      right 50%;
+      right calc(var(--baja) * 100%),
+      right calc(var(--baja) * 100%);
+    // Hasta unos 1840 px la foto es más baja que la portada: el desvanecido termina donde termina ella.
+    // 57.2vw es el alto de la foto: 113% del ancho × 778 ÷ 1536.
+    -webkit-mask-size: 100% min(100%, var(--baja) * 100% + (1 - var(--baja)) * 57.2vw);
+    mask-size: 100% min(100%, var(--baja) * 100% + (1 - var(--baja)) * 57.2vw);
+    -webkit-mask-repeat: no-repeat;
+    mask-repeat: no-repeat;
+  }
+}
+
+@media (min-width: 105rem) {
+  .portada::before {
+    --baja: 0.5;
   }
 }
 
@@ -315,7 +327,6 @@ h2 {
   gap: var(--paso-2);
   min-height: 44px;
   font-weight: 500;
-  text-decoration-thickness: 1px;
 
   &::before {
     @include punto;
@@ -397,10 +408,6 @@ h2 {
   padding: var(--paso-5) clamp(var(--paso-5), 2vw, var(--paso-6));
   border: 1px solid var(--hilo);
   border-radius: var(--radio);
-
-  h3 {
-    font-size: 1.5rem;
-  }
 
   p {
     max-width: 62ch;
@@ -524,8 +531,7 @@ h2 {
 
 .pago {
   display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: var(--paso-3) var(--paso-5);
+  gap: var(--paso-3);
   margin-top: var(--paso-3);
   padding: 0;
   list-style: none;
@@ -535,13 +541,6 @@ h2 {
 @media (min-width: 80rem) {
   .valores {
     grid-template-columns: minmax(0, 4fr) minmax(0, 8fr);
-  }
-}
-
-// Hasta 80rem la columna es angosta: las tres frases van una bajo otra.
-@media (max-width: 80rem) {
-  .pago {
-    grid-template-columns: 1fr;
   }
 }
 
@@ -745,5 +744,17 @@ h2 {
 @media (max-width: 40rem) {
   .cierre-llamado .boton {
     width: 100%;
+  }
+}
+
+// Va al final: con la misma fuerza gana la última regla.
+@media (prefers-reduced-motion: reduce) {
+  .opcion:hover {
+    transform: none;
+  }
+
+  .plegado summary::before,
+  .preguntas-grupo summary::before {
+    transition: none;
   }
 }

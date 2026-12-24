@@ -1,10 +1,11 @@
 // Paleta y medidas. Ningún color se escribe fuera de este archivo: el resto usa estas variables.
+// La excepción es el esqueleto de carga, en index.html, que copia algunas: si cambian aquí, cambiarlas allá.
 
 :root {
   // Paleta cálida del rediseño (22-12-2026): los colores de la marca, más arena y menos saturados.
   --arena: #f5f0e8;
-  --arena-honda: #ede6da;
   --papel: #fbf8f3;
+  --papel-velo: rgb(251 248 243 / 0.88); // la barra: papel que deja ver un poco lo de atrás
   --durazno: #ebddd0;
   --salvia: #e4e8e2;
   --petroleo: #1f2e2d;
@@ -30,10 +31,9 @@
   // Un color por tipo de atención, para los puntos de las etiquetas del equipo.
   --adultos: #c08457;
   --ninos: #5f8582;
-  --parejas: #a5786f;
 
-  --serif: "Alegreya", Georgia, serif;
-  --sans: "Alegreya Sans", system-ui, sans-serif;
+  --serif: "Alegreya", "Respaldo Georgia", "Respaldo Cursiva", Georgia, serif;
+  --sans: "Alegreya Sans", "Respaldo Arial", "Respaldo Roboto", system-ui, sans-serif;
 
   --paso-1: 0.25rem;
   --paso-2: 0.5rem;
@@ -55,7 +55,6 @@
 
 .durazno {
   --fondo: var(--durazno);
-  --tarjeta: var(--papel);
 }
 
 .salvia {

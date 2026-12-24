@@ -1,11 +1,11 @@
 # CLAUDE.md
 
-ENTRE MENTES: sitio de un centro de salud mental con varios psicólogos (adultos, niños y adolescentes; parejas y familias por confirmar; en la consulta y online). Todo el texto visible, los comentarios y la documentación van en español. `PRODUCT.md` tiene la verdad del producto, `design.md` el sistema de diseño (leerlo antes de tocar estilos) y `PENDIENTES.md` lo que falta confirmar o hacer.
+ENTRE MENTES: sitio de un centro de salud mental con varios psicólogos (adultos, niños y adolescentes; parejas y familias por confirmar; en la consulta y online). Todo el texto visible, los comentarios y la documentación van en español (salvo `PRODUCT.md`, en inglés porque lo lee la herramienta de diseño). `PRODUCT.md` tiene la verdad del producto, `design.md` el sistema de diseño (leerlo antes de tocar estilos) y `PENDIENTES.md` lo que falta confirmar o hacer.
 
 ## Etapas
 
 1. **Ahora: página informativa estática.** Sin servidor ni base de datos: HTML + SCSS compilado + un script pequeño. El contacto será por WhatsApp; mientras no haya número real, los botones de contacto no llevan a ninguna parte.
-2. **Después: agenda de citas.** Horas libres del equipo, reserva, pago, confirmaciones y panel del centro. Se planea aparte (ver `PENDIENTES.md`); probablemente con el mismo estilo de servidor Node de `../amiguito3d`.
+2. **Después: agenda de citas.** Horas libres del equipo, reserva, pago, confirmaciones y panel del centro. Se planea aparte (ver `PENDIENTES.md`).
 
 ## Comandos
 
@@ -14,17 +14,18 @@ ENTRE MENTES: sitio de un centro de salud mental con varios psicólogos (adultos
 
 ## Publicación
 
-- Repo: https://github.com/vmirandaa/entre-mentes (público). GitHub Pages publica la rama `main` tal cual, sin compilar: https://vmirandaa.github.io/entre-mentes/
+- Repo: https://github.com/vmirandaa/entre-mentes (público). GitHub Pages publica la rama `main` sin compilar el SCSS: https://vmirandaa.github.io/entre-mentes/. Pages pasa por Jekyll, que convierte cada `.md` en una página: `_config.yml` deja fuera las notas de trabajo.
 - El rediseño (rama `rediseno`) se unió a `main` y se publicó el 23-12-2026; la versión floral anterior quedó en el commit `e8c9384`. No se hace push sin que el usuario lo pida.
-- Para publicar un cambio: `npm run build:css`, commit (incluido `css/main.css`) y `git push`. Pages tarda cerca de un minuto.
+- Para publicar un cambio: `npm run build:css`, commit (incluido `css/main.css`) y `git push`. Pages tarda cerca de un minuto. Quien entró en los últimos 10 minutos puede ver el HTML nuevo con el CSS y el script anteriores: para revisar, recargar con Ctrl+F5.
 - El sitio vive bajo `/entre-mentes/`: las rutas de archivos deben ser relativas (`css/main.css`), nunca con `/` inicial.
 
 ## Estructura
 
 - `index.html` (portada) y `privacidad.html`. Los nombres en español son las URLs públicas. La barra (con su botón «Pedir hora») y el pie se repiten en ambas: si cambias uno, cambia el otro.
-- `js/main.js`: script clásico (no módulo). Las dos tarjetas de la portada y los filtros junto al título del equipo (hoy dos: «Para mí» y «Para mi hijo o hija»; falta confirmar si atienden parejas y familias) filtran el equipo por `data-filtro` / `data-atiende`, dicen el resultado en palabras y muestran cuántos profesionales atienden cada caso (`data-cuenta`). Sin JavaScript todo se ve igual y las opciones solo bajan al equipo.
-- `scss/`: `_tokens.scss` (paleta y medidas: el único lugar con colores), `_fonts.scss`, `_base.scss`, `_components.scss` (barra, marca, botones, panel, pie) y una parte por página en `scss/pages/`.
-- `assets/fonts/`: Alegreya Sans (títulos y texto) y Alegreya (palabras en cursiva), guardadas en el proyecto.
+- `js/main.js`: script clásico (no módulo). Las dos tarjetas de la portada («Para mí» y «Para mi hijo o hija») y los dos filtros junto al título del equipo («Adultos» y «Niños y adolescentes») filtran el equipo por `data-filtro` / `data-atiende`, y el resultado se dice en palabras. Para sumar un grupo (falta confirmar si atienden parejas y familias) hay que agregar también su nombre en `GRUPOS`. Al cargar, el script corrige los números (`data-cuenta` y la frase del equipo) según las personas que hay en la página. Sin JavaScript todo se ve igual y las opciones solo bajan al equipo.
+- Esqueleto de carga: `index.html` lleva escritos sus estilos y su dibujo, y por eso la hoja `css/main.css` va en el `<body>`, justo después; no moverla al `<head>`. Ver «Carga» en `design.md`.
+- `scss/`: `_tokens.scss` (paleta y medidas: el único lugar con colores, salvo el esqueleto), `_fonts.scss`, `_base.scss`, `_components.scss` (barra, marca, botones, panel, pie) y una parte por página en `scss/pages/`.
+- `assets/fonts/`: Alegreya Sans (títulos y texto) y Alegreya cursiva (palabras destacadas), guardadas en el proyecto. `assets/casa.webp` es la foto de la portada y `casa-celular.webp`, su franja derecha para celular.
 
 ## Datos por confirmar
 

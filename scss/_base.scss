@@ -9,8 +9,10 @@ html {
   scroll-padding-top: 6rem; // la barra flotante
 }
 
+// js/main.js pone .suave cuando la página terminó de cargar: antes, quien abre un enlace a una sección
+// (…/#contacto) bajaría animado mientras la página aún se acomoda, y podría quedar corrido.
 @media (prefers-reduced-motion: no-preference) {
-  html {
+  html.suave {
     scroll-behavior: smooth;
   }
 }
@@ -45,7 +47,7 @@ h3 {
 }
 
 h2 {
-  font-size: clamp(2rem, 1.4rem + 2.4vw, 3.25rem);
+  font-size: clamp(2rem, 1.3rem + 2.8vw, 3.5rem);
 }
 
 h3 {
@@ -82,8 +84,8 @@ svg {
 }
 
 ::selection {
-  background: var(--durazno);
-  color: var(--texto);
+  background: var(--verde);
+  color: var(--arena);
 }
 
 :focus-visible {
